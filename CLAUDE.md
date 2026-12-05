@@ -431,3 +431,15 @@ YouTube" link (owner's call) — the player's title and logo click through.
 - Keep all page assets on relative or `https://` URLs. Any `http://` asset
   triggers a mixed-content warning even when the page itself is served over
   HTTPS. (Currently clean.)
+
+## Bachelor party page (`bachelor/`)
+
+`bachelor/index.html` is a private, password-gated page for a friend's
+bachelor party (added 2026-12-04, owner's request). It is styled like this
+site (same background, font and hand-drawn title) and holds the real page
+encrypted (AES-GCM, PBKDF2 key), so nothing readable sits in the public repo.
+The password and the twelve per-round code words are known only to the owner;
+**never commit them, the elimination order, or the unencrypted page**. The
+page can't be edited in place: changes mean rebuilding it from its unencrypted
+source, which isn't in this repo. `noindex` keeps it out of search engines,
+and nothing on the main site links to it.
