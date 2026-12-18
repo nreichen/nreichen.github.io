@@ -749,9 +749,104 @@
     }
 
     #view-tree[data-layout-mode="vintage"] {
-      background:
-        radial-gradient(ellipse at 50% 44%, transparent 45%, rgba(86, 62, 34, 0.14) 100%),
-        linear-gradient(180deg, var(--vintage-paper-edge) 0%, var(--vintage-paper) 22%, var(--vintage-paper) 78%, var(--vintage-paper-edge) 100%);
+      background-color: var(--vintage-paper);
+      background-image:
+        radial-gradient(ellipse at 50% 44%, rgba(255, 249, 236, 0.14) 0%, rgba(92, 66, 36, 0.22) 100%),
+        url('/src/assets/images/vintage_parchment_paper_1797616311128.jpg');
+      background-size: cover, 520px 520px;
+      background-repeat: no-repeat, repeat;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #view-tree[data-layout-mode="vintage"] {
+        background-color: #1F1A14;
+        background-image:
+          radial-gradient(ellipse at 50% 44%, rgba(36, 29, 21, 0.72) 0%, rgba(16, 12, 9, 0.92) 100%),
+          url('/src/assets/images/vintage_parchment_paper_1797616311128.jpg');
+      }
+    }
+
+    :root[data-theme="dark"] #view-tree[data-layout-mode="vintage"] {
+      background-color: #1F1A14;
+      background-image:
+        radial-gradient(ellipse at 50% 44%, rgba(36, 29, 21, 0.72) 0%, rgba(16, 12, 9, 0.92) 100%),
+        url('/src/assets/images/vintage_parchment_paper_1797616311128.jpg');
+    }
+
+    /* Harmonize topbar and floating controls with the antique parchment print when Vintage view is active */
+    body[data-vintage-active="true"] .topbar {
+      background: rgba(235, 224, 202, 0.9);
+      border-bottom-color: rgba(139, 108, 47, 0.42);
+    }
+
+    body[data-vintage-active="true"] .segmented-group,
+    body[data-vintage-active="true"] .zoom-controls,
+    body[data-vintage-active="true"] .tree-legend {
+      background: rgba(239, 230, 211, 0.9);
+      border-color: rgba(139, 108, 47, 0.45);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) body[data-vintage-active="true"] .topbar {
+        background: rgba(34, 28, 22, 0.92);
+        border-bottom-color: rgba(194, 159, 83, 0.32);
+      }
+      :root:not([data-theme="light"]) body[data-vintage-active="true"] .segmented-group,
+      :root:not([data-theme="light"]) body[data-vintage-active="true"] .zoom-controls,
+      :root:not([data-theme="light"]) body[data-vintage-active="true"] .tree-legend {
+        background: rgba(38, 32, 25, 0.92);
+        border-color: rgba(194, 159, 83, 0.34);
+      }
+    }
+
+    :root[data-theme="dark"] body[data-vintage-active="true"] .topbar {
+      background: rgba(34, 28, 22, 0.92);
+      border-bottom-color: rgba(194, 159, 83, 0.32);
+    }
+
+    :root[data-theme="dark"] body[data-vintage-active="true"] .segmented-group,
+    :root[data-theme="dark"] body[data-vintage-active="true"] .zoom-controls,
+    :root[data-theme="dark"] body[data-vintage-active="true"] .tree-legend {
+      background: rgba(38, 32, 25, 0.92);
+      border-color: rgba(194, 159, 83, 0.34);
+    }
+
+    #tree-svg .vintage-plate-wrap {
+      filter: drop-shadow(0 18px 42px rgba(48, 34, 18, 0.28));
+    }
+
+    #tree-svg .vintage-plate-artwork {
+      transition: filter 0.25s ease;
+    }
+
+    #tree-svg .vintage-patina-overlay {
+      mix-blend-mode: multiply;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #tree-svg .vintage-plate-artwork {
+        filter: brightness(0.42) contrast(1.08) sepia(0.32) saturate(0.82);
+      }
+      :root:not([data-theme="light"]) #tree-svg .vintage-patina-overlay {
+        opacity: 0.14;
+      }
+      :root:not([data-theme="light"]) #tree-svg .vintage-plate-wrap {
+        filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.56));
+      }
+    }
+
+    :root[data-theme="dark"] #tree-svg .vintage-plate-artwork {
+      filter: brightness(0.42) contrast(1.08) sepia(0.32) saturate(0.82);
+    }
+
+    :root[data-theme="dark"] #tree-svg .vintage-patina-overlay {
+      opacity: 0.14;
+    }
+
+    :root[data-theme="dark"] #tree-svg .vintage-plate-wrap {
+      filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.56));
     }
 
     .compass-watermark {
@@ -3834,42 +3929,75 @@
           n.y = Math.round(n.y);
         });
 
-        // Compute lithograph plate bounds around the entire ever-expanding oak tree
+        // Compute exact 3:4 antique chromolithograph folio plate bounds so the illustrated backdrop never stretches
         let minX = Number.POSITIVE_INFINITY;
         let maxX = Number.NEGATIVE_INFINITY;
         let minY = Number.POSITIVE_INFINITY;
         let maxY = Number.NEGATIVE_INFINITY;
+        let ancMaxY = Number.NEGATIVE_INFINITY;
+
         nodes.forEach(n => {
           if (n.x < minX) minX = n.x;
           if (n.x + n.w > maxX) maxX = n.x + n.w;
           if (n.y < minY) minY = n.y;
           if (n.y + n.h > maxY) maxY = n.y + n.h;
+          if (n.depth >= 1 && n.y + n.h > ancMaxY) ancMaxY = n.y + n.h;
         });
         if (!Number.isFinite(minX)) { minX = -320; maxX = 320; minY = -320; maxY = 320; }
 
-        const PAD_X = 235;
-        const PAD_TOP = 285;
-        const PAD_BOTTOM = 150;
-        const contentW = Math.max(960, (maxX - minX) + PAD_X * 2);
-        const shiftX = Math.round(contentW / 2 - (minX + maxX) / 2);
-        const shiftY = Math.round(PAD_TOP - minY);
+        const PLATE_RATIO = 0.75; // Exact 3:4 portrait chromolithograph folio proportion
+        const FRAME = 30;
+        const spanW = Math.max(640, maxX - minX);
+        const spanH = Math.max(540, maxY - minY);
+
+        // Ensure all medallions fit cleanly inside the arched celadon sky alcove (width <= 80%, height <= 63%)
+        const minPlateWForW = Math.ceil(spanW / 0.80);
+        const minPlateHForH = Math.ceil(spanH / 0.63);
+        const plateW = Math.max(1220, minPlateWForW, Math.round(minPlateHForH * PLATE_RATIO));
+        const plateH = Math.round(plateW / PLATE_RATIO);
+        const canvasW = plateW + FRAME * 2;
+        const canvasH = plateH + FRAME * 2;
+
+        // Center horizontally inside the print, and position crown cleanly below the curved scroll banner (~26.5% down)
+        const shiftX = Math.round(FRAME + plateW / 2 - (minX + maxX) / 2);
+        const targetCrownTop = Math.round(FRAME + plateH * 0.268);
+        const targetBottomCap = Math.round(FRAME + plateH * 0.925);
+        const rawShiftY = Math.round(targetCrownTop - minY);
+        const extraVerticalSlack = Math.max(0, targetBottomCap - (maxY + rawShiftY));
+        const shiftY = rawShiftY + Math.round(extraVerticalSlack * 0.24);
 
         nodes.forEach(n => {
           n.x += shiftX;
           n.y += shiftY;
         });
 
-        const canvasW = Math.max(1140, contentW);
-        const canvasH = Math.max(1020, (maxY + shiftY) + PAD_BOTTOM);
+        // Gently anchor focal & foreground nodes near the lower trunk / mossy knoll when the tree is compact
+        const focalNodes = Array.from(nodes.values()).filter(n => n.isFocal);
+        const desiredFocalMidY = Math.round(FRAME + plateH * 0.835);
+        if (focalNodes.length) {
+          const currFocalTop = Math.min(...focalNodes.map(n => n.y));
+          const currFocalBot = Math.max(...focalNodes.map(n => n.y + n.h));
+          const currFocalMid = (currFocalTop + currFocalBot) / 2;
+          const maxSafeDown = Math.max(0, targetBottomCap - (maxY + shiftY));
+          const nudgeY = Math.min(maxSafeDown, Math.max(0, Math.round(desiredFocalMidY - currFocalMid)));
+          if (nudgeY > 12) {
+            nodes.forEach(n => {
+              if (n.depth === 0) n.y += nudgeY;
+            });
+          }
+        }
+
         const crownCenterX = shiftX;
         const crownCenterY = shiftY;
-        const focalNodes = Array.from(nodes.values()).filter(n => n.isFocal);
         const trunkCenterX = focalNodes.length
           ? Math.round(focalNodes.reduce((s, n) => s + n.x + n.w / 2, 0) / focalNodes.length)
-          : crownCenterX;
-        const trunkRootY = focalNodes.length
-          ? Math.round(Math.max(...focalNodes.map(n => n.y + n.h)) + 20)
-          : Math.round(canvasH - PAD_BOTTOM);
+          : Math.round(FRAME + plateW / 2);
+        const trunkRootY = Math.round(FRAME + plateH * 0.942);
+        const shiftedAncBot = Number.isFinite(ancMaxY) ? (ancMaxY + shiftY) : (crownCenterY + 60);
+        const trunkForkY = Math.min(
+          Math.round(FRAME + plateH * 0.68),
+          Math.max(Math.round(crownCenterY - 18), Math.round(shiftedAncBot - 40))
+        );
 
         state.layout = {
           nodes,
@@ -3880,10 +4008,13 @@
             crownCenterX,
             crownCenterY,
             trunkCenterX,
-            trunkForkY: crownCenterY - 26,
+            trunkForkY,
             trunkRootY,
             maxDepth,
-            ringSpecs
+            ringSpecs,
+            frame: FRAME,
+            plateW,
+            plateH
           },
           width: canvasW,
           height: canvasH
@@ -3892,6 +4023,7 @@
 
       function renderVintageTreeSvg(svg, nodes, extraTwigLinks, vintageMeta, canvasW, canvasH) {
         const NS = 'http://www.w3.org/2000/svg';
+        const XLINK_NS = 'http://www.w3.org/1999/xlink';
         const makeEl = (tag, attrs) => {
           const el = document.createElementNS(NS, tag);
           Object.keys(attrs || {}).forEach(k => el.setAttribute(k, String(attrs[k])));
@@ -3899,38 +4031,63 @@
         };
 
         const { trunkCenterX, trunkForkY, trunkRootY, maxDepth } = vintageMeta;
-        const FRAME = 28;
+        const FRAME = vintageMeta.frame || 30;
         const plateX = FRAME;
         const plateY = FRAME;
-        const plateW = canvasW - FRAME * 2;
-        const plateH = canvasH - FRAME * 2;
+        const plateW = vintageMeta.plateW || (canvasW - FRAME * 2);
+        const plateH = vintageMeta.plateH || (canvasH - FRAME * 2);
         const centerPlateX = Math.round(plateX + plateW / 2);
 
-        // Arch geometry (matching the 1880s chromolithograph rustic timber pediment framing the tree!)
-        const archPeakY = plateY + 148;
-        const archShoulderY = plateY + Math.min(340, Math.round(plateH * 0.27));
-        const horizonY = Math.min(plateY + plateH - 125, Math.max(trunkForkY + 135, trunkRootY - 148));
-
-        // ===== DEFS: CHROMOLITHOGRAPH SKY, SUNSET, AGED PAPER FOXING & ENGRAVING PATTERNS =====
+        // ===== DEFS: PAINTERLY CHROMOLITHOGRAPH FILTERS, WATERCOLOR GRADIENTS & ENGRAVING PATTERNS =====
         const defs = makeEl('defs');
 
-        // Main arched alcove sky: muted celadon-slate blue fading softly to aged cream buff
+        // Fallback sky gradient (visible while image loads or if image is unavailable)
         const skyGrad = makeEl('linearGradient', { id: 'vintage-sky-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
         skyGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-sky-top)' }));
         skyGrad.appendChild(makeEl('stop', { offset: '55%', 'stop-color': 'var(--vintage-sky-mid)' }));
         skyGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-sky-horizon)' }));
         defs.appendChild(skyGrad);
 
-        // Upper-left sunset sky gradient (warm antique vermilion-coral sunset)
-        const sunsetGrad = makeEl('linearGradient', { id: 'vintage-sunset-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
-        sunsetGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-sunset-top)' }));
-        sunsetGrad.appendChild(makeEl('stop', { offset: '62%', 'stop-color': 'var(--vintage-sunset-mid)' }));
-        sunsetGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-sunset-sun)' }));
-        defs.appendChild(sunsetGrad);
+        // Watercolor-tinted 1880s chromolithograph foliage gradients
+        const leafDeepGrad = makeEl('radialGradient', { id: 'vintage-leaf-deep-grad', cx: '42%', cy: '36%', r: '66%' });
+        leafDeepGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-foliage-mid)' }));
+        leafDeepGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-foliage-deep)' }));
+        defs.appendChild(leafDeepGrad);
+
+        const leafMidGrad = makeEl('radialGradient', { id: 'vintage-leaf-mid-grad', cx: '38%', cy: '32%', r: '68%' });
+        leafMidGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-foliage-light)' }));
+        leafMidGrad.appendChild(makeEl('stop', { offset: '62%', 'stop-color': 'var(--vintage-foliage-mid)' }));
+        leafMidGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-foliage-deep)' }));
+        defs.appendChild(leafMidGrad);
+
+        // Warm sunlit chestnut trunk gradient
+        const trunkGrad = makeEl('linearGradient', { id: 'vintage-trunk-grad', x1: '0', y1: '0', x2: '1', y2: '0' });
+        trunkGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-bark-light)' }));
+        trunkGrad.appendChild(makeEl('stop', { offset: '46%', 'stop-color': 'var(--vintage-bark-mid)' }));
+        trunkGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-bark-dark)' }));
+        defs.appendChild(trunkGrad);
+
+        // Subtle stone-lithograph organic edge filter so SVG foliage & bark feel hand-printed on stone
+        const lithoFilter = makeEl('filter', { id: 'vintage-litho-rough', x: '-6%', y: '-6%', width: '112%', height: '112%' });
+        lithoFilter.appendChild(makeEl('feTurbulence', {
+          type: 'fractalNoise',
+          baseFrequency: '0.038',
+          numOctaves: '2',
+          seed: '19',
+          result: 'noise'
+        }));
+        lithoFilter.appendChild(makeEl('feDisplacementMap', {
+          in: 'SourceGraphic',
+          in2: 'noise',
+          scale: '2.4',
+          xChannelSelector: 'R',
+          yChannelSelector: 'G'
+        }));
+        defs.appendChild(lithoFilter);
 
         // Subtle warm sepia edge vignette over the entire aged lithograph sheet
-        const ageVig = makeEl('radialGradient', { id: 'vintage-age-vignette', cx: '50%', cy: '48%', r: '62%' });
-        ageVig.appendChild(makeEl('stop', { offset: '62%', 'stop-color': 'var(--vintage-paper)', 'stop-opacity': '0' }));
+        const ageVig = makeEl('radialGradient', { id: 'vintage-age-vignette', cx: '50%', cy: '48%', r: '64%' });
+        ageVig.appendChild(makeEl('stop', { offset: '68%', 'stop-color': 'var(--vintage-paper)', 'stop-opacity': '0' }));
         ageVig.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-ink)', 'stop-opacity': '0.16' }));
         defs.appendChild(ageVig);
 
@@ -3938,32 +4095,31 @@
         clip.appendChild(makeEl('rect', { x: plateX, y: plateY, width: plateW, height: plateH }));
         defs.appendChild(clip);
 
-        // Arched timber alcove clip path for the inner sky & tree backdrop
-        const alcoveD = [
-          `M ${plateX} ${archShoulderY}`,
-          `Q ${plateX + plateW * 0.24} ${archPeakY + 34}, ${centerPlateX - 110} ${archPeakY}`,
-          `L ${centerPlateX + 110} ${archPeakY}`,
-          `Q ${plateX + plateW * 0.76} ${archPeakY + 34}, ${plateX + plateW} ${archShoulderY}`,
-          `L ${plateX + plateW} ${plateY + plateH}`,
-          `L ${plateX} ${plateY + plateH} Z`
-        ].join(' ');
+        // Curved path matching the exact scroll ribbon in vintage_chromolitho_backdrop_1797616310500.jpg
+        const ribCurveY = plateY + plateH * 0.207;
+        const ribSagY = plateY + plateH * 0.242;
+        const ribCurve = makeEl('path', {
+          id: 'vintage-ribbon-curve',
+          d: `M ${Math.round(plateX + plateW * 0.355)} ${Math.round(ribCurveY)} Q ${centerPlateX} ${Math.round(ribSagY)} ${Math.round(plateX + plateW * 0.645)} ${Math.round(ribCurveY)}`
+        });
+        defs.appendChild(ribCurve);
 
-        // 1880s botanical leaf lithograph stipple & feathery leaf-hatch pattern
-        const stipple = makeEl('pattern', { id: 'pat-vintage-stipple', width: 26, height: 26, patternUnits: 'userSpaceOnUse' });
+        // 1880s botanical oak-leaf lithograph stipple & feathery leaf-hatch pattern
+        const stipple = makeEl('pattern', { id: 'pat-vintage-stipple', width: 28, height: 28, patternUnits: 'userSpaceOnUse' });
         stipple.appendChild(makeEl('path', {
-          d: 'M 2 7 C 6 2, 11 4, 12 8 C 8 10, 4 9, 2 7 Z M 14 16 C 18 11, 23 13, 24 18 C 20 19, 16 18, 14 16 Z',
+          d: 'M 2 7 C 6 2, 11 4, 13 8 C 8 11, 4 10, 2 7 Z M 15 17 C 19 12, 24 14, 26 19 C 21 21, 17 20, 15 17 Z',
           fill: 'var(--vintage-foliage-light)',
           stroke: 'var(--vintage-ink)',
           'stroke-width': '0.75',
-          opacity: '0.32'
+          opacity: '0.34'
         }));
         stipple.appendChild(makeEl('path', {
-          d: 'M 4 21 Q 9 16 13 21 M 16 5 Q 20 2 24 6',
+          d: 'M 4 22 Q 9 17 14 22 M 16 5 Q 21 2 25 6 M 9 12 L 12 15 M 20 11 L 23 14',
           fill: 'none',
           stroke: 'var(--vintage-ink)',
-          'stroke-width': '0.9',
+          'stroke-width': '0.85',
           'stroke-linecap': 'round',
-          opacity: '0.34'
+          opacity: '0.36'
         }));
         defs.appendChild(stipple);
 
@@ -3979,369 +4135,99 @@
         }));
         defs.appendChild(barkPat);
 
-        // Aged lithograph paper grain & subtle foxing speckles
-        const foxingPat = makeEl('pattern', { id: 'pat-vintage-foxing', width: 140, height: 140, patternUnits: 'userSpaceOnUse' });
-        [[18, 26, 1.3], [64, 14, 0.9], [112, 42, 1.5], [38, 88, 1.1], [94, 110, 1.4], [126, 94, 0.8], [72, 62, 1.0], [16, 124, 1.2]].forEach(([fx, fy, fr]) => {
-          foxingPat.appendChild(makeEl('circle', { cx: fx, cy: fy, r: fr, fill: 'var(--vintage-bark-dark)', opacity: '0.075' }));
-        });
-        defs.appendChild(foxingPat);
-
         svg.appendChild(defs);
 
+        const plateWrap = makeEl('g', { class: 'vintage-plate-wrap' });
         const plateContent = makeEl('g', { 'clip-path': 'url(#vintage-plate-clip)' });
 
-        // ===== LAYER 1: AGED PARCHMENT SHEET, UPPER CORNER VIGNETTES & ARCHED CELADON ALCOVE =====
+        // ===== LAYER 1: AUTHENTIC 1880s CHROMOLITHOGRAPH BACKDROP PRINT & ENGRAVED CREST INSCRIPTIONS =====
         const bgGroup = makeEl('g', { class: 'vintage-bg-layer' });
 
-        // Base aged parchment sheet
+        // Resilient archival fallback base beneath the chromolithograph print
         bgGroup.appendChild(makeEl('rect', {
           x: plateX,
           y: plateY,
           width: plateW,
           height: plateH,
-          fill: 'var(--vintage-paper)'
-        }));
-
-        // --- Upper-Left Corner Vignette: Antique Vermilion Sunset, Distant Hills & Country Church Steeple ---
-        const leftVigW = Math.round(plateW * 0.46);
-        const vigH = archShoulderY - plateY + 12;
-        bgGroup.appendChild(makeEl('rect', {
-          x: plateX,
-          y: plateY,
-          width: leftVigW,
-          height: vigH,
-          fill: 'url(#vintage-sunset-grad)',
-          opacity: '0.84'
-        }));
-        // Setting antique golden sun peeking over distant purple-olive ridge
-        const sunX = Math.round(plateX + leftVigW * 0.42);
-        const sunY = Math.round(plateY + vigH * 0.48);
-        bgGroup.appendChild(makeEl('circle', {
-          cx: sunX,
-          cy: sunY,
-          r: 20,
-          fill: 'var(--vintage-sunset-sun)',
-          opacity: '0.88'
-        }));
-        // Subtle sunset horizon bands
-        for (let b = 0; b < 4; b++) {
-          bgGroup.appendChild(makeEl('line', {
-            x1: plateX + 12,
-            y1: sunY - 22 + b * 8,
-            x2: plateX + leftVigW - 30,
-            y2: sunY - 22 + b * 8,
-            stroke: 'var(--vintage-sunset-mid)',
-            'stroke-width': '2',
-            opacity: '0.28'
-          }));
-        }
-        // Soft hills & engraved country chapel steeple on the left horizon
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${plateX} ${sunY + 8} Q ${plateX + leftVigW * 0.28} ${sunY - 14} ${plateX + leftVigW * 0.62} ${sunY + 10} T ${plateX + leftVigW} ${sunY + 6} L ${plateX + leftVigW} ${plateY + vigH} L ${plateX} ${plateY + vigH} Z`,
-          fill: 'var(--vintage-hill-far)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '0.9',
-          opacity: '0.78'
-        }));
-        // Country church steeple & cypress silhouettes
-        const chX = sunX + 18;
-        const chY = sunY + 34;
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${chX - 18} ${chY} L ${chX - 18} ${chY - 14} L ${chX - 6} ${chY - 22} L ${chX + 6} ${chY - 14} L ${chX + 6} ${chY} Z M ${chX - 3} ${chY - 20} L ${chX} ${chY - 46} L ${chX + 3} ${chY - 20} Z`,
-          fill: 'var(--vintage-paper)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1.1',
-          opacity: '0.75'
-        }));
-        // Tall slender cypress trees beside the sunset ridge
-        [chX + 76, chX + 94].forEach((cx, i) => {
-          const cy = sunY + 26;
-          bgGroup.appendChild(makeEl('path', {
-            d: `M ${cx} ${cy} Q ${cx - 8} ${cy - 28} ${cx} ${cy - (i === 0 ? 64 : 52)} Q ${cx + 8} ${cy - 28} ${cx} ${cy} Z`,
-            fill: 'var(--vintage-foliage-deep)',
-            stroke: 'var(--vintage-ink)',
-            'stroke-width': '0.9',
-            opacity: '0.72'
-          }));
-        });
-
-        // --- Upper-Right Corner Vignette: Sunlit Meadow Hills, Cypresses, Wooden Gate & Red-Roofed Cottage ---
-        const rightVigX = Math.round(plateX + plateW * 0.54);
-        const rightVigW = plateX + plateW - rightVigX;
-        bgGroup.appendChild(makeEl('rect', {
-          x: rightVigX,
-          y: plateY,
-          width: rightVigW,
-          height: vigH,
-          fill: 'var(--vintage-sky-horizon)',
-          opacity: '0.86'
-        }));
-        const rHillY = Math.round(plateY + vigH * 0.56);
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${rightVigX} ${rHillY + 6} Q ${rightVigX + rightVigW * 0.38} ${rHillY - 18} ${rightVigX + rightVigW * 0.78} ${rHillY - 4} L ${plateX + plateW} ${rHillY} L ${plateX + plateW} ${plateY + vigH} L ${rightVigX} ${plateY + vigH} Z`,
-          fill: 'var(--vintage-hill-near)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '0.9',
-          opacity: '0.72'
-        }));
-        // Tall cypresses & charming red-roofed country cottage on upper right
-        [rightVigX + 46, rightVigX + Math.round(rightVigW * 0.56), rightVigX + Math.round(rightVigW * 0.72)].forEach((cx, i) => {
-          const cy = rHillY + 14;
-          bgGroup.appendChild(makeEl('path', {
-            d: `M ${cx} ${cy} Q ${cx - 7} ${cy - 24} ${cx} ${cy - (52 + i * 6)} Q ${cx + 7} ${cy - 24} ${cx} ${cy} Z`,
-            fill: 'var(--vintage-foliage-mid)',
-            stroke: 'var(--vintage-ink)',
-            'stroke-width': '0.9',
-            opacity: '0.74'
-          }));
-        });
-        const cotX = plateX + plateW - 86;
-        const cotY = rHillY + 20;
-        bgGroup.appendChild(makeEl('rect', { x: cotX, y: cotY - 22, width: 46, height: 24, fill: 'var(--vintage-paper)', stroke: 'var(--vintage-ink)', 'stroke-width': '1.1', opacity: '0.84' }));
-        bgGroup.appendChild(makeEl('polygon', { points: `${cotX - 5},${cotY - 22} ${cotX + 23},${cotY - 38} ${cotX + 51},${cotY - 22}`, fill: 'var(--vintage-apple)', stroke: 'var(--vintage-ink)', 'stroke-width': '1.1', opacity: '0.82' }));
-        // Delicate white country picket fence
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${rightVigX + 110} ${cotY + 2} L ${cotX - 8} ${cotY + 2} M ${rightVigX + 110} ${cotY + 9} L ${cotX - 8} ${cotY + 9}`,
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1',
-          opacity: '0.46'
-        }));
-
-        // --- Arched Inner Sky Alcove (Muted Celadon-Slate Blue -> Warm Aged Buff) ---
-        bgGroup.appendChild(makeEl('path', {
-          d: alcoveD,
           fill: 'url(#vintage-sky-grad)'
         }));
 
-        // --- Arched Rustic Chestnut-Bark Timber Pediment Border framing the tree shoulders ---
-        const pedimentCurve = `M ${plateX - 4} ${archShoulderY} Q ${plateX + plateW * 0.24} ${archPeakY + 34}, ${centerPlateX - 108} ${archPeakY} L ${centerPlateX + 108} ${archPeakY} Q ${plateX + plateW * 0.76} ${archPeakY + 34}, ${plateX + plateW + 4} ${archShoulderY}`;
-        bgGroup.appendChild(makeEl('path', {
-          d: pedimentCurve,
-          fill: 'none',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '14',
-          'stroke-linecap': 'round'
-        }));
-        bgGroup.appendChild(makeEl('path', {
-          d: pedimentCurve,
-          fill: 'none',
-          stroke: 'var(--vintage-bark-mid)',
-          'stroke-width': '9.5',
-          'stroke-linecap': 'round'
-        }));
-        bgGroup.appendChild(makeEl('path', {
-          d: pedimentCurve,
-          fill: 'none',
-          stroke: 'var(--vintage-bark-light)',
-          'stroke-width': '2.4',
-          'stroke-dasharray': '14 9',
-          opacity: '0.72'
-        }));
+        // Museum-grade generated 1880s chromolithograph print backdrop
+        const backdropImg = makeEl('image', {
+          href: '/src/assets/images/vintage_chromolitho_backdrop_1797616310500.jpg',
+          x: plateX,
+          y: plateY,
+          width: plateW,
+          height: plateH,
+          preserveAspectRatio: 'xMidYMid slice',
+          class: 'vintage-plate-artwork'
+        });
+        backdropImg.setAttributeNS(XLINK_NS, 'xlink:href', '/src/assets/images/vintage_chromolitho_backdrop_1797616310500.jpg');
+        bgGroup.appendChild(backdropImg);
 
-        // --- Top Trailing Green Ivy Garland running horizontally across the top of the print ---
-        const garlandY = plateY + 28;
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${plateX + 14} ${garlandY} Q ${plateX + plateW * 0.25} ${garlandY - 5} ${centerPlateX - 118} ${garlandY + 2} M ${centerPlateX + 118} ${garlandY + 2} Q ${plateX + plateW * 0.75} ${garlandY - 5} ${plateX + plateW - 14} ${garlandY}`,
-          fill: 'none',
-          stroke: 'var(--vintage-foliage-deep)',
-          'stroke-width': '1.6',
-          opacity: '0.78'
-        }));
-        for (let ix = plateX + 26; ix < plateX + plateW - 22; ix += 28) {
-          if (Math.abs(ix - centerPlateX) < 126) continue;
-          const flip = ((ix / 28) | 0) % 2 === 0 ? 1 : -1;
-          bgGroup.appendChild(makeEl('path', {
-            d: `M ${ix} ${garlandY} C ${ix - 5} ${garlandY + flip * 6}, ${ix - 2} ${garlandY + flip * 12}, ${ix + 4} ${garlandY + flip * 10} C ${ix + 8} ${garlandY + flip * 6}, ${ix + 4} ${garlandY + flip * 2}, ${ix} ${garlandY} Z`,
-            fill: flip > 0 ? 'var(--vintage-foliage-mid)' : 'var(--vintage-foliage-light)',
-            stroke: 'var(--vintage-ink)',
-            'stroke-width': '0.9',
-            opacity: '0.84'
-          }));
-        }
-
-        // --- Top Center Antique Olive-Laurel Wreath Crest & Curved Parchment Scroll Banner ---
-        const crestY = plateY + 78;
-        const crestGroup = makeEl('g', { class: 'vintage-crest' });
-        // Outer golden-olive laurel wreath
-        crestGroup.appendChild(makeEl('ellipse', {
-          cx: centerPlateX,
-          cy: crestY,
-          rx: 98,
-          ry: 54,
-          fill: 'var(--vintage-foliage-mid)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1.8'
-        }));
-        // Individual laurel leaves ringing the wreath
-        for (let a = 0; a < 24; a++) {
-          const ang = (a / 24) * Math.PI * 2;
-          const lx = centerPlateX + Math.cos(ang) * 90;
-          const ly = crestY + Math.sin(ang) * 48;
-          const deg = Math.round((ang * 180) / Math.PI + 90);
-          crestGroup.appendChild(makeEl('ellipse', {
-            cx: lx.toFixed(1),
-            cy: ly.toFixed(1),
-            rx: '8',
-            ry: '3.6',
-            transform: `rotate(${deg} ${lx.toFixed(1)} ${ly.toFixed(1)})`,
-            fill: a % 2 === 0 ? 'var(--vintage-foliage-light)' : 'var(--vintage-foliage-mid)',
-            stroke: 'var(--vintage-ink)',
-            'stroke-width': '0.9'
-          }));
-        }
-        // Inner warm heirloom medallion inside the laurel wreath
-        crestGroup.appendChild(makeEl('ellipse', {
-          cx: centerPlateX,
-          cy: crestY,
-          rx: 76,
-          ry: 40,
-          fill: 'var(--vintage-medallion-bg)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1.5'
-        }));
-        crestGroup.appendChild(makeEl('ellipse', {
-          cx: centerPlateX,
-          cy: crestY,
-          rx: 70,
-          ry: 34,
-          fill: 'none',
+        // Classical engraved serif title centered inside the painted olive-laurel wreath
+        const wreathY = Math.round(plateY + plateH * 0.109);
+        const wreathFontSize = Math.max(15, Math.round(plateW * 0.0145));
+        const wreathRuleW = Math.round(plateW * 0.036);
+        bgGroup.appendChild(makeEl('line', {
+          x1: centerPlateX - wreathRuleW,
+          y1: wreathY - Math.round(wreathFontSize * 1.15),
+          x2: centerPlateX + wreathRuleW,
+          y2: wreathY - Math.round(wreathFontSize * 1.15),
           stroke: 'var(--vintage-gold-dark)',
-          'stroke-width': '1',
-          'stroke-dasharray': '3 2'
+          'stroke-width': '1.2',
+          opacity: '0.68'
         }));
-        // Engraved botanical oak-acorn & starburst emblem inside the top crest
-        crestGroup.appendChild(makeEl('path', {
-          d: `M ${centerPlateX} ${crestY - 18} L ${centerPlateX} ${crestY + 18} M ${centerPlateX - 24} ${crestY} L ${centerPlateX + 24} ${crestY} M ${centerPlateX - 15} ${crestY - 11} L ${centerPlateX + 15} ${crestY + 11} M ${centerPlateX + 15} ${crestY - 11} L ${centerPlateX - 15} ${crestY + 11}`,
+        bgGroup.appendChild(makeEl('line', {
+          x1: centerPlateX - Math.round(wreathRuleW * 0.72),
+          y1: wreathY + Math.round(wreathFontSize * 0.75),
+          x2: centerPlateX + Math.round(wreathRuleW * 0.72),
+          y2: wreathY + Math.round(wreathFontSize * 0.75),
           stroke: 'var(--vintage-gold-dark)',
-          'stroke-width': '1.1',
-          opacity: '0.55'
+          'stroke-width': '1.2',
+          opacity: '0.68'
         }));
         const crestTitle = makeEl('text', {
           x: centerPlateX,
-          y: crestY + 5,
+          y: wreathY + Math.round(wreathFontSize * 0.22),
           'text-anchor': 'middle',
           fill: 'var(--ink-primary)',
-          'font-family': "Georgia, 'Palatino Linotype', serif",
-          'font-size': '13',
+          'font-family': "Georgia, 'Palatino Linotype', 'Book Antiqua', serif",
+          'font-size': String(wreathFontSize),
           'font-weight': '700',
-          'letter-spacing': '2.4'
+          'letter-spacing': (wreathFontSize * 0.16).toFixed(1),
+          opacity: '0.88'
         });
         crestTitle.textContent = 'LINEAGE';
-        crestGroup.appendChild(crestTitle);
+        bgGroup.appendChild(crestTitle);
 
-        // Curved antique parchment scroll ribbon right beneath the laurel wreath
-        const ribY = archPeakY + 4;
-        crestGroup.appendChild(makeEl('path', {
-          d: `M ${centerPlateX - 134} ${ribY + 6} Q ${centerPlateX} ${ribY - 16} ${centerPlateX + 134} ${ribY + 6} L ${centerPlateX + 148} ${ribY - 16} Q ${centerPlateX} ${ribY - 34} ${centerPlateX - 148} ${ribY - 16} Z`,
-          fill: 'var(--vintage-medallion-bg)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1.6',
-          'stroke-linejoin': 'round'
-        }));
-        const ribText = makeEl('text', {
-          x: centerPlateX,
-          y: ribY - 7,
-          'text-anchor': 'middle',
-          fill: 'var(--ink-secondary)',
-          'font-family': "Georgia, 'Palatino Linotype', serif",
-          'font-size': '11.5',
+        // Curved classical inscription along the painted parchment scroll ribbon
+        const ribFontSize = Math.max(13, Math.round(plateW * 0.0128));
+        const ribTextEl = makeEl('text', {
+          fill: 'var(--ink-primary)',
+          'font-family': "Georgia, 'Palatino Linotype', 'Book Antiqua', serif",
+          'font-size': String(ribFontSize),
           'font-weight': '700',
-          'letter-spacing': '3.6'
-        });
-        ribText.textContent = 'FAMILY RECORD';
-        crestGroup.appendChild(ribText);
-        bgGroup.appendChild(crestGroup);
-
-        // --- Lower Pastoral River Valley Vignette (Calm River, Distant Hills, Paddle Steamer, Stone Bridge Train & Manor House) ---
-        const riverTopY = horizonY + 14;
-        const riverBotY = Math.min(plateY + plateH - 20, trunkRootY + 28);
-
-        // Distant soft olive hills behind the river
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${plateX} ${riverTopY} Q ${plateX + plateW * 0.18} ${riverTopY - 34} ${plateX + plateW * 0.42} ${riverTopY - 8} T ${plateX + plateW} ${riverTopY - 18} L ${plateX + plateW} ${riverBotY} L ${plateX} ${riverBotY} Z`,
-          fill: 'var(--vintage-hill-near)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '0.9',
-          opacity: '0.68'
-        }));
-        // Calm silver-sage antique river stretching across the lower valley
-        bgGroup.appendChild(makeEl('rect', {
-          x: plateX,
-          y: riverTopY + 10,
-          width: plateW,
-          height: Math.max(58, riverBotY - riverTopY - 10),
-          fill: 'var(--vintage-river)',
+          'letter-spacing': (ribFontSize * 0.24).toFixed(1),
           opacity: '0.84'
-        }));
-        // Delicate river ripples
-        for (let r = 0; r < 6; r++) {
-          const rx = plateX + 90 + r * (plateW / 6.2);
-          const ry = riverTopY + 26 + (r % 2) * 14;
-          bgGroup.appendChild(makeEl('line', {
-            x1: Math.round(rx),
-            y1: ry,
-            x2: Math.round(rx + 64),
-            y2: ry,
-            stroke: 'var(--vintage-ink)',
-            'stroke-width': '0.8',
-            opacity: '0.2'
-          }));
-        }
-
-        // Tiny engraved antique river steamboat on left side of river
-        const boatX = Math.round(plateX + plateW * 0.34);
-        const boatY = riverTopY + 28;
-        const riverDetails = makeEl('g', { opacity: '0.58', stroke: 'var(--vintage-ink)', 'stroke-width': '1', 'stroke-linejoin': 'round' });
-        riverDetails.appendChild(makeEl('path', {
-          d: `M ${boatX - 24} ${boatY} L ${boatX + 26} ${boatY} L ${boatX + 20} ${boatY + 7} L ${boatX - 20} ${boatY + 7} Z M ${boatX - 14} ${boatY} L ${boatX - 14} ${boatY - 9} L ${boatX + 14} ${boatY - 9} L ${boatX + 14} ${boatY} Z M ${boatX - 4} ${boatY - 9} L ${boatX - 4} ${boatY - 18} M ${boatX + 2} ${boatY - 9} L ${boatX + 2} ${boatY - 18}`,
-          fill: 'var(--vintage-medallion-bg)'
-        }));
-        // Wisp of steamboat smoke
-        riverDetails.appendChild(makeEl('path', {
-          d: `M ${boatX - 4} ${boatY - 19} Q ${boatX - 16} ${boatY - 25} ${boatX - 30} ${boatY - 21}`,
-          fill: 'none',
-          'stroke-dasharray': '3 2'
-        }));
-
-        // Stone-arched railroad bridge & tiny vintage steam train on left river bank
-        const brX = Math.round(plateX + plateW * 0.16);
-        const brY = riverTopY + 52;
-        riverDetails.appendChild(makeEl('path', {
-          d: `M ${brX - 75} ${brY} L ${brX + 85} ${brY} L ${brX + 85} ${brY + 18} L ${brX + 58} ${brY + 18} Q ${brX + 42} ${brY + 4} ${brX + 26} ${brY + 18} L ${brX + 14} ${brY + 18} Q ${brX - 2} ${brY + 4} ${brX - 18} ${brY + 18} L ${brX - 30} ${brY + 18} Q ${brX - 46} ${brY + 4} ${brX - 62} ${brY + 18} L ${brX - 75} ${brY + 18} Z`,
-          fill: 'var(--vintage-paper-edge)'
-        }));
-        // Tiny locomotive & 3 carriages crossing the stone bridge
-        riverDetails.appendChild(makeEl('rect', { x: brX - 44, y: brY - 9, width: 16, height: 8, fill: 'var(--vintage-apple)' }));
-        [brX - 24, brX - 2, brX + 20].forEach(cx => {
-          riverDetails.appendChild(makeEl('rect', { x: cx, y: brY - 8, width: 18, height: 7, fill: 'var(--vintage-gold)' }));
         });
-
-        // Charming red-roofed Victorian country house nestled on the right riverbank
-        const hX = Math.round(plateX + plateW * 0.72);
-        const hY = riverTopY + 62;
-        riverDetails.appendChild(makeEl('rect', { x: hX - 34, y: hY - 30, width: 56, height: 32, fill: 'var(--vintage-medallion-bg)' }));
-        riverDetails.appendChild(makeEl('polygon', { points: `${hX - 40},${hY - 30} ${hX - 6},${hY - 48} ${hX + 28},${hY - 30}`, fill: 'var(--vintage-apple)' }));
-        riverDetails.appendChild(makeEl('rect', { x: hX + 22, y: hY - 22, width: 28, height: 24, fill: 'var(--vintage-medallion-bg)' }));
-        riverDetails.appendChild(makeEl('polygon', { points: `${hX + 19},${hY - 22} ${hX + 36},${hY - 34} ${hX + 53},${hY - 22}`, fill: 'var(--vintage-apple)' }));
-        // Tiny dark windows
-        [-22, -6, 10].forEach(dx => {
-          riverDetails.appendChild(makeEl('rect', { x: hX + dx, y: hY - 22, width: 6, height: 9, fill: 'var(--vintage-ink)', opacity: '0.65' }));
+        const ribTextPath = makeEl('textPath', {
+          href: '#vintage-ribbon-curve',
+          startOffset: '50%',
+          'text-anchor': 'middle'
         });
-        bgGroup.appendChild(riverDetails);
-
-        // Foreground earthy meadow slope grounding the oak roots
-        bgGroup.appendChild(makeEl('path', {
-          d: `M ${plateX} ${trunkRootY - 16} Q ${trunkCenterX} ${trunkRootY - 58} ${plateX + plateW} ${trunkRootY - 10} L ${plateX + plateW} ${plateY + plateH} L ${plateX} ${plateY + plateH} Z`,
-          fill: 'var(--vintage-meadow)',
-          stroke: 'var(--vintage-ink)',
-          'stroke-width': '1',
-          opacity: '0.68'
-        }));
+        ribTextPath.setAttributeNS(XLINK_NS, 'xlink:href', '#vintage-ribbon-curve');
+        ribTextPath.textContent = 'FAMILY RECORD';
+        ribTextEl.appendChild(ribTextPath);
+        bgGroup.appendChild(ribTextEl);
 
         plateContent.appendChild(bgGroup);
 
-        // ===== LAYER 2: LUSH 1880s CHROMOLITHOGRAPH FEATHERY LEAF CANOPY =====
-        const canopyGroup = makeEl('g', { class: 'vintage-canopy-layer' });
+        // ===== LAYER 2: PAINTERLY 1880s CHROMOLITHOGRAPH FEATHERY LEAF CANOPY =====
+        const canopyGroup = makeEl('g', {
+          class: 'vintage-canopy-layer',
+          filter: 'url(#vintage-litho-rough)'
+        });
         const crownNodes = Array.from(nodes.values()).filter(n => n.depth >= 1);
         const canopyTargets = crownNodes.length ? crownNodes : Array.from(nodes.values());
         const clusters = [];
@@ -4351,22 +4237,22 @@
           const cy = n.y + n.h / 2;
           const h1 = hashUnit(n.person.id + ':vc1');
           const h2 = hashUnit(n.person.id + ':vc2');
-          const r = 108 + Math.round(h1 * 32);
+          const r = 106 + Math.round(h1 * 30);
           clusters.push({ x: cx, y: cy - 6, r });
-          clusters.push({ x: cx - 80 - Math.round(h2 * 18), y: cy + 8, r: Math.round(r * 0.78) });
-          clusters.push({ x: cx + 80 + Math.round(h1 * 18), y: cy + 6, r: Math.round(r * 0.78) });
-          clusters.push({ x: cx + Math.round((h2 - 0.5) * 40), y: cy - 66, r: Math.round(r * 0.72) });
+          clusters.push({ x: cx - 78 - Math.round(h2 * 18), y: cy + 8, r: Math.round(r * 0.76) });
+          clusters.push({ x: cx + 78 + Math.round(h1 * 18), y: cy + 6, r: Math.round(r * 0.76) });
+          clusters.push({ x: cx + Math.round((h2 - 0.5) * 38), y: cy - 64, r: Math.round(r * 0.7) });
         });
 
         if (canopyTargets.length) {
           const cMinX = Math.min(...canopyTargets.map(n => n.x)) + 16;
           const cMaxX = Math.max(...canopyTargets.map(n => n.x + n.w)) - 16;
           const cMinY = Math.min(...canopyTargets.map(n => n.y)) + 16;
-          const cMaxY = Math.max(...canopyTargets.map(n => n.y + n.h), trunkForkY + 28);
+          const cMaxY = Math.max(...canopyTargets.map(n => n.y + n.h), trunkForkY + 24);
           const spanX = Math.max(280, cMaxX - cMinX);
           const spanY = Math.max(190, cMaxY - cMinY);
-          const cols = Math.max(3, Math.min(8, Math.round(spanX / 168)));
-          const rows = Math.max(2, Math.min(6, Math.round(spanY / 148)));
+          const cols = Math.max(3, Math.min(8, Math.round(spanX / 172)));
+          const rows = Math.max(2, Math.min(6, Math.round(spanY / 152)));
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               const tX = cols === 1 ? 0.5 : c / (cols - 1);
@@ -4375,26 +4261,26 @@
               const py = cMinY + tY * spanY;
               const normX = (tX - 0.5) * 2;
               const normY = (tY - 0.5) * 2;
-              if (normX * normX + normY * normY > 1.38) continue;
+              if (normX * normX + normY * normY > 1.36) continue;
               clusters.push({
                 x: Math.round(px + (hashUnit(`vfx:${r}:${c}`) - 0.5) * 28),
                 y: Math.round(py + (hashUnit(`vfy:${r}:${c}`) - 0.5) * 24),
-                r: 110 + Math.round(hashUnit(`vfr:${r}:${c}`) * 30)
+                r: 108 + Math.round(hashUnit(`vfr:${r}:${c}`) * 28)
               });
             }
           }
         }
 
-        // Feathery 12-lobe botanical leaf-cluster silhouette
+        // Feathery 14-lobe botanical oak-leaf cluster silhouette
         function scallopedPath(cx, cy, r, seed) {
-          const lobes = 12;
+          const lobes = 14;
           const pts = [];
           for (let i = 0; i < lobes; i++) {
             const a0 = (i / lobes) * Math.PI * 2;
             const aMid = ((i + 0.5) / lobes) * Math.PI * 2;
             const a1 = ((i + 1) / lobes) * Math.PI * 2;
-            const bump = r * (0.93 + hashUnit(`${seed}:${i}`) * 0.22);
-            const dip = r * 0.82;
+            const bump = r * (0.92 + hashUnit(`${seed}:${i}`) * 0.24);
+            const dip = r * 0.8;
             const x0 = cx + Math.cos(a0) * dip;
             const y0 = cy + Math.sin(a0) * dip;
             const xm = cx + Math.cos(aMid) * bump;
@@ -4408,34 +4294,37 @@
           return pts.join(' ');
         }
 
-        // Pass 1: Engraved sepia ink outer contour
+        // Pass 1: Soft engraved sepia ink outer contour
         clusters.forEach((c, idx) => {
           canopyGroup.appendChild(makeEl('path', {
-            d: scallopedPath(c.x, c.y, c.r + 3.5, `s1:${idx}`),
-            fill: 'var(--vintage-ink)'
+            d: scallopedPath(c.x, c.y, c.r + 3, `s1:${idx}`),
+            fill: 'var(--vintage-ink)',
+            opacity: '0.86'
           }));
         });
-        // Pass 2: Deep antique woodland shadow olive
+        // Pass 2: Deep antique woodland shadow olive gradient
         clusters.forEach((c, idx) => {
           canopyGroup.appendChild(makeEl('path', {
             d: scallopedPath(c.x, c.y + 3, c.r, `s1:${idx}`),
-            fill: 'var(--vintage-foliage-deep)'
+            fill: 'url(#vintage-leaf-deep-grad)',
+            opacity: '0.96'
           }));
         });
-        // Pass 3: Main hand-tinted 1880s moss green
+        // Pass 3: Main hand-tinted 1880s moss green watercolor clusters
         clusters.forEach((c, idx) => {
           canopyGroup.appendChild(makeEl('path', {
             d: scallopedPath(c.x - 3, c.y - 5, Math.max(36, c.r - 12), `s1:${idx}`),
-            fill: 'var(--vintage-foliage-mid)'
+            fill: 'url(#vintage-leaf-mid-grad)',
+            opacity: '0.92'
           }));
         });
-        // Pass 4: Sunlit warm chartreuse-sage & golden-olive chromolithograph highlights
+        // Pass 4: Sunlit warm chartreuse-sage & golden-olive lithograph highlights
         clusters.forEach((c, idx) => {
           const fillCol = idx % 3 === 0 ? 'var(--vintage-foliage-warm)' : 'var(--vintage-foliage-light)';
           canopyGroup.appendChild(makeEl('path', {
-            d: scallopedPath(c.x - 9, c.y - 16, Math.max(24, Math.round(c.r * 0.56)), `s2:${idx}`),
+            d: scallopedPath(c.x - 9, c.y - 16, Math.max(24, Math.round(c.r * 0.54)), `s2:${idx}`),
             fill: fillCol,
-            opacity: idx % 3 === 0 ? '0.45' : '0.62'
+            opacity: idx % 3 === 0 ? '0.42' : '0.56'
           }));
         });
         // Pass 5: Fine etched leaf-cluster stipple overlay
@@ -4448,44 +4337,43 @@
 
         plateContent.appendChild(canopyGroup);
 
-        // ===== LAYER 3: WARM CHESTNUT-SIENNA ENGRAVED TRUNK, CLIMBING IVY & ROOTS =====
-        const trunkGroup = makeEl('g', { class: 'surface-layer' });
+        // ===== LAYER 3: WARM CHESTNUT-SIENNA ENGRAVED TRUNK, CLIMBING IVY & ROOT KNOLL =====
+        const trunkGroup = makeEl('g', {
+          class: 'surface-layer',
+          filter: 'url(#vintage-litho-rough)'
+        });
         const trunkTopY = trunkForkY - 18;
-        const trunkW = Math.min(116, 68 + maxDepth * 10);
+        const trunkW = Math.min(120, 72 + maxDepth * 10);
         const halfT = Math.round(trunkW / 2);
         const midY = Math.round((trunkTopY + trunkRootY) / 2);
 
+        // Soft grounding shadow integrating the trunk directly into the chromolithograph's mossy foreground knoll
         trunkGroup.appendChild(makeEl('ellipse', {
           cx: trunkCenterX,
-          cy: trunkRootY + 12,
-          rx: Math.min(plateW * 0.42, 310 + maxDepth * 18),
-          ry: 44,
+          cy: trunkRootY + 10,
+          rx: Math.min(plateW * 0.34, 240 + maxDepth * 14),
+          ry: 34,
           fill: 'var(--vintage-foliage-deep)',
-          opacity: '0.28'
+          opacity: '0.32'
         }));
 
-        const rootSpread = Math.round(halfT * 3.2);
+        const rootSpread = Math.round(halfT * 3.1);
         const trunkD = [
           `M ${trunkCenterX - halfT} ${trunkTopY}`,
-          `C ${trunkCenterX - halfT + 6} ${midY - 30}, ${trunkCenterX - halfT - 12} ${trunkRootY - 82}, ${trunkCenterX - rootSpread} ${trunkRootY + 12}`,
-          `Q ${trunkCenterX - rootSpread * 0.62} ${trunkRootY + 24}, ${trunkCenterX - halfT * 1.15} ${trunkRootY + 6}`,
-          `Q ${trunkCenterX - halfT * 0.3} ${trunkRootY + 28}, ${trunkCenterX + halfT * 0.2} ${trunkRootY + 8}`,
-          `Q ${trunkCenterX + halfT * 1.1} ${trunkRootY + 26}, ${trunkCenterX + rootSpread} ${trunkRootY + 14}`,
+          `C ${trunkCenterX - halfT + 6} ${midY - 30}, ${trunkCenterX - halfT - 12} ${trunkRootY - 82}, ${trunkCenterX - rootSpread} ${trunkRootY + 10}`,
+          `Q ${trunkCenterX - rootSpread * 0.62} ${trunkRootY + 22}, ${trunkCenterX - halfT * 1.15} ${trunkRootY + 5}`,
+          `Q ${trunkCenterX - halfT * 0.3} ${trunkRootY + 26}, ${trunkCenterX + halfT * 0.2} ${trunkRootY + 7}`,
+          `Q ${trunkCenterX + halfT * 1.1} ${trunkRootY + 24}, ${trunkCenterX + rootSpread} ${trunkRootY + 12}`,
           `C ${trunkCenterX + halfT + 14} ${trunkRootY - 82}, ${trunkCenterX + halfT - 4} ${midY - 28}, ${trunkCenterX + halfT} ${trunkTopY}`,
           'Z'
         ].join(' ');
 
         trunkGroup.appendChild(makeEl('path', {
           d: trunkD,
-          fill: 'var(--vintage-bark-mid)',
+          fill: 'url(#vintage-trunk-grad)',
           stroke: 'var(--vintage-ink)',
-          'stroke-width': '2.5',
+          'stroke-width': '2.4',
           'stroke-linejoin': 'round'
-        }));
-        trunkGroup.appendChild(makeEl('path', {
-          d: `M ${trunkCenterX + 4} ${trunkTopY + 6} C ${trunkCenterX + 12} ${midY}, ${trunkCenterX + halfT * 0.6} ${trunkRootY - 58}, ${trunkCenterX + rootSpread * 0.85} ${trunkRootY + 10} Q ${trunkCenterX + halfT} ${trunkRootY + 18} ${trunkCenterX + 12} ${trunkRootY + 4} C ${trunkCenterX + 8} ${midY}, ${trunkCenterX + 2} ${trunkTopY + 10} ${trunkCenterX + 4} ${trunkTopY + 6} Z`,
-          fill: 'var(--vintage-bark-dark)',
-          opacity: '0.52'
         }));
         trunkGroup.appendChild(makeEl('path', {
           d: trunkD,
@@ -4493,51 +4381,51 @@
         }));
         trunkGroup.appendChild(makeEl('path', {
           d: [
-            `M ${trunkCenterX - halfT * 0.55} ${trunkTopY + 28} C ${trunkCenterX - halfT * 0.65} ${midY}, ${trunkCenterX - halfT * 0.9} ${trunkRootY - 45}, ${trunkCenterX - rootSpread * 0.78} ${trunkRootY + 12}`,
-            `M ${trunkCenterX - 6} ${trunkTopY + 46} C ${trunkCenterX - 10} ${midY + 12}, ${trunkCenterX - 24} ${trunkRootY - 32}, ${trunkCenterX - halfT * 0.7} ${trunkRootY + 10}`,
-            `M ${trunkCenterX + halfT * 0.35} ${trunkTopY + 34} C ${trunkCenterX + halfT * 0.45} ${midY + 6}, ${trunkCenterX + halfT * 0.85} ${trunkRootY - 38}, ${trunkCenterX + rootSpread * 0.72} ${trunkRootY + 12}`
+            `M ${trunkCenterX - halfT * 0.55} ${trunkTopY + 28} C ${trunkCenterX - halfT * 0.65} ${midY}, ${trunkCenterX - halfT * 0.9} ${trunkRootY - 45}, ${trunkCenterX - rootSpread * 0.78} ${trunkRootY + 10}`,
+            `M ${trunkCenterX - 6} ${trunkTopY + 46} C ${trunkCenterX - 10} ${midY + 12}, ${trunkCenterX - 24} ${trunkRootY - 32}, ${trunkCenterX - halfT * 0.7} ${trunkRootY + 8}`,
+            `M ${trunkCenterX + halfT * 0.35} ${trunkTopY + 34} C ${trunkCenterX + halfT * 0.45} ${midY + 6}, ${trunkCenterX + halfT * 0.85} ${trunkRootY - 38}, ${trunkCenterX + rootSpread * 0.72} ${trunkRootY + 10}`
           ].join(' '),
           fill: 'none',
           stroke: 'var(--vintage-ink)',
-          'stroke-width': '1.8',
+          'stroke-width': '1.7',
           'stroke-linecap': 'round',
           opacity: '0.62'
         }));
 
-        // Delicate climbing green ivy vine twining organically up the chestnut trunk (just like the reference!)
-        const ivyPathD = `M ${trunkCenterX - halfT * 0.65} ${trunkRootY - 40} C ${trunkCenterX + halfT * 0.5} ${midY + 64}, ${trunkCenterX - halfT * 0.55} ${midY - 8}, ${trunkCenterX + halfT * 0.42} ${trunkTopY + 46}`;
+        // Delicate climbing green ivy vine twining organically up the chestnut trunk
+        const ivyPathD = `M ${trunkCenterX - halfT * 0.65} ${trunkRootY - 38} C ${trunkCenterX + halfT * 0.5} ${midY + 64}, ${trunkCenterX - halfT * 0.55} ${midY - 8}, ${trunkCenterX + halfT * 0.42} ${trunkTopY + 46}`;
         trunkGroup.appendChild(makeEl('path', {
           d: ivyPathD,
           fill: 'none',
           stroke: 'var(--vintage-foliage-deep)',
-          'stroke-width': '2.4',
+          'stroke-width': '2.2',
           'stroke-linecap': 'round'
         }));
-        for (let s = 0; s < 8; s++) {
-          const t = (s + 0.5) / 8;
-          const iy = Math.round((trunkRootY - 40) * (1 - t) + (trunkTopY + 46) * t);
-          const ix = Math.round(trunkCenterX + Math.sin(t * Math.PI * 2.4) * (halfT * 0.48));
+        for (let s = 0; s < 9; s++) {
+          const t = (s + 0.5) / 9;
+          const iy = Math.round((trunkRootY - 38) * (1 - t) + (trunkTopY + 46) * t);
+          const ix = Math.round(trunkCenterX + Math.sin(t * Math.PI * 2.5) * (halfT * 0.48));
           const side = s % 2 === 0 ? 1 : -1;
           trunkGroup.appendChild(makeEl('path', {
             d: `M ${ix} ${iy} C ${ix + side * 8} ${iy - 8}, ${ix + side * 14} ${iy - 2}, ${ix + side * 10} ${iy + 6} C ${ix + side * 4} ${iy + 6}, ${ix} ${iy + 2}, ${ix} ${iy} Z`,
             fill: s % 2 === 0 ? 'var(--vintage-foliage-light)' : 'var(--vintage-foliage-mid)',
             stroke: 'var(--vintage-ink)',
-            'stroke-width': '1'
+            'stroke-width': '0.95'
           }));
         }
 
-        // Foreground mossy shrubs framing the lower root knoll
+        // Low mossy fern tufts hugging the flared root collar so the tree blends naturally into the painted meadow
         [-1, 1].forEach(side => {
-          for (let b = 0; b < 4; b++) {
-            const bx = trunkCenterX + side * (rootSpread * 0.8 + b * 70);
-            const by = trunkRootY + 6 + (b % 2) * 14;
-            if (bx < plateX + 20 || bx > plateX + plateW - 20) continue;
+          for (let b = 0; b < 3; b++) {
+            const bx = trunkCenterX + side * (rootSpread * 0.72 + b * 48);
+            const by = trunkRootY + 6 + (b % 2) * 8;
+            if (bx < plateX + 24 || bx > plateX + plateW - 24) continue;
             trunkGroup.appendChild(makeEl('path', {
-              d: scallopedPath(bx, by, 32 + (b % 2) * 11, `bush:${side}:${b}`),
+              d: scallopedPath(bx, by, 24 + (b % 2) * 9, `bush:${side}:${b}`),
               fill: b % 2 === 0 ? 'var(--vintage-foliage-deep)' : 'var(--vintage-foliage-mid)',
               stroke: 'var(--vintage-ink)',
-              'stroke-width': '1.4',
-              opacity: '0.86'
+              'stroke-width': '1.1',
+              opacity: '0.82'
             }));
           }
         });
@@ -4555,7 +4443,7 @@
             'data-to': toId,
             'data-min-depth': String(Math.max(0, minDepth))
           });
-          const outerW = thickness + 4.4;
+          const outerW = thickness + 4.2;
           const outlinePath = makeEl('path', {
             d,
             fill: 'none',
@@ -4601,7 +4489,7 @@
               const c2x = pCx - (pCx - startX) * 0.18;
               const c2y = pTopY - 38;
               d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${pCx} ${pTopY}`;
-              thick = 13.5;
+              thick = 13.2;
             } else {
               const cCx = childNode.x + childNode.w / 2;
               const cCy = childNode.y + childNode.h / 2;
@@ -4614,7 +4502,7 @@
               const c2y = pTopY - 28;
               d = `M ${cCx} ${cCy - 12} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${pCx} ${pTopY}`;
               const depth = Math.max(pNode.depth || 1, 1);
-              thick = Math.max(4.4, 12.2 - depth * 1.65);
+              thick = Math.max(4.4, 12.0 - depth * 1.6);
             }
 
             appendVintageLimb(d, thick, parentId, childId, Math.min(childNode.depth || 0, pNode.depth || 1), (pNode.depth || 1) >= 3);
@@ -4670,14 +4558,14 @@
             d: 'M 0 0 C -9 -5, -14 -14, -6 -22 C 1 -16, 3 -7, 0 0 Z',
             fill: 'var(--vintage-foliage-light)',
             stroke: 'var(--vintage-ink)',
-            'stroke-width': '1.3',
+            'stroke-width': '1.25',
             'stroke-linejoin': 'round'
           }));
           inner.appendChild(makeEl('path', {
             d: 'M 0 0 C 9 -6, 15 -14, 10 -21 C 3 -17, 0 -8, 0 0 Z',
             fill: 'var(--vintage-foliage-mid)',
             stroke: 'var(--vintage-ink)',
-            'stroke-width': '1.3',
+            'stroke-width': '1.25',
             'stroke-linejoin': 'round'
           }));
           inner.appendChild(makeEl('path', {
@@ -4698,7 +4586,6 @@
           if (applesPlaced >= 14 || idx % 3 !== 1) return;
           const ax = Math.round(c.x + (hashUnit(`apx:${idx}`) - 0.5) * c.r * 0.9);
           const ay = Math.round(c.y + (hashUnit(`apy:${idx}`) - 0.5) * c.r * 0.8);
-          // Ensure apple sits cleanly in foliage away from every medallion card
           const hitsCard = allNodesList.some(n => ax > n.x - 18 && ax < n.x + n.w + 18 && ay > n.y - 18 && ay < n.y + n.h + 18);
           if (hitsCard) return;
           applesPlaced++;
@@ -4707,7 +4594,7 @@
             d: 'M 0 -10 Q 3 -15 7 -14',
             fill: 'none',
             stroke: 'var(--vintage-ink)',
-            'stroke-width': '1.3',
+            'stroke-width': '1.25',
             'stroke-linecap': 'round'
           }));
           ag.appendChild(makeEl('path', {
@@ -4720,7 +4607,7 @@
             d: 'M 0 -9 C -8 -11, -13 -3, -10 5 C -8 10, -3 11, 0 9 C 3 11, 8 10, 10 5 C 13 -3, 8 -11, 0 -9 Z',
             fill: 'var(--vintage-apple)',
             stroke: 'var(--vintage-ink)',
-            'stroke-width': '1.4'
+            'stroke-width': '1.35'
           }));
           ag.appendChild(makeEl('ellipse', {
             cx: '-3.5',
@@ -4734,15 +4621,19 @@
         });
         plateContent.appendChild(sprigsGroup);
 
-        // ===== LAYER 6: AGED PAPER FOXING SPECKLES & SEPIA EDGE VIGNETTE OVER THE PRINT =====
-        plateContent.appendChild(makeEl('rect', {
+        // ===== LAYER 6: UNIFIED AGED COTTON-RAG PAPER PATINA & SEPIA VIGNETTE OVER TREE + PRINT =====
+        const patinaImg = makeEl('image', {
+          href: '/src/assets/images/vintage_parchment_paper_1797616311128.jpg',
           x: plateX,
           y: plateY,
           width: plateW,
           height: plateH,
-          fill: 'url(#pat-vintage-foxing)',
-          'pointer-events': 'none'
-        }));
+          preserveAspectRatio: 'xMidYMid slice',
+          class: 'vintage-patina-overlay'
+        });
+        patinaImg.setAttributeNS(XLINK_NS, 'xlink:href', '/src/assets/images/vintage_parchment_paper_1797616311128.jpg');
+        plateContent.appendChild(patinaImg);
+
         plateContent.appendChild(makeEl('rect', {
           x: plateX,
           y: plateY,
@@ -4752,7 +4643,7 @@
           'pointer-events': 'none'
         }));
 
-        svg.appendChild(plateContent);
+        plateWrap.appendChild(plateContent);
 
         // ===== LAYER 7: ANTIQUE DOUBLE-RULED CHROMOLITHOGRAPH PRINT FRAME =====
         const frameGroup = makeEl('g', { class: 'vintage-frame-layer' });
@@ -4763,7 +4654,7 @@
           height: plateH,
           fill: 'none',
           stroke: 'var(--vintage-ink)',
-          'stroke-width': '2.2'
+          'stroke-width': '2'
         }));
         frameGroup.appendChild(makeEl('rect', {
           x: plateX + 6,
@@ -4775,7 +4666,8 @@
           'stroke-width': '1.1',
           opacity: '0.78'
         }));
-        svg.appendChild(frameGroup);
+        plateWrap.appendChild(frameGroup);
+        svg.appendChild(plateWrap);
       }
 
       function renderTree() {
@@ -4786,6 +4678,7 @@
         const nodesEl = document.getElementById('tree-nodes');
 
         viewTree.dataset.layoutMode = state.layoutMode;
+        syncVintageChrome();
 
         if (!activePeople.length) {
           svg.innerHTML = '';
@@ -5632,6 +5525,12 @@
       }
 
       // ================= VIEW SWITCHING & AUTH WIRING =================
+      function syncVintageChrome() {
+        const appVisible = document.getElementById('app-shell').classList.contains('visible');
+        const active = appVisible && state.activeView === 'tree' && state.layoutMode === 'vintage';
+        document.body.dataset.vintageActive = active ? 'true' : 'false';
+      }
+
       function switchView(viewName) {
         state.activeView = viewName;
         document.querySelectorAll('.nav-tab').forEach(t => {
@@ -5640,6 +5539,7 @@
         document.querySelectorAll('.view-panel').forEach(v => {
           v.classList.toggle('active', v.id === `view-${viewName}`);
         });
+        syncVintageChrome();
         if (viewName === 'tree') {
           setTimeout(fitTreeToScreen, 30);
         }
@@ -5648,6 +5548,7 @@
       function showApp() {
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('app-shell').classList.add('visible');
+        syncVintageChrome();
       }
 
       function lockApp() {
@@ -5672,6 +5573,7 @@
 
         document.getElementById('app-shell').classList.remove('visible');
         document.getElementById('lock-screen').style.display = 'flex';
+        syncVintageChrome();
         document.getElementById('passphrase-input').value = '';
         document.getElementById('lock-status').textContent = '';
         document.getElementById('passphrase-input').focus();
@@ -5741,6 +5643,7 @@
           document.querySelectorAll('.view-panel').forEach(v => {
             v.classList.toggle('active', v.id === 'view-tree');
           });
+          syncVintageChrome();
         }
         setTimeout(() => centerOnPerson(targetId), 30);
       });
