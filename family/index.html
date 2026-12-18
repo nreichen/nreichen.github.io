@@ -77,6 +77,45 @@
       --shadow-drawer: -8px 0 28px rgba(34, 30, 26, 0.16);
       --icon-shadow: rgba(255, 255, 255, 0.6);
       --grain-opacity: 0.32;
+
+      /* Scientific Earth strata & botanical root-system palette harmonized with #333 ink & #F8F1EA paper */
+      --earth-ink: #333333;
+      --earth-grass-dark: #4B6A47;
+      --earth-grass-mid: #688B60;
+      --earth-grass-light: #89AD7D;
+      --earth-root: #8A6547;
+      --earth-root-light: #A57F5E;
+      --earth-root-hair: #7A5C44;
+      --earth-root-highlight: #C98B3E;
+      --earth-focal-tint: #E9EFE3;
+      --stratum-0: #E5E9DC;
+      --stratum-1: #E5D8C5;
+      --stratum-2: #DFCAB2;
+      --stratum-3: #D8BFA7;
+      --stratum-4: #CEC4B8;
+      --stratum-5: #C5C3BE;
+      --stratum-6: #B9B8B5;
+      --stratum-pattern: #333333;
+
+      /* 19th-century hand-tinted vintage lithograph family tree palette */
+      --vintage-ink: #2E2924;
+      --vintage-sky-top: #D9E2DE;
+      --vintage-sky-mid: #ECE9DF;
+      --vintage-sky-horizon: #F3E9D8;
+      --vintage-hill-far: #C8D0C2;
+      --vintage-hill-near: #B2BDAA;
+      --vintage-meadow: #99A68B;
+      --vintage-foliage-deep: #3D4C34;
+      --vintage-foliage-mid: #61714E;
+      --vintage-foliage-light: #93A077;
+      --vintage-foliage-warm: #A88D66;
+      --vintage-sky-peek: #EFECE1;
+      --vintage-bark-dark: #433226;
+      --vintage-bark-mid: #6D543F;
+      --vintage-bark-light: #90735B;
+      --vintage-gold: #B08844;
+      --vintage-medallion-bg: #FAF6EE;
+      --vintage-medallion-focal: #F5EEDD;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -121,6 +160,43 @@
         --shadow-drawer: -10px 0 32px rgba(0, 0, 0, 0.48);
         --icon-shadow: rgba(0, 0, 0, 0.5);
         --grain-opacity: 0.16;
+
+        --earth-ink: #141210;
+        --earth-grass-dark: #2A3F29;
+        --earth-grass-mid: #3C593A;
+        --earth-grass-light: #547A50;
+        --earth-root: #7B5B42;
+        --earth-root-light: #967255;
+        --earth-root-hair: #6E5440;
+        --earth-root-highlight: #E0A85C;
+        --earth-focal-tint: #293629;
+        --stratum-0: #262C24;
+        --stratum-1: #2F2821;
+        --stratum-2: #342921;
+        --stratum-3: #362822;
+        --stratum-4: #2D2A28;
+        --stratum-5: #27282A;
+        --stratum-6: #212225;
+        --stratum-pattern: #F8F1EA;
+
+        --vintage-ink: #12100E;
+        --vintage-sky-top: #1E2528;
+        --vintage-sky-mid: #252826;
+        --vintage-sky-horizon: #2D2A24;
+        --vintage-hill-far: #262C25;
+        --vintage-hill-near: #222921;
+        --vintage-meadow: #252D23;
+        --vintage-foliage-deep: #1E291D;
+        --vintage-foliage-mid: #2F3E2A;
+        --vintage-foliage-light: #47583C;
+        --vintage-foliage-warm: #5A4934;
+        --vintage-sky-peek: #2B2D28;
+        --vintage-bark-dark: #251C16;
+        --vintage-bark-mid: #473629;
+        --vintage-bark-light: #644E3C;
+        --vintage-gold: #D8AD62;
+        --vintage-medallion-bg: #2C2924;
+        --vintage-medallion-focal: #342F27;
       }
     }
 
@@ -165,6 +241,43 @@
       --shadow-drawer: -10px 0 32px rgba(0, 0, 0, 0.48);
       --icon-shadow: rgba(0, 0, 0, 0.5);
       --grain-opacity: 0.16;
+
+      --earth-ink: #141210;
+      --earth-grass-dark: #2A3F29;
+      --earth-grass-mid: #3C593A;
+      --earth-grass-light: #547A50;
+      --earth-root: #7B5B42;
+      --earth-root-light: #967255;
+      --earth-root-hair: #6E5440;
+      --earth-root-highlight: #E0A85C;
+      --earth-focal-tint: #293629;
+      --stratum-0: #262C24;
+      --stratum-1: #2F2821;
+      --stratum-2: #342921;
+      --stratum-3: #362822;
+      --stratum-4: #2D2A28;
+      --stratum-5: #27282A;
+      --stratum-6: #212225;
+      --stratum-pattern: #F8F1EA;
+
+      --vintage-ink: #12100E;
+      --vintage-sky-top: #1E2528;
+      --vintage-sky-mid: #252826;
+      --vintage-sky-horizon: #2D2A24;
+      --vintage-hill-far: #262C25;
+      --vintage-hill-near: #222921;
+      --vintage-meadow: #252D23;
+      --vintage-foliage-deep: #1E291D;
+      --vintage-foliage-mid: #2F3E2A;
+      --vintage-foliage-light: #47583C;
+      --vintage-foliage-warm: #5A4934;
+      --vintage-sky-peek: #2B2D28;
+      --vintage-bark-dark: #251C16;
+      --vintage-bark-mid: #473629;
+      --vintage-bark-light: #644E3C;
+      --vintage-gold: #D8AD62;
+      --vintage-medallion-bg: #2C2924;
+      --vintage-medallion-focal: #342F27;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -603,6 +716,11 @@
     }
     #view-tree.dragging { cursor: grabbing; }
 
+    #view-tree[data-layout-mode="roots"] .compass-watermark,
+    #view-tree[data-layout-mode="vintage"] .compass-watermark {
+      display: none;
+    }
+
     .compass-watermark {
       position: absolute;
       left: 22px;
@@ -618,8 +736,13 @@
     .tree-viewport {
       position: absolute;
       inset: 0;
+      z-index: 1;
       transform-origin: 0 0;
       will-change: transform;
+    }
+
+    .tree-viewport.camera-glide {
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     #tree-svg {
@@ -628,6 +751,115 @@
       left: 0;
       pointer-events: none;
       overflow: visible;
+    }
+
+    #tree-svg path {
+      transition: opacity 0.22s ease, stroke-width 0.22s ease, stroke 0.22s ease;
+    }
+
+    #tree-svg .root-edge,
+    #tree-svg .vintage-edge {
+      transition: opacity 0.22s ease;
+    }
+
+    #tree-svg .root-edge.dimmed,
+    #tree-svg .vintage-edge.dimmed {
+      opacity: 0.2;
+    }
+
+    #tree-svg .root-edge.highlighted .root-core {
+      stroke: var(--earth-root-highlight);
+    }
+
+    #tree-svg .vintage-edge.highlighted .vintage-limb-core {
+      stroke: var(--vintage-gold);
+    }
+
+    #tree-svg .vintage-canopy-layer {
+      transform-box: fill-box;
+      transform-origin: 50% 62%;
+      animation: vintageBloom 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes vintageBloom {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #tree-svg .strata-layer {
+      animation: strataReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes strataReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #tree-svg .surface-layer {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: surfaceBloom 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes surfaceBloom {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #tree-svg .surface-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: leafBreeze var(--sway-dur, 7.2s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+    }
+
+    @keyframes leafBreeze {
+      from { transform: rotate(-2.2deg); }
+      to { transform: rotate(2.4deg); }
+    }
+
+    #tree-svg path.ink-draw {
+      animation: inkDraw var(--draw-dur, 520ms) cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0ms) both;
+    }
+
+    @keyframes inkDraw {
+      from {
+        stroke-dashoffset: var(--path-len, 240);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--path-target-op, 1);
+      }
+      to {
+        stroke-dashoffset: 0;
+        opacity: var(--path-target-op, 1);
+      }
+    }
+
+    .person-node.node-enter {
+      animation: cardPop 440ms cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0ms) both;
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     #tree-nodes {
@@ -748,6 +980,247 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    /* ================= SCIENTIFIC EARTH STRATA & ROOTS CARDS (NATHAN'S SITE STYLE) ================= */
+    .person-node.strata-card {
+      height: auto;
+      min-height: 76px;
+      padding: 10px 13px 11px;
+      border-radius: 8px;
+      border: 2px solid var(--border-ink);
+      background: var(--paper-card-focal);
+      box-shadow: 3px 3px 0 var(--earth-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      overflow: visible;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s, opacity 0.2s, border-color 0.16s;
+    }
+
+    .person-node.strata-card.center-focal {
+      background: var(--earth-focal-tint);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0 var(--earth-grass-dark);
+      padding: 11px 14px 12px;
+    }
+
+    .person-node.strata-card.has-hypothesis {
+      border-style: dashed;
+    }
+
+    .person-node.strata-card:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 5px 0 var(--earth-ink);
+      z-index: 14;
+    }
+
+    .person-node.strata-card.selected {
+      transform: translate(-1px, -2px);
+      box-shadow: 0 0 0 2px var(--earth-root-highlight), 5px 5px 0 var(--earth-ink);
+      z-index: 16;
+    }
+
+    .person-node.strata-card.dimmed {
+      opacity: 0.24;
+    }
+
+    .person-node.strata-card.highlighted {
+      opacity: 1;
+      border-color: var(--border-ink);
+    }
+
+    .strata-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .strata-years {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .strata-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.26;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .strata-card.center-focal .strata-name {
+      font-size: 0.98rem;
+    }
+
+    .strata-flags {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Stratigraphic left-margin scientific labels */
+    .stratum-label-block {
+      position: absolute;
+      left: 20px;
+      width: 174px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px 6px 0;
+    }
+
+    .stratum-horizon-code {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .stratum-horizon-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .stratum-horizon-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    /* ================= VINTAGE HEIRLOOM OVAL MEDALLION CARDS ================= */
+    .person-node.vintage-medallion {
+      height: auto;
+      padding: 20px 26px 19px;
+      border-radius: 50%;
+      border: 2px solid var(--border-ink);
+      background: var(--vintage-medallion-bg);
+      box-shadow:
+        inset 0 0 0 4px var(--vintage-medallion-bg),
+        inset 0 0 0 5.5px var(--border-strong),
+        0 6px 18px rgba(32, 26, 20, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      overflow: visible;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s, opacity 0.2s, border-color 0.18s;
+    }
+
+    /* Delicate engraved hanging eyelet clasp perched at the top of each cameo oval */
+    .person-node.vintage-medallion::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 14px;
+      height: 11px;
+      transform: translateX(-50%);
+      border: 2px solid var(--border-ink);
+      border-bottom: none;
+      border-radius: 999px 999px 0 0;
+      background: var(--vintage-medallion-bg);
+      pointer-events: none;
+    }
+
+    .person-node.vintage-medallion.center-focal {
+      background: var(--vintage-medallion-focal);
+      border: 2.5px solid var(--border-ink);
+      box-shadow:
+        inset 0 0 0 4px var(--vintage-medallion-focal),
+        inset 0 0 0 6px var(--vintage-gold),
+        0 8px 22px rgba(24, 20, 14, 0.3);
+      padding: 22px 28px;
+    }
+
+    .person-node.vintage-medallion.center-focal::before {
+      display: none;
+    }
+
+    .person-node.vintage-medallion.has-hypothesis {
+      border-style: dashed;
+    }
+
+    .person-node.vintage-medallion:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        inset 0 0 0 4px var(--vintage-medallion-bg),
+        inset 0 0 0 5.5px var(--vintage-gold),
+        0 10px 24px rgba(24, 20, 14, 0.32);
+      z-index: 16;
+    }
+
+    .person-node.vintage-medallion.selected {
+      transform: translateY(-2px) scale(1.03);
+      border-color: var(--vintage-gold);
+      box-shadow:
+        0 0 0 2.5px var(--vintage-gold),
+        inset 0 0 0 4px var(--vintage-medallion-bg),
+        inset 0 0 0 5.5px var(--vintage-gold),
+        0 10px 24px rgba(24, 20, 14, 0.34);
+      z-index: 18;
+    }
+
+    .person-node.vintage-medallion.dimmed {
+      opacity: 0.24;
+    }
+
+    .person-node.vintage-medallion.highlighted {
+      opacity: 1;
+      border-color: var(--vintage-gold);
+    }
+
+    .vintage-years {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vintage-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.24;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .vintage-medallion.center-focal .vintage-name {
+      font-size: 0.97rem;
+    }
+
+    .vintage-flags {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      margin-top: 1px;
     }
 
     .empty-state {
@@ -1246,10 +1719,12 @@
 
     <main class="main-area">
       <!-- TREE VIEW -->
-      <section id="view-tree" class="view-panel active" aria-label="Interactive Family Tree">
+      <section id="view-tree" class="view-panel active" data-layout-mode="vintage" aria-label="Interactive Family Tree">
         <div class="tree-toolbar">
           <div class="segmented-group" role="group" aria-label="Tree Layout">
-            <button type="button" class="seg-btn active" data-layout="bowtie">Bowtie</button>
+            <button type="button" class="seg-btn active" data-layout="vintage">Vintage</button>
+            <button type="button" class="seg-btn" data-layout="roots">Roots</button>
+            <button type="button" class="seg-btn" data-layout="bowtie">Bowtie</button>
             <button type="button" class="seg-btn" data-layout="generations">Generations</button>
           </div>
           <div class="segmented-group" role="group" aria-label="Member Filter">
@@ -1282,7 +1757,7 @@
           <span class="legend-sep" aria-hidden="true">·</span>
           <span class="flag-hypo">Hypothesis</span>
           <span class="legend-sep" aria-hidden="true">·</span>
-          <span>Hover node to trace lineage</span>
+          <span>Hover any card to trace roots &amp; lineage</span>
         </div>
 
         <div class="zoom-controls" aria-label="Zoom Controls">
@@ -1381,7 +1856,7 @@
         peopleById: new Map(),
         storiesById: new Map(),
         activeView: 'tree',
-        layoutMode: 'bowtie',
+        layoutMode: 'vintage',
         activeFilter: 'all',
         searchQuery: '',
         selectedId: null,
@@ -2061,11 +2536,1834 @@
         };
       }
 
+      function compactYears(birthDeath) {
+        const raw = String(birthDeath || '').trim();
+        if (!raw) return 'Dates unknown';
+        const matches = raw.match(/(?:c\.?\s*|ca\.?\s*|abt\.?\s*|~\s*)?\b\d{4}\b/gi);
+        if (matches && matches.length >= 2) {
+          return `${matches[0].replace(/\s+/g, ' ')} – ${matches[matches.length - 1].replace(/\s+/g, ' ')}`;
+        }
+        if (matches && matches.length === 1) {
+          if (/\bd\.|\bdied\b|\bdeath\s*:\s*(?:c\.?\s*|ca\.?\s*|abt\.?\s*|~\s*)?\d{4}/i.test(raw) && !/\bb\.|\bborn\b|\bbirth\s*:\s*(?:c\.?\s*|ca\.?\s*|abt\.?\s*|~\s*)?\d{4}/i.test(raw)) {
+            return `d. ${matches[0].replace(/\s+/g, ' ')}`;
+          }
+          return `b. ${matches[0].replace(/\s+/g, ' ')}`;
+        }
+        if (/unknown|\[unknown\]/i.test(raw)) return 'Dates unknown';
+        return raw.length > 22 ? raw.slice(0, 21) + '…' : raw;
+      }
+
+      function hashUnit(str) {
+        let h = 2166136261;
+        const s = String(str || '');
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return ((h >>> 0) % 10000) / 10000;
+      }
+
+      const EARTH_STRATA_SPEC = [
+        { code: 'O-Horizon', name: 'Surface Humus', depthMeters: '0.0 m', fillVar: 'var(--stratum-0)', patternId: 'pat-humus' },
+        { code: 'A-Horizon', name: 'Topsoil Loam', depthMeters: '-1.5 m', fillVar: 'var(--stratum-1)', patternId: 'pat-topsoil' },
+        { code: 'B-Horizon', name: 'Subsoil Clay', depthMeters: '-4.0 m', fillVar: 'var(--stratum-2)', patternId: 'pat-clay' },
+        { code: 'C-Horizon', name: 'Sandstone', depthMeters: '-9.0 m', fillVar: 'var(--stratum-3)', patternId: 'pat-sandstone' },
+        { code: 'R-Horizon', name: 'Sedimentary Shale', depthMeters: '-18 m', fillVar: 'var(--stratum-4)', patternId: 'pat-shale' },
+        { code: 'Upper Crust', name: 'Limestone', depthMeters: '-35 m', fillVar: 'var(--stratum-5)', patternId: 'pat-limestone' },
+        { code: 'Deep Bedrock', name: 'Basalt Crust', depthMeters: '-60 m', fillVar: 'var(--stratum-6)', patternId: 'pat-basalt' }
+      ];
+
+      function strataGenSubtitle(depth) {
+        if (depth === 0) return 'Focal Generation';
+        if (depth === 1) return 'Parents · Gen +1';
+        if (depth === 2) return 'Grandparents · Gen +2';
+        if (depth === 3) return 'Great-Grandparents · Gen +3';
+        return `${depth - 2}× Great-Grandparents · Gen +${depth}`;
+      }
+
+      function estimateStrataCardHeight(person, isFocal) {
+        const len = String(person.fullName || '').trim().length;
+        const charsPerLine = isFocal ? 22 : 20;
+        const lines = Math.max(1, Math.min(4, Math.ceil(len / charsPerLine)));
+        const base = isFocal ? 44 : 40;
+        return Math.max(isFocal ? 84 : 78, base + lines * 20);
+      }
+
+      function computeEarthStrataLayout(activePeople) {
+        const CARD_W = 228;
+        const FOCAL_W = 248;
+        const STRATUM_H = 198;
+        const SIB_GAP_X = 24;
+        const SUBTREE_GAP_X = 40;
+        const LEFT_SCALE_W = 236;
+        const RIGHT_PAD = 110;
+        const SKY_TOP_H = 192;
+        const BOTTOM_PAD = 96;
+
+        const activeMap = new Map(activePeople.map(p => [p.id, p]));
+        const activeByGen = new Map();
+        activePeople.forEach(p => {
+          if (!activeByGen.has(p.generation)) activeByGen.set(p.generation, []);
+          activeByGen.get(p.generation).push(p);
+        });
+
+        let focalGen = 0;
+        if (!activeByGen.has(0)) {
+          const gensDesc = Array.from(activeByGen.keys()).sort((a, b) => b - a);
+          focalGen = gensDesc.find(g => activeByGen.get(g).some(p => p.parents.length > 0));
+          if (focalGen === undefined) focalGen = gensDesc[0] || 0;
+        }
+
+        const focalCandidates = (activeByGen.get(focalGen) || [])
+          .slice()
+          .sort((a, b) => countAncestors(b.id) - countAncestors(a.id) || a.id.localeCompare(b.id));
+
+        const focalIds = [];
+        let leftSeedIds = [];
+        let rightSeedIds = [];
+
+        let coupleRoot = null;
+        for (let i = 0; i < focalCandidates.length; i++) {
+          const p = focalCandidates[i];
+          if (!p.parents.length) continue;
+          const spWithParents = p.spouses
+            .map(sid => activeMap.get(sid))
+            .find(sp => sp && sp.generation === focalGen && sp.parents.length > 0);
+          if (spWithParents) {
+            coupleRoot = [p, spWithParents];
+            break;
+          }
+        }
+
+        if (coupleRoot) {
+          const [pA, pB] = coupleRoot;
+          focalIds.push(pA.id, pB.id);
+          leftSeedIds = pA.parents.filter(pid => activeMap.has(pid));
+          rightSeedIds = pB.parents.filter(pid => activeMap.has(pid));
+        } else if (focalCandidates.length) {
+          const root = focalCandidates[0];
+          focalIds.push(root.id);
+          const rootParents = root.parents.filter(pid => activeMap.has(pid));
+          if (rootParents.length >= 2) {
+            leftSeedIds.push(rootParents[0]);
+            rightSeedIds.push(rootParents[1]);
+            for (let i = 2; i < rootParents.length; i++) {
+              if (i % 2 === 0) leftSeedIds.push(rootParents[i]);
+              else rightSeedIds.push(rootParents[i]);
+            }
+          } else if (rootParents.length === 1) {
+            leftSeedIds.push(rootParents[0]);
+            const parentObj = activeMap.get(rootParents[0]);
+            const sp = parentObj && parentObj.spouses.find(sid => activeMap.has(sid) && sid !== rootParents[0]);
+            if (sp) rightSeedIds.push(sp);
+          }
+        }
+
+        const directSet = new Set(focalIds);
+        leftSeedIds.concat(rightSeedIds).forEach(seedId => {
+          collectAncestors(seedId).forEach(aid => directSet.add(aid));
+        });
+
+        const visited = new Set(focalIds);
+
+        function findSameStratumRelatives(person) {
+          const extras = [];
+          const seenLocal = new Set();
+
+          person.spouses.forEach(sid => {
+            const sp = activeMap.get(sid);
+            if (!sp || visited.has(sp.id) || directSet.has(sp.id) || seenLocal.has(sp.id)) return;
+            if (sp.generation !== person.generation) return;
+            seenLocal.add(sp.id);
+            extras.push({ person: sp, relation: 'spouse' });
+          });
+
+          activePeople.forEach(other => {
+            if (other.id === person.id || visited.has(other.id) || directSet.has(other.id) || seenLocal.has(other.id)) return;
+            if (other.generation !== person.generation) return;
+            const listedSib = person.siblings.includes(other.id) || other.siblings.includes(person.id);
+            const sharedParent = person.parents.length > 0 && person.parents.some(pid => other.parents.includes(pid));
+            if (listedSib || sharedParent) {
+              seenLocal.add(other.id);
+              extras.push({ person: other, relation: 'sibling' });
+            }
+          });
+
+          extras.sort((a, b) => a.person.id.localeCompare(b.person.id));
+          extras.forEach(e => visited.add(e.person.id));
+          return extras;
+        }
+
+        function buildRootBranch(personId, side, depth) {
+          const person = activeMap.get(personId);
+          if (!person || visited.has(personId)) return null;
+          visited.add(personId);
+
+          const genDepth = Math.max(depth, Math.abs(focalGen - person.generation));
+          const extras = findSameStratumRelatives(person);
+          const parentBranches = [];
+          person.parents
+            .slice()
+            .sort((a, b) => a.localeCompare(b))
+            .forEach(pid => {
+              if (!visited.has(pid) && activeMap.has(pid)) {
+                const sub = buildRootBranch(pid, side, genDepth + 1);
+                if (sub) parentBranches.push(sub);
+              }
+            });
+
+          const selfWidth = CARD_W + extras.length * (CARD_W + SIB_GAP_X);
+          const parentsWidth = parentBranches.length
+            ? parentBranches.reduce((s, b) => s + b.spanWidth, 0) + (parentBranches.length - 1) * SUBTREE_GAP_X
+            : 0;
+          const spanWidth = Math.max(selfWidth, parentsWidth);
+
+          return {
+            person,
+            side,
+            genDepth,
+            extras,
+            parentBranches,
+            selfWidth,
+            parentsWidth,
+            spanWidth
+          };
+        }
+
+        const leftBranches = leftSeedIds.map(id => buildRootBranch(id, 'left', 1)).filter(Boolean);
+        const rightBranches = rightSeedIds.map(id => buildRootBranch(id, 'right', 1)).filter(Boolean);
+
+        const nodes = new Map();
+        const extraRootLinks = [];
+
+        function stratumCenterY(depth, cardH, seedStr) {
+          const jitterY = Math.round((hashUnit(seedStr + ':sy') - 0.5) * 16);
+          return depth * STRATUM_H + Math.round((STRATUM_H - cardH) / 2) + jitterY;
+        }
+
+        function placeRootBranch(branch, leftX) {
+          let anchorCenterX;
+          if (branch.parentBranches.length) {
+            let curX = leftX + (branch.spanWidth - branch.parentsWidth) / 2;
+            const pCenters = [];
+            branch.parentBranches.forEach(pb => {
+              const placed = placeRootBranch(pb, curX);
+              pCenters.push(placed.x + placed.w / 2);
+              curX += pb.spanWidth + SUBTREE_GAP_X;
+            });
+            anchorCenterX = (pCenters[0] + pCenters[pCenters.length - 1]) / 2;
+          } else {
+            anchorCenterX = leftX + branch.spanWidth / 2;
+          }
+
+          const jitterX = Math.round((hashUnit(branch.person.id + ':rx') - 0.5) * 14);
+          let x;
+          if (branch.extras.length) {
+            const groupStart = Math.max(leftX, Math.min(leftX + branch.spanWidth - branch.selfWidth, anchorCenterX - branch.selfWidth / 2));
+            x = branch.side === 'left'
+              ? groupStart + branch.extras.length * (CARD_W + SIB_GAP_X)
+              : groupStart;
+          } else {
+            x = Math.max(leftX, Math.min(leftX + branch.spanWidth - CARD_W, anchorCenterX - CARD_W / 2 + jitterX));
+          }
+
+          const h = estimateStrataCardHeight(branch.person, false);
+          const y = stratumCenterY(branch.genDepth, h, branch.person.id);
+
+          const entry = {
+            person: branch.person,
+            x,
+            y,
+            w: CARD_W,
+            h,
+            side: branch.side,
+            depth: branch.genDepth,
+            isDirect: true,
+            isFocal: false
+          };
+          nodes.set(branch.person.id, entry);
+
+          branch.extras.forEach((ex, idx) => {
+            const exX = branch.side === 'left'
+              ? x - (idx + 1) * (CARD_W + SIB_GAP_X)
+              : x + (idx + 1) * (CARD_W + SIB_GAP_X);
+            const exH = estimateStrataCardHeight(ex.person, false);
+            const exY = stratumCenterY(branch.genDepth, exH, ex.person.id);
+            nodes.set(ex.person.id, {
+              person: ex.person,
+              x: exX,
+              y: exY,
+              w: CARD_W,
+              h: exH,
+              side: branch.side,
+              depth: branch.genDepth,
+              isDirect: false,
+              isFocal: false
+            });
+            extraRootLinks.push({ from: branch.person.id, to: ex.person.id, relation: ex.relation });
+          });
+
+          return entry;
+        }
+
+        // Place paternal & maternal root systems spreading horizontally outward beneath the surface collar
+        const WING_CENTER_GAP = 64;
+        const leftTotalW = leftBranches.reduce((s, b) => s + b.spanWidth, 0) + Math.max(0, leftBranches.length - 1) * SUBTREE_GAP_X;
+        const rightTotalW = rightBranches.reduce((s, b) => s + b.spanWidth, 0) + Math.max(0, rightBranches.length - 1) * SUBTREE_GAP_X;
+
+        let curLeftX = -(WING_CENTER_GAP / 2) - leftTotalW;
+        leftBranches.forEach(b => {
+          placeRootBranch(b, curLeftX);
+          curLeftX += b.spanWidth + SUBTREE_GAP_X;
+        });
+
+        let curRightX = WING_CENTER_GAP / 2;
+        rightBranches.forEach(b => {
+          placeRootBranch(b, curRightX);
+          curRightX += b.spanWidth + SUBTREE_GAP_X;
+        });
+
+        // Focal root collar (depth 0, right at O-Horizon / Surface)
+        const focalTotalW = focalIds.length * FOCAL_W + Math.max(0, focalIds.length - 1) * 28;
+        let fx = -focalTotalW / 2;
+        focalIds.forEach(fid => {
+          const p = activeMap.get(fid);
+          if (!p) return;
+          const fh = estimateStrataCardHeight(p, true);
+          nodes.set(fid, {
+            person: p,
+            x: fx,
+            y: Math.round((STRATUM_H - fh) / 2),
+            w: FOCAL_W,
+            h: fh,
+            side: 'center',
+            depth: 0,
+            isDirect: true,
+            isFocal: true
+          });
+          fx += FOCAL_W + 28;
+        });
+
+        // 2D collision-free horizontal placement inside any stratum band
+        function findFreeX(preferredX, yPos, w, h, dir) {
+          const padX = 20;
+          const padY = 18;
+          const sameBand = Array.from(nodes.values()).filter(
+            n => yPos < n.y + n.h + padY && yPos + h + padY > n.y
+          );
+          let x = preferredX;
+          let guard = 0;
+          while (guard < 240) {
+            guard++;
+            const hit = sameBand.find(n => x < n.x + n.w + padX && x + w + padX > n.x);
+            if (!hit) return x;
+            x = dir < 0 ? (hit.x - w - padX) : (hit.x + hit.w + padX);
+          }
+          return x;
+        }
+
+        // Focal-generation siblings/spouses along the O-Horizon
+        let sibSideToggle = -1;
+        focalIds.forEach(fid => {
+          const p = activeMap.get(fid);
+          if (!p) return;
+          activePeople.forEach(other => {
+            if (nodes.has(other.id)) return;
+            const isFocalSib = other.generation === focalGen && (
+              p.siblings.includes(other.id) ||
+              other.siblings.includes(p.id) ||
+              (p.parents.length && p.parents.some(pid => other.parents.includes(pid)))
+            );
+            const isFocalSpouse = other.generation === focalGen && p.spouses.includes(other.id);
+            if (isFocalSib || isFocalSpouse) {
+              const dir = sibSideToggle;
+              sibSideToggle *= -1;
+              const oh = estimateStrataCardHeight(other, false);
+              const oy = stratumCenterY(0, oh, other.id);
+              const prefX = dir < 0 ? -(focalTotalW / 2) - CARD_W - 28 : (focalTotalW / 2) + 28;
+              const finalX = findFreeX(prefX, oy, CARD_W, oh, dir);
+              nodes.set(other.id, {
+                person: other,
+                x: finalX,
+                y: oy,
+                w: CARD_W,
+                h: oh,
+                side: dir < 0 ? 'left' : 'right',
+                depth: 0,
+                isDirect: false,
+                isFocal: false
+              });
+              extraRootLinks.push({ from: fid, to: other.id, relation: isFocalSpouse ? 'spouse' : 'sibling' });
+            }
+          });
+        });
+
+        // Descendants (generation > focalGen) rise gently above the ground surface as living surface shoots
+        const descendants = activePeople
+          .filter(p => !nodes.has(p.id) && p.generation > focalGen)
+          .sort((a, b) => a.generation - b.generation || a.id.localeCompare(b.id));
+        descendants.forEach((p, idx) => {
+          const dh = estimateStrataCardHeight(p, false);
+          const relY = -((p.generation - focalGen) * 138);
+          const prefX = (idx - (descendants.length - 1) / 2) * (CARD_W + 26) - CARD_W / 2;
+          const finalX = findFreeX(prefX, relY, CARD_W, dh, idx % 2 === 0 ? 1 : -1);
+          nodes.set(p.id, {
+            person: p,
+            x: finalX,
+            y: relY,
+            w: CARD_W,
+            h: dh,
+            side: 'center',
+            depth: -(p.generation - focalGen),
+            isDirect: false,
+            isFocal: false
+          });
+        });
+
+        // Place remaining relatives cleanly inside their matching geological stratum
+        let remaining = activePeople.filter(p => !nodes.has(p.id));
+        let progress = true;
+        while (remaining.length && progress) {
+          progress = false;
+          const nextRemaining = [];
+          remaining.forEach(p => {
+            const relId = [].concat(p.parents, p.children, p.spouses, p.siblings).find(id => nodes.has(id));
+            if (!relId) {
+              nextRemaining.push(p);
+              return;
+            }
+            const relNode = nodes.get(relId);
+            const rh = estimateStrataCardHeight(p, false);
+            const depth = p.generation > focalGen ? -(p.generation - focalGen) : Math.max(0, focalGen - p.generation);
+            const targetY = depth < 0 ? depth * 138 : stratumCenterY(depth, rh, p.id);
+            const dir = relNode.side === 'left' ? -1 : 1;
+            const targetX = findFreeX(relNode.x + dir * (CARD_W + 24), targetY, CARD_W, rh, dir);
+            nodes.set(p.id, {
+              person: p,
+              x: targetX,
+              y: targetY,
+              w: CARD_W,
+              h: rh,
+              side: targetX + CARD_W / 2 < 0 ? 'left' : 'right',
+              depth,
+              isDirect: false,
+              isFocal: false
+            });
+            progress = true;
+          });
+          remaining = nextRemaining;
+        }
+
+        // Completely disconnected records placed neatly on their corresponding stratum
+        remaining.sort((a, b) => a.generation - b.generation || a.id.localeCompare(b.id));
+        remaining.forEach((p, idx) => {
+          const depth = Math.max(1, Math.abs(focalGen - p.generation));
+          const rh = estimateStrataCardHeight(p, false);
+          const targetY = stratumCenterY(depth, rh, p.id);
+          const dir = idx % 2 === 0 ? 1 : -1;
+          const targetX = findFreeX(dir * 340, targetY, CARD_W, rh, dir);
+          nodes.set(p.id, {
+            person: p,
+            x: targetX,
+            y: targetY,
+            w: CARD_W,
+            h: rh,
+            side: dir < 0 ? 'left' : 'right',
+            depth,
+            isDirect: false,
+            isFocal: false
+          });
+        });
+
+        // Compute bounds & align all strata cleanly below the sky horizon + right of the stratigraphic scale bar
+        let minX = Number.POSITIVE_INFINITY;
+        let maxX = Number.NEGATIVE_INFINITY;
+        let minY = 0;
+        let maxDepth = 0;
+
+        nodes.forEach(n => {
+          if (n.x < minX) minX = n.x;
+          if (n.x + n.w > maxX) maxX = n.x + n.w;
+          if (n.y < minY) minY = n.y;
+          if (n.depth > maxDepth) maxDepth = n.depth;
+        });
+        if (!Number.isFinite(minX)) { minX = -260; maxX = 260; }
+
+        const shiftX = LEFT_SCALE_W + 46 - minX;
+        const surfaceY = Math.max(SKY_TOP_H, Math.abs(Math.min(0, minY)) + 150);
+
+        nodes.forEach(n => {
+          n.x += shiftX;
+          n.y += surfaceY;
+        });
+
+        const canvasW = Math.max(1180, (maxX - minX) + LEFT_SCALE_W + 46 + RIGHT_PAD);
+        const strataCount = Math.max(2, maxDepth + 1);
+        const strataBands = [];
+        for (let d = 0; d < strataCount; d++) {
+          const spec = EARTH_STRATA_SPEC[Math.min(d, EARTH_STRATA_SPEC.length - 1)];
+          const yTop = surfaceY + d * STRATUM_H;
+          const yBottom = yTop + STRATUM_H + (d === strataCount - 1 ? BOTTOM_PAD : 0);
+          strataBands.push({
+            depth: d,
+            code: d < EARTH_STRATA_SPEC.length ? spec.code : `Deep Crust · L${d}`,
+            name: spec.name,
+            genText: strataGenSubtitle(d),
+            depthMeters: d < EARTH_STRATA_SPEC.length ? spec.depthMeters : `-${60 + (d - 6) * 30} m`,
+            fillVar: spec.fillVar,
+            patternId: spec.patternId,
+            yTop,
+            yBottom
+          });
+        }
+
+        const focalNodes = Array.from(nodes.values()).filter(n => n.isFocal);
+        const collarCenterX = focalNodes.length
+          ? focalNodes.reduce((s, n) => s + n.x + n.w / 2, 0) / focalNodes.length
+          : (LEFT_SCALE_W + canvasW) / 2;
+
+        const canvasH = strataBands[strataBands.length - 1].yBottom;
+
+        state.layout = {
+          nodes,
+          columns: [],
+          wings: [],
+          extraTwigLinks: extraRootLinks,
+          strataMeta: {
+            surfaceY,
+            leftScaleX: LEFT_SCALE_W - 18,
+            collarCenterX,
+            strataBands
+          },
+          width: canvasW,
+          height: canvasH
+        };
+      }
+
+      function renderEarthStrataSvg(svg, nodes, extraRootLinks, strataMeta, canvasW, canvasH) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const makeEl = (tag, attrs) => {
+          const el = document.createElementNS(NS, tag);
+          Object.keys(attrs || {}).forEach(k => el.setAttribute(k, String(attrs[k])));
+          return el;
+        };
+
+        const { surfaceY, leftScaleX, collarCenterX, strataBands } = strataMeta;
+
+        // Subtle organic geological bedding-plane wave across the full horizontal width
+        function waveY(x, baseY, seed, amp) {
+          if (amp <= 0) return baseY;
+          return baseY
+            + Math.sin(x * 0.0045 + seed * 1.9) * amp
+            + Math.cos(x * 0.011 + seed * 3.1) * (amp * 0.42);
+        }
+
+        function buildWavePoints(baseY, seed, amp, reverse) {
+          const steps = Math.max(18, Math.ceil(canvasW / 85));
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const idx = reverse ? (steps - i) : i;
+            const x = Math.round((idx / steps) * canvasW);
+            const y = Math.round(waveY(x, baseY, seed, amp) * 10) / 10;
+            pts.push(`${x} ${y}`);
+          }
+          return pts;
+        }
+
+        // ===== DEFS: SCIENTIFIC GEOLOGICAL LITHOLOGY PATTERNS =====
+        const defs = makeEl('defs');
+
+        const pHumus = makeEl('pattern', { id: 'pat-humus', width: 28, height: 22, patternUnits: 'userSpaceOnUse' });
+        pHumus.appendChild(makeEl('circle', { cx: 6, cy: 7, r: 1.1, fill: 'var(--stratum-pattern)', opacity: '0.13' }));
+        pHumus.appendChild(makeEl('circle', { cx: 19, cy: 15, r: 0.9, fill: 'var(--stratum-pattern)', opacity: '0.12' }));
+        pHumus.appendChild(makeEl('path', { d: 'M 14 5 L 18 6 M 4 17 L 9 16', stroke: 'var(--stratum-pattern)', 'stroke-width': '1', 'stroke-linecap': 'round', opacity: '0.1' }));
+        defs.appendChild(pHumus);
+
+        const pTopsoil = makeEl('pattern', { id: 'pat-topsoil', width: 24, height: 24, patternUnits: 'userSpaceOnUse' });
+        [[5, 6, 1.1], [16, 4, 0.9], [11, 14, 1.2], [20, 18, 1], [4, 20, 0.8]].forEach(([cx, cy, r]) => {
+          pTopsoil.appendChild(makeEl('circle', { cx, cy, r, fill: 'var(--stratum-pattern)', opacity: '0.13' }));
+        });
+        defs.appendChild(pTopsoil);
+
+        const pClay = makeEl('pattern', { id: 'pat-clay', width: 36, height: 18, patternUnits: 'userSpaceOnUse' });
+        pClay.appendChild(makeEl('path', { d: 'M 2 6 L 14 6 M 20 14 L 33 14', stroke: 'var(--stratum-pattern)', 'stroke-width': '1', 'stroke-linecap': 'round', opacity: '0.12' }));
+        defs.appendChild(pClay);
+
+        const pSand = makeEl('pattern', { id: 'pat-sandstone', width: 18, height: 18, patternUnits: 'userSpaceOnUse' });
+        [[3, 4], [11, 3], [7, 10], [15, 11], [4, 16], [12, 16]].forEach(([cx, cy]) => {
+          pSand.appendChild(makeEl('circle', { cx, cy, r: 0.9, fill: 'var(--stratum-pattern)', opacity: '0.15' }));
+        });
+        defs.appendChild(pSand);
+
+        const pShale = makeEl('pattern', { id: 'pat-shale', width: 40, height: 16, patternUnits: 'userSpaceOnUse' });
+        pShale.appendChild(makeEl('path', { d: 'M 2 4 L 16 4 M 24 4 L 36 4 M 10 12 L 26 12', stroke: 'var(--stratum-pattern)', 'stroke-width': '1.1', opacity: '0.14' }));
+        defs.appendChild(pShale);
+
+        const pLime = makeEl('pattern', { id: 'pat-limestone', width: 44, height: 22, patternUnits: 'userSpaceOnUse' });
+        pLime.appendChild(makeEl('path', { d: 'M 0 11 L 44 11 M 0 22 L 44 22 M 14 0 L 14 11 M 36 11 L 36 22', fill: 'none', stroke: 'var(--stratum-pattern)', 'stroke-width': '0.9', opacity: '0.12' }));
+        defs.appendChild(pLime);
+
+        const pBasalt = makeEl('pattern', { id: 'pat-basalt', width: 28, height: 24, patternUnits: 'userSpaceOnUse' });
+        pBasalt.appendChild(makeEl('path', { d: 'M 4 10 L 9 4 M 18 20 L 23 14 M 15 8 L 21 10', fill: 'none', stroke: 'var(--stratum-pattern)', 'stroke-width': '1.1', 'stroke-linecap': 'round', opacity: '0.14' }));
+        defs.appendChild(pBasalt);
+
+        svg.appendChild(defs);
+
+        // ===== LAYER 1: HORIZONTAL GEOLOGICAL EARTH STRATA =====
+        const strataGroup = makeEl('g', { class: 'strata-layer' });
+
+        strataBands.forEach((band, idx) => {
+          const topAmp = idx === 0 ? 4.5 : 5.5;
+          const botAmp = idx === strataBands.length - 1 ? 0 : 5.5;
+          const topPts = buildWavePoints(band.yTop, idx * 1.7 + 0.4, topAmp, false);
+          const botPts = buildWavePoints(band.yBottom, (idx + 1) * 1.7 + 0.4, botAmp, true);
+          const polyD = `M ${topPts.join(' L ')} L ${botPts.join(' L ')} Z`;
+
+          strataGroup.appendChild(makeEl('path', { d: polyD, fill: band.fillVar }));
+          strataGroup.appendChild(makeEl('path', { d: polyD, fill: `url(#${band.patternId})` }));
+
+          if (idx > 0) {
+            strataGroup.appendChild(makeEl('path', {
+              d: `M ${topPts.join(' L ')}`,
+              fill: 'none',
+              stroke: 'var(--earth-ink)',
+              'stroke-width': '1.3',
+              'stroke-dasharray': idx >= 4 ? '6 4' : 'none',
+              opacity: '0.32'
+            }));
+          }
+
+          if (idx >= 1 && idx <= 4) {
+            const pebbleCount = Math.min(14, Math.max(5, Math.floor((canvasW - leftScaleX) / 210)));
+            for (let p = 0; p < pebbleCount; p++) {
+              const px = leftScaleX + 70 + ((canvasW - leftScaleX - 140) * (p + 0.35 + hashUnit(`peb:${idx}:${p}`) * 0.4)) / pebbleCount;
+              const py = waveY(px, band.yTop, idx * 1.7 + 0.4, topAmp) + 10 + Math.round(hashUnit(`peby:${idx}:${p}`) * 14);
+              const rx = 3.5 + hashUnit(`pebrx:${idx}:${p}`) * 4.5;
+              const ry = 2 + hashUnit(`pebry:${idx}:${p}`) * 2.2;
+              strataGroup.appendChild(makeEl('ellipse', {
+                cx: Math.round(px),
+                cy: Math.round(py),
+                rx: rx.toFixed(1),
+                ry: ry.toFixed(1),
+                fill: band.fillVar,
+                stroke: 'var(--earth-ink)',
+                'stroke-width': '1.1',
+                opacity: '0.34'
+              }));
+            }
+          }
+        });
+
+        svg.appendChild(strataGroup);
+
+        // ===== LAYER 2: SCIENTIFIC STRATIGRAPHIC SCALE & PLATE RULER =====
+        const scaleGroup = makeEl('g', { class: 'scale-layer' });
+
+        scaleGroup.appendChild(makeEl('line', {
+          x1: leftScaleX,
+          y1: surfaceY - 12,
+          x2: leftScaleX,
+          y2: canvasH - 18,
+          stroke: 'var(--earth-ink)',
+          'stroke-width': '1.6',
+          opacity: '0.52'
+        }));
+
+        const rightRailX = canvasW - 28;
+        scaleGroup.appendChild(makeEl('line', {
+          x1: rightRailX,
+          y1: surfaceY,
+          x2: rightRailX,
+          y2: canvasH - 18,
+          stroke: 'var(--earth-ink)',
+          'stroke-width': '1',
+          'stroke-dasharray': '3 5',
+          opacity: '0.26'
+        }));
+
+        strataBands.forEach((band, idx) => {
+          const yTick = Math.round(waveY(leftScaleX, band.yTop, idx * 1.7 + 0.4, idx === 0 ? 4.5 : 5.5));
+          scaleGroup.appendChild(makeEl('line', {
+            x1: leftScaleX - 12,
+            y1: yTick,
+            x2: leftScaleX + 6,
+            y2: yTick,
+            stroke: 'var(--earth-ink)',
+            'stroke-width': '1.8',
+            opacity: '0.68'
+          }));
+          scaleGroup.appendChild(makeEl('line', {
+            x1: rightRailX - 6,
+            y1: yTick,
+            x2: rightRailX + 6,
+            y2: yTick,
+            stroke: 'var(--earth-ink)',
+            'stroke-width': '1.4',
+            opacity: '0.45'
+          }));
+          const midY = Math.round((band.yTop + band.yBottom) / 2);
+          scaleGroup.appendChild(makeEl('line', {
+            x1: leftScaleX - 6,
+            y1: midY,
+            x2: leftScaleX,
+            y2: midY,
+            stroke: 'var(--earth-ink)',
+            'stroke-width': '1.2',
+            opacity: '0.42'
+          }));
+        });
+
+        svg.appendChild(scaleGroup);
+
+        // ===== LAYER 3: HORIZONTAL GROUND HORIZON, MEADOW TURF & MODEST BOTANICAL SAPLING =====
+        const surfaceGroup = makeEl('g', { class: 'surface-layer' });
+
+        const turfTopPts = buildWavePoints(surfaceY - 9, 0.4, 4.5, false);
+        const turfBotPts = buildWavePoints(surfaceY + 4, 0.4, 4.5, true);
+        surfaceGroup.appendChild(makeEl('path', {
+          d: `M ${turfTopPts.join(' L ')} L ${turfBotPts.join(' L ')} Z`,
+          fill: 'var(--earth-grass-mid)'
+        }));
+        surfaceGroup.appendChild(makeEl('path', {
+          d: `M ${turfTopPts.join(' L ')}`,
+          fill: 'none',
+          stroke: 'var(--earth-ink)',
+          'stroke-width': '2.4',
+          'stroke-linecap': 'round'
+        }));
+        surfaceGroup.appendChild(makeEl('path', {
+          d: `M ${buildWavePoints(surfaceY + 4, 0.4, 4.5, false).join(' L ')}`,
+          fill: 'none',
+          stroke: 'var(--earth-ink)',
+          'stroke-width': '1.4',
+          opacity: '0.45'
+        }));
+
+        const sapX = Math.round(collarCenterX);
+        const sapY = Math.round(waveY(sapX, surfaceY - 8, 0.4, 4.5));
+
+        const crownPuffs = [
+          { x: sapX, y: sapY - 96, r: 34 },
+          { x: sapX - 30, y: sapY - 82, r: 27 },
+          { x: sapX + 30, y: sapY - 82, r: 28 },
+          { x: sapX - 18, y: sapY - 108, r: 22 },
+          { x: sapX + 18, y: sapY - 106, r: 23 }
+        ];
+        const sapCrown = makeEl('g', { class: 'surface-sway' });
+        sapCrown.style.setProperty('--sway-dur', '8.2s');
+        sapCrown.style.setProperty('--sway-delay', '-1.2s');
+
+        crownPuffs.forEach(p => {
+          sapCrown.appendChild(makeEl('circle', { cx: p.x, cy: p.y, r: p.r + 2.8, fill: 'var(--earth-ink)' }));
+        });
+        crownPuffs.forEach(p => {
+          sapCrown.appendChild(makeEl('circle', { cx: p.x, cy: p.y + 2, r: p.r, fill: 'var(--earth-grass-dark)' }));
+        });
+        crownPuffs.forEach(p => {
+          sapCrown.appendChild(makeEl('circle', { cx: p.x - 1, cy: p.y - 3, r: Math.max(12, p.r - 5), fill: 'var(--earth-grass-mid)' }));
+        });
+        crownPuffs.slice(0, 3).forEach(p => {
+          sapCrown.appendChild(makeEl('circle', { cx: p.x - 5, cy: p.y - 8, r: Math.round(p.r * 0.48), fill: 'var(--earth-grass-light)', opacity: '0.72' }));
+        });
+
+        surfaceGroup.appendChild(makeEl('path', {
+          d: `M ${sapX - 9} ${sapY - 70} C ${sapX - 9} ${sapY - 38}, ${sapX - 14} ${sapY - 12}, ${sapX - 24} ${sapY + 4} Q ${sapX} ${sapY + 8} ${sapX + 24} ${sapY + 4} C ${sapX + 14} ${sapY - 12}, ${sapX + 9} ${sapY - 38}, ${sapX + 9} ${sapY - 70} Z`,
+          fill: 'var(--earth-root)',
+          stroke: 'var(--earth-ink)',
+          'stroke-width': '2.2',
+          'stroke-linejoin': 'round'
+        }));
+        surfaceGroup.appendChild(sapCrown);
+
+        const tuftStep = 148;
+        for (let gx = leftScaleX + 44; gx < canvasW - 56; gx += tuftStep) {
+          if (Math.abs(gx - sapX) < 54) continue;
+          const h = hashUnit(`grass:${gx}`);
+          const tx = Math.round(gx + (h - 0.5) * 46);
+          const ty = Math.round(waveY(tx, surfaceY - 8, 0.4, 4.5));
+          const wrap = makeEl('g', { transform: `translate(${tx}, ${ty})` });
+          const tuft = makeEl('g', { class: 'surface-sway' });
+          tuft.style.setProperty('--sway-dur', `${(6.0 + h * 3.4).toFixed(1)}s`);
+          tuft.style.setProperty('--sway-delay', `${(-h * 4).toFixed(1)}s`);
+          tuft.appendChild(makeEl('path', {
+            d: 'M 0 0 Q -4 -10 -9 -14 M 0 0 Q 1 -13 3 -17 M 0 0 Q 6 -9 10 -12',
+            fill: 'none',
+            stroke: 'var(--earth-ink)',
+            'stroke-width': '1.8',
+            'stroke-linecap': 'round',
+            opacity: '0.68'
+          }));
+          if (h > 0.62) {
+            tuft.appendChild(makeEl('path', {
+              d: 'M 3 -17 C 10 -20, 12 -14, 5 -12 Z',
+              fill: 'var(--earth-grass-light)',
+              stroke: 'var(--earth-ink)',
+              'stroke-width': '1.3'
+            }));
+          }
+          wrap.appendChild(tuft);
+          surfaceGroup.appendChild(wrap);
+        }
+
+        svg.appendChild(surfaceGroup);
+
+        // ===== LAYER 4: TAPERED ORGANIC ROOT SYSTEM & FINE ROOT HAIRS =====
+        const rootsGroup = makeEl('g', { class: 'roots-layer' });
+        const rootHairAnchors = [];
+
+        function appendRootEdge(d, thickness, fromId, toId, minDepth, isLateral, isAboveGround) {
+          const g = makeEl('g', {
+            class: 'root-edge',
+            'data-from': fromId,
+            'data-to': toId,
+            'data-min-depth': String(Math.max(0, minDepth))
+          });
+          const outerW = thickness + 3.8;
+          const outlinePath = makeEl('path', {
+            d,
+            fill: 'none',
+            stroke: 'var(--earth-ink)',
+            'stroke-width': outerW.toFixed(1),
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            class: 'root-outline'
+          });
+          const coreColor = isAboveGround
+            ? 'var(--earth-grass-mid)'
+            : (isLateral ? 'var(--earth-root-light)' : 'var(--earth-root)');
+          const corePath = makeEl('path', {
+            d,
+            fill: 'none',
+            stroke: coreColor,
+            'stroke-width': thickness.toFixed(1),
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            class: 'root-core'
+          });
+          outlinePath.dataset.baseWidth = outerW.toFixed(1);
+          outlinePath.dataset.baseOpacity = '1';
+          corePath.dataset.baseWidth = thickness.toFixed(1);
+          corePath.dataset.baseOpacity = '1';
+          g.appendChild(outlinePath);
+          g.appendChild(corePath);
+          rootsGroup.appendChild(g);
+        }
+
+        nodes.forEach(n => {
+          if (!n.isFocal) return;
+          const nx = n.x + n.w / 2;
+          const ny = n.y + 8;
+          const collarD = `M ${sapX} ${sapY + 2} C ${sapX} ${sapY + 28}, ${nx} ${ny - 26}, ${nx} ${ny}`;
+          appendRootEdge(collarD, 10.5, n.person.id, n.person.id, 0, false, false);
+        });
+
+        nodes.forEach((childNode, childId) => {
+          childNode.person.parents.forEach(parentId => {
+            if (!nodes.has(parentId)) return;
+            const pNode = nodes.get(parentId);
+            const isAboveGround = childNode.depth < 0;
+            const goingDown = pNode.y > childNode.y;
+
+            const x1 = childNode.x + childNode.w / 2;
+            const y1 = goingDown ? (childNode.y + childNode.h - 6) : (childNode.y + 6);
+            const x2 = pNode.x + pNode.w / 2;
+            const y2 = goingDown ? (pNode.y + 6) : (pNode.y + pNode.h - 6);
+            const dy = y2 - y1;
+            const dx = x2 - x1;
+
+            const c1x = x1 + dx * 0.22;
+            const c1y = y1 + dy * 0.56;
+            const c2x = x2 - dx * 0.16;
+            const c2y = y2 - dy * 0.42;
+            const d = `M ${x1} ${y1} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}`;
+
+            const depth = Math.max(pNode.depth || 1, 1);
+            const thick = isAboveGround ? 5.2 : Math.max(4.0, 11.4 - depth * 1.45);
+            appendRootEdge(d, thick, parentId, childId, Math.min(childNode.depth || 0, pNode.depth || 1), depth >= 4, isAboveGround);
+
+            if (!isAboveGround) {
+              const mx = 0.125 * x1 + 0.375 * c1x + 0.375 * c2x + 0.125 * x2;
+              const my = 0.125 * y1 + 0.375 * c1y + 0.375 * c2y + 0.125 * y2;
+              rootHairAnchors.push({ x: mx, y: my, dx, seed: `${parentId}-${childId}`, depth });
+            }
+          });
+        });
+
+        (extraRootLinks || []).forEach(({ from, to }) => {
+          const a = nodes.get(from);
+          const b = nodes.get(to);
+          if (!a || !b) return;
+          const bHasParent = b.person.parents.some(pid => nodes.has(pid));
+          if (bHasParent) return;
+          const x1 = a.x + a.w / 2;
+          const y1 = a.y + a.h / 2;
+          const x2 = b.x + b.w / 2;
+          const y2 = b.y + b.h / 2;
+          const midX = (x1 + x2) / 2;
+          const archY = Math.max(y1, y2) + 22;
+          const d = `M ${x1} ${y1} Q ${midX} ${archY} ${x2} ${y2}`;
+          appendRootEdge(d, 4.2, from, to, Math.max(0, a.depth || 0), true, a.depth < 0);
+        });
+
+        const drawnFocalSpouses = new Set();
+        nodes.forEach((n1, id1) => {
+          if (!n1.isFocal) return;
+          n1.person.spouses.forEach(id2 => {
+            const key = [id1, id2].sort().join('--');
+            if (drawnFocalSpouses.has(key) || !nodes.has(id2)) return;
+            drawnFocalSpouses.add(key);
+            const n2 = nodes.get(id2);
+            const x1 = n1.x + n1.w / 2;
+            const y1 = n1.y + n1.h / 2;
+            const x2 = n2.x + n2.w / 2;
+            const y2 = n2.y + n2.h / 2;
+            const d = `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + 18} ${x2} ${y2}`;
+            appendRootEdge(d, 7.5, id1, id2, 0, false, false);
+          });
+        });
+
+        const hairsGroup = makeEl('g', { class: 'root-hairs-layer' });
+        rootHairAnchors.slice(0, 34).forEach((rh, idx) => {
+          const h = hashUnit(rh.seed + ':rh');
+          if (idx % 2 === 1 && h > 0.65) return;
+          const dir = rh.dx >= 0 ? 1 : -1;
+          const len = 22 + Math.round(h * 26);
+          const sx = Math.round(rh.x);
+          const sy = Math.round(rh.y);
+          const ex = sx + dir * len;
+          const ey = sy + 14 + Math.round(h * 14);
+          const bx = sx + dir * Math.round(len * 0.52);
+          const by = sy + 10;
+          hairsGroup.appendChild(makeEl('path', {
+            d: `M ${sx} ${sy} Q ${bx} ${by - 4} ${ex} ${ey} M ${bx} ${by} Q ${bx + dir * 8} ${by + 12} ${bx + dir * 14} ${by + 19}`,
+            fill: 'none',
+            stroke: 'var(--earth-root-hair)',
+            'stroke-width': '1.35',
+            'stroke-linecap': 'round',
+            opacity: '0.58'
+          }));
+        });
+
+        svg.appendChild(hairsGroup);
+        svg.appendChild(rootsGroup);
+      }
+
+      // ================= VINTAGE EVER-EXPANDING HEIRLOOM OAK TREE LAYOUT =================
+      function measureVintageMedallion(person, isFocal) {
+        const len = String(person.fullName || '').trim().length;
+        if (isFocal) {
+          return len > 28 ? { w: 224, h: 170 } : { w: 208, h: 158 };
+        }
+        if (len > 34) return { w: 218, h: 168 };
+        if (len > 24) return { w: 204, h: 156 };
+        return { w: 192, h: 148 };
+      }
+
+      function computeVintageTreeLayout(activePeople) {
+        const activeMap = new Map(activePeople.map(p => [p.id, p]));
+        const activeByGen = new Map();
+        activePeople.forEach(p => {
+          if (!activeByGen.has(p.generation)) activeByGen.set(p.generation, []);
+          activeByGen.get(p.generation).push(p);
+        });
+
+        let focalGen = 0;
+        if (!activeByGen.has(0)) {
+          const gensDesc = Array.from(activeByGen.keys()).sort((a, b) => b - a);
+          focalGen = gensDesc.find(g => activeByGen.get(g).some(p => p.parents.length > 0));
+          if (focalGen === undefined) focalGen = gensDesc[0] || 0;
+        }
+
+        const focalCandidates = (activeByGen.get(focalGen) || [])
+          .slice()
+          .sort((a, b) => countAncestors(b.id) - countAncestors(a.id) || a.id.localeCompare(b.id));
+
+        const focalIds = [];
+        let leftSeedIds = [];
+        let rightSeedIds = [];
+
+        let coupleRoot = null;
+        for (let i = 0; i < focalCandidates.length; i++) {
+          const p = focalCandidates[i];
+          if (!p.parents.length) continue;
+          const spWithParents = p.spouses
+            .map(sid => activeMap.get(sid))
+            .find(sp => sp && sp.generation === focalGen && sp.parents.length > 0);
+          if (spWithParents) {
+            coupleRoot = [p, spWithParents];
+            break;
+          }
+        }
+
+        if (coupleRoot) {
+          const [pA, pB] = coupleRoot;
+          focalIds.push(pA.id, pB.id);
+          leftSeedIds = pA.parents.filter(pid => activeMap.has(pid));
+          rightSeedIds = pB.parents.filter(pid => activeMap.has(pid));
+        } else if (focalCandidates.length) {
+          const root = focalCandidates[0];
+          focalIds.push(root.id);
+          const rootParents = root.parents.filter(pid => activeMap.has(pid));
+          if (rootParents.length >= 2) {
+            leftSeedIds.push(rootParents[0]);
+            rightSeedIds.push(rootParents[1]);
+            for (let i = 2; i < rootParents.length; i++) {
+              if (i % 2 === 0) leftSeedIds.push(rootParents[i]);
+              else rightSeedIds.push(rootParents[i]);
+            }
+          } else if (rootParents.length === 1) {
+            leftSeedIds.push(rootParents[0]);
+            const parentObj = activeMap.get(rootParents[0]);
+            const sp = parentObj && parentObj.spouses.find(sid => activeMap.has(sid) && sid !== rootParents[0]);
+            if (sp) rightSeedIds.push(sp);
+          }
+        }
+
+        const directSet = new Set(focalIds);
+        leftSeedIds.concat(rightSeedIds).forEach(seedId => {
+          collectAncestors(seedId).forEach(aid => directSet.add(aid));
+        });
+
+        const visited = new Set(focalIds);
+        const ringsByDepth = new Map(); // depth -> ordered array of { person, side, isDirect, anchorId }
+        const extraTwigLinks = [];
+
+        function pushToRing(depth, item) {
+          if (!ringsByDepth.has(depth)) ringsByDepth.set(depth, []);
+          ringsByDepth.get(depth).push(item);
+        }
+
+        function findSameRingRelatives(person) {
+          const extras = [];
+          const seenLocal = new Set();
+          person.spouses.forEach(sid => {
+            const sp = activeMap.get(sid);
+            if (!sp || visited.has(sp.id) || directSet.has(sp.id) || seenLocal.has(sp.id)) return;
+            if (sp.generation !== person.generation) return;
+            seenLocal.add(sp.id);
+            extras.push({ person: sp, relation: 'spouse' });
+          });
+          activePeople.forEach(other => {
+            if (other.id === person.id || visited.has(other.id) || directSet.has(other.id) || seenLocal.has(other.id)) return;
+            if (other.generation !== person.generation) return;
+            const listedSib = person.siblings.includes(other.id) || other.siblings.includes(person.id);
+            const sharedParent = person.parents.length > 0 && person.parents.some(pid => other.parents.includes(pid));
+            if (listedSib || sharedParent) {
+              seenLocal.add(other.id);
+              extras.push({ person: other, relation: 'sibling' });
+            }
+          });
+          extras.sort((a, b) => a.person.id.localeCompare(b.person.id));
+          extras.forEach(e => visited.add(e.person.id));
+          return extras;
+        }
+
+        // DFS collection preserves left-to-right pedigree order around every concentric oak canopy ring
+        function collectVintageRingBranch(personId, side, depth) {
+          const person = activeMap.get(personId);
+          if (!person || visited.has(personId)) return;
+          visited.add(personId);
+
+          const genDepth = Math.max(depth, Math.abs(focalGen - person.generation));
+          const extras = findSameRingRelatives(person);
+
+          if (side === 'left') {
+            extras.forEach(ex => {
+              pushToRing(genDepth, { person: ex.person, side, isDirect: false });
+              extraTwigLinks.push({ from: person.id, to: ex.person.id, relation: ex.relation });
+            });
+            pushToRing(genDepth, { person, side, isDirect: true });
+          } else {
+            pushToRing(genDepth, { person, side, isDirect: true });
+            extras.forEach(ex => {
+              pushToRing(genDepth, { person: ex.person, side, isDirect: false });
+              extraTwigLinks.push({ from: person.id, to: ex.person.id, relation: ex.relation });
+            });
+          }
+
+          person.parents
+            .slice()
+            .sort((a, b) => a.localeCompare(b))
+            .forEach(pid => {
+              if (!visited.has(pid) && activeMap.has(pid)) {
+                collectVintageRingBranch(pid, side, genDepth + 1);
+              }
+            });
+        }
+
+        leftSeedIds.forEach(id => collectVintageRingBranch(id, 'left', 1));
+        rightSeedIds.forEach(id => collectVintageRingBranch(id, 'right', 1));
+
+        // Add any remaining ancestors / collaterals onto their proper generation rings
+        const focalExtras = [];
+        const descendants = [];
+        activePeople.forEach(p => {
+          if (visited.has(p.id)) return;
+          if (p.generation > focalGen) {
+            descendants.push(p);
+            visited.add(p.id);
+          } else if (p.generation === focalGen) {
+            focalExtras.push(p);
+            visited.add(p.id);
+          } else {
+            const d = Math.max(1, focalGen - p.generation);
+            const side = (ringsByDepth.get(d) || []).length % 2 === 0 ? 'left' : 'right';
+            pushToRing(d, { person: p, side, isDirect: false });
+            visited.add(p.id);
+          }
+        });
+
+        // Compute ever-expanding concentric oak dome radii (angle 0 = straight up crown apex)
+        const depths = Array.from(ringsByDepth.keys()).sort((a, b) => a - b);
+        const maxDepth = depths.length ? depths[depths.length - 1] : 1;
+        const ringRadii = new Map();
+        const ringSpecs = [];
+        let prevR = 36;
+
+        depths.forEach(d => {
+          const items = ringsByDepth.get(d) || [];
+          const count = items.length;
+          const sweepDeg = d === 1 ? 66 : (d === 2 ? 78 : 86);
+          const sweepRad = (sweepDeg * Math.PI) / 180;
+          const chordNeeded = 234;
+          const minArcR = count <= 1 ? 245 : ((count - 1) * chordNeeded) / (2 * sweepRad);
+          const stepMin = d === 1 ? 248 : prevR + 216;
+          const radius = Math.max(stepMin, minArcR);
+          prevR = radius;
+          ringRadii.set(d, { radius, sweepRad });
+          ringSpecs.push({ depth: d, radius, rx: radius * 1.14, ry: radius * 0.91 });
+        });
+
+        const nodes = new Map();
+
+        // Place each concentric canopy ring in polar coordinates around crown center (0, 0)
+        depths.forEach(d => {
+          const items = ringsByDepth.get(d) || [];
+          const { radius, sweepRad } = ringRadii.get(d);
+          const rx = radius * 1.14;
+          const ry = radius * 0.91;
+          const n = items.length;
+
+          items.forEach((item, idx) => {
+            let theta;
+            if (n === 1) {
+              theta = 0;
+            } else if (n === 2) {
+              theta = idx === 0 ? -sweepRad * 0.56 : sweepRad * 0.56;
+            } else {
+              const t = idx / (n - 1);
+              theta = -sweepRad + t * (2 * sweepRad);
+            }
+            const sz = measureVintageMedallion(item.person, false);
+            const jitterR = Math.round((hashUnit(item.person.id + ':vr') - 0.5) * 18);
+            const jitterT = (hashUnit(item.person.id + ':vt') - 0.5) * 0.035;
+            const ang = theta + jitterT;
+            const cx = Math.sin(ang) * (rx + jitterR);
+            const cy = -Math.cos(ang) * (ry + jitterR);
+
+            nodes.set(item.person.id, {
+              person: item.person,
+              x: Math.round(cx - sz.w / 2),
+              y: Math.round(cy - sz.h / 2),
+              w: sz.w,
+              h: sz.h,
+              side: cx < 0 ? 'left' : 'right',
+              depth: d,
+              angle: ang,
+              isDirect: item.isDirect,
+              isFocal: false
+            });
+          });
+        });
+
+        // Focal couple nestled side-by-side at the gnarled root knoll at the base of the oak trunk
+        const trunkBaseY = Math.round(240 + Math.min(120, maxDepth * 16));
+        const focalSizes = focalIds.map(fid => {
+          const p = activeMap.get(fid);
+          return { fid, p, sz: measureVintageMedallion(p, true) };
+        }).filter(x => x.p);
+
+        const focalGap = 20;
+        const focalTotalW = focalSizes.reduce((s, f) => s + f.sz.w, 0) + Math.max(0, focalSizes.length - 1) * focalGap;
+        let fx = -focalTotalW / 2;
+        focalSizes.forEach(({ fid, p, sz }) => {
+          nodes.set(fid, {
+            person: p,
+            x: Math.round(fx),
+            y: Math.round(trunkBaseY - sz.h / 2),
+            w: sz.w,
+            h: sz.h,
+            side: 'center',
+            depth: 0,
+            angle: 0,
+            isDirect: true,
+            isFocal: true
+          });
+          fx += sz.w + focalGap;
+        });
+
+        // Focal-generation siblings/spouses placed gracefully flanking the root knoll
+        let fSide = -1;
+        focalExtras.forEach(p => {
+          const sz = measureVintageMedallion(p, false);
+          const dir = fSide;
+          fSide *= -1;
+          const offsetCount = Math.ceil(focalExtras.indexOf(p) / 2 + 0.5);
+          const x = dir < 0
+            ? Math.round(-focalTotalW / 2 - offsetCount * (sz.w + 26))
+            : Math.round(focalTotalW / 2 + (offsetCount - 1) * (sz.w + 26) + 26);
+          nodes.set(p.id, {
+            person: p,
+            x,
+            y: Math.round(trunkBaseY - sz.h / 2 + 18),
+            w: sz.w,
+            h: sz.h,
+            side: dir < 0 ? 'left' : 'right',
+            depth: 0,
+            angle: 0,
+            isDirect: false,
+            isFocal: false
+          });
+          if (focalIds.length) {
+            extraTwigLinks.push({ from: focalIds[0], to: p.id, relation: 'sibling' });
+          }
+        });
+
+        // Descendants nestled along the mossy meadow foreground below the focal root knoll
+        descendants.sort((a, b) => a.generation - b.generation || a.id.localeCompare(b.id));
+        descendants.forEach((p, idx) => {
+          const sz = measureVintageMedallion(p, false);
+          const row = p.generation - focalGen;
+          const y = Math.round(trunkBaseY + 124 + (row - 1) * 176);
+          const x = Math.round((idx - (descendants.length - 1) / 2) * (sz.w + 24) - sz.w / 2);
+          nodes.set(p.id, {
+            person: p,
+            x,
+            y,
+            w: sz.w,
+            h: sz.h,
+            side: 'center',
+            depth: 0,
+            angle: 0,
+            isDirect: false,
+            isFocal: false
+          });
+        });
+
+        // Collision-resolution safeguard so no two oval medallions can ever overlap
+        const nodeList = Array.from(nodes.values());
+        for (let iter = 0; iter < 18; iter++) {
+          let moved = false;
+          for (let i = 0; i < nodeList.length; i++) {
+            for (let j = i + 1; j < nodeList.length; j++) {
+              const a = nodeList[i];
+              const b = nodeList[j];
+              if (a.isFocal && b.isFocal) continue;
+              const ax = a.x + a.w / 2;
+              const ay = a.y + a.h / 2;
+              const bx = b.x + b.w / 2;
+              const by = b.y + b.h / 2;
+              const minDx = (a.w + b.w) / 2 + 16;
+              const minDy = (a.h + b.h) / 2 + 14;
+              const dx = bx - ax;
+              const dy = by - ay;
+              const nx = dx / minDx;
+              const ny = dy / minDy;
+              const distSq = nx * nx + ny * ny;
+              if (distSq < 1) {
+                const dist = Math.max(0.01, Math.sqrt(distSq));
+                const push = (1 - dist) * 0.54;
+                const ux = dist < 0.02 ? (j % 2 === 0 ? 1 : -1) : (nx / dist);
+                const uy = dist < 0.02 ? -0.3 : (ny / dist);
+                const moveX = ux * minDx * push;
+                const moveY = uy * minDy * push;
+                if (!a.isFocal) { a.x -= moveX; a.y -= moveY; }
+                if (!b.isFocal) { b.x += moveX; b.y += moveY; }
+                moved = true;
+              }
+            }
+          }
+          if (!moved) break;
+        }
+        nodeList.forEach(n => {
+          n.x = Math.round(n.x);
+          n.y = Math.round(n.y);
+        });
+
+        // Compute lithograph plate bounds around the entire ever-expanding oak tree
+        let minX = Number.POSITIVE_INFINITY;
+        let maxX = Number.NEGATIVE_INFINITY;
+        let minY = Number.POSITIVE_INFINITY;
+        let maxY = Number.NEGATIVE_INFINITY;
+        nodes.forEach(n => {
+          if (n.x < minX) minX = n.x;
+          if (n.x + n.w > maxX) maxX = n.x + n.w;
+          if (n.y < minY) minY = n.y;
+          if (n.y + n.h > maxY) maxY = n.y + n.h;
+        });
+        if (!Number.isFinite(minX)) { minX = -320; maxX = 320; minY = -320; maxY = 320; }
+
+        const PAD_X = 210;
+        const PAD_TOP = 195;
+        const PAD_BOTTOM = 135;
+        const contentW = Math.max(880, (maxX - minX) + PAD_X * 2);
+        const shiftX = Math.round(contentW / 2 - (minX + maxX) / 2);
+        const shiftY = Math.round(PAD_TOP - minY);
+
+        nodes.forEach(n => {
+          n.x += shiftX;
+          n.y += shiftY;
+        });
+
+        const canvasW = Math.max(1060, contentW);
+        const canvasH = Math.max(920, (maxY + shiftY) + PAD_BOTTOM);
+        const crownCenterX = shiftX;
+        const crownCenterY = shiftY;
+        const focalNodes = Array.from(nodes.values()).filter(n => n.isFocal);
+        const trunkCenterX = focalNodes.length
+          ? Math.round(focalNodes.reduce((s, n) => s + n.x + n.w / 2, 0) / focalNodes.length)
+          : crownCenterX;
+        const trunkRootY = focalNodes.length
+          ? Math.round(Math.max(...focalNodes.map(n => n.y + n.h)) + 16)
+          : Math.round(canvasH - PAD_BOTTOM);
+
+        state.layout = {
+          nodes,
+          columns: [],
+          wings: [],
+          extraTwigLinks,
+          vintageMeta: {
+            crownCenterX,
+            crownCenterY,
+            trunkCenterX,
+            trunkForkY: crownCenterY - 26,
+            trunkRootY,
+            maxDepth,
+            ringSpecs
+          },
+          width: canvasW,
+          height: canvasH
+        };
+      }
+
+      function renderVintageTreeSvg(svg, nodes, extraTwigLinks, vintageMeta, canvasW, canvasH) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const makeEl = (tag, attrs) => {
+          const el = document.createElementNS(NS, tag);
+          Object.keys(attrs || {}).forEach(k => el.setAttribute(k, String(attrs[k])));
+          return el;
+        };
+
+        const { crownCenterX, crownCenterY, trunkCenterX, trunkForkY, trunkRootY, maxDepth } = vintageMeta;
+        const FRAME = 28;
+        const plateX = FRAME;
+        const plateY = FRAME;
+        const plateW = canvasW - FRAME * 2;
+        const plateH = canvasH - FRAME * 2;
+        const horizonY = Math.min(plateY + plateH - 135, Math.max(trunkForkY + 120, trunkRootY - 165));
+
+        // ===== DEFS: WATERCOLOR SKY GRADIENT, ENGRAVING STIPPLE PATTERN & PLATE CLIP =====
+        const defs = makeEl('defs');
+
+        const skyGrad = makeEl('linearGradient', { id: 'vintage-sky-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
+        skyGrad.appendChild(makeEl('stop', { offset: '0%', 'stop-color': 'var(--vintage-sky-top)' }));
+        skyGrad.appendChild(makeEl('stop', { offset: '58%', 'stop-color': 'var(--vintage-sky-mid)' }));
+        skyGrad.appendChild(makeEl('stop', { offset: '100%', 'stop-color': 'var(--vintage-sky-horizon)' }));
+        defs.appendChild(skyGrad);
+
+        const clip = makeEl('clipPath', { id: 'vintage-plate-clip' });
+        clip.appendChild(makeEl('rect', { x: plateX, y: plateY, width: plateW, height: plateH }));
+        defs.appendChild(clip);
+
+        // 19th-century steel-engraving botanical leaf stipple & cross-hatch pattern
+        const stipple = makeEl('pattern', { id: 'pat-vintage-stipple', width: 22, height: 22, patternUnits: 'userSpaceOnUse' });
+        stipple.appendChild(makeEl('path', {
+          d: 'M 2 6 Q 6 2 10 6 M 13 15 Q 17 11 21 15 M 4 18 L 9 14 M 14 5 L 19 8',
+          fill: 'none',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '1',
+          'stroke-linecap': 'round',
+          opacity: '0.28'
+        }));
+        stipple.appendChild(makeEl('circle', { cx: 7, cy: 11, r: 1.1, fill: 'var(--vintage-ink)', opacity: '0.24' }));
+        stipple.appendChild(makeEl('circle', { cx: 17, cy: 19, r: 0.9, fill: 'var(--vintage-sky-peek)', opacity: '0.32' }));
+        defs.appendChild(stipple);
+
+        // Bark engraving hatch pattern
+        const barkPat = makeEl('pattern', { id: 'pat-vintage-bark', width: 14, height: 18, patternUnits: 'userSpaceOnUse' });
+        barkPat.appendChild(makeEl('path', {
+          d: 'M 3 1 Q 2 9 4 17 M 9 2 Q 11 10 8 16 M 1 7 L 6 9 M 7 13 L 13 11',
+          fill: 'none',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '0.95',
+          'stroke-linecap': 'round',
+          opacity: '0.36'
+        }));
+        defs.appendChild(barkPat);
+
+        svg.appendChild(defs);
+
+        // Clipped artwork interior inside the engraved lithograph plate border
+        const plateContent = makeEl('g', { 'clip-path': 'url(#vintage-plate-clip)' });
+
+        // ===== LAYER 1: HAND-TINTED SKY & PASTORAL ROLLING HILLS HORIZON =====
+        const bgGroup = makeEl('g', { class: 'vintage-bg-layer' });
+        bgGroup.appendChild(makeEl('rect', {
+          x: plateX,
+          y: plateY,
+          width: plateW,
+          height: plateH,
+          fill: 'url(#vintage-sky-grad)'
+        }));
+
+        // Subtle pale watercolor clouds high in the vintage sky
+        for (let c = 0; c < 5; c++) {
+          const cx = plateX + plateW * (0.12 + c * 0.19);
+          const cy = plateY + 62 + Math.round(hashUnit(`cld:${c}`) * 46);
+          bgGroup.appendChild(makeEl('ellipse', {
+            cx: Math.round(cx),
+            cy,
+            rx: 95 + Math.round(hashUnit(`cldr:${c}`) * 55),
+            ry: 24 + Math.round(hashUnit(`cldy:${c}`) * 14),
+            fill: 'var(--vintage-sky-peek)',
+            opacity: '0.45'
+          }));
+        }
+
+        // Distant rolling pastel pastoral hills
+        const farHillD = `M ${plateX} ${horizonY + 12} Q ${plateX + plateW * 0.22} ${horizonY - 34} ${plateX + plateW * 0.46} ${horizonY + 4} T ${plateX + plateW} ${horizonY - 12} L ${plateX + plateW} ${plateY + plateH} L ${plateX} ${plateY + plateH} Z`;
+        bgGroup.appendChild(makeEl('path', {
+          d: farHillD,
+          fill: 'var(--vintage-hill-far)',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '1',
+          opacity: '0.78'
+        }));
+
+        // Near pastoral meadow slope
+        const nearHillD = `M ${plateX} ${horizonY + 38} Q ${plateX + plateW * 0.28} ${horizonY + 8} ${plateX + plateW * 0.56} ${horizonY + 36} T ${plateX + plateW} ${horizonY + 18} L ${plateX + plateW} ${plateY + plateH} L ${plateX} ${plateY + plateH} Z`;
+        bgGroup.appendChild(makeEl('path', {
+          d: nearHillD,
+          fill: 'var(--vintage-hill-near)',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '1.1',
+          opacity: '0.72'
+        }));
+
+        // Subtle hand-etched pastoral village silhouettes in the far left & right horizon (echoing the reference lithograph)
+        const leftVillageX = Math.round(plateX + plateW * 0.14);
+        const rightVillageX = Math.round(plateX + plateW * 0.84);
+        const vY = horizonY + 18;
+        const villageGroup = makeEl('g', { opacity: '0.36', stroke: 'var(--vintage-ink)', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
+        // Left farmhouse & barn silhouette
+        villageGroup.appendChild(makeEl('path', {
+          d: `M ${leftVillageX - 42} ${vY} L ${leftVillageX - 42} ${vY - 20} L ${leftVillageX - 24} ${vY - 32} L ${leftVillageX - 6} ${vY - 20} L ${leftVillageX - 6} ${vY} Z M ${leftVillageX + 4} ${vY + 2} L ${leftVillageX + 4} ${vY - 16} L ${leftVillageX + 20} ${vY - 26} L ${leftVillageX + 36} ${vY - 16} L ${leftVillageX + 36} ${vY + 2} Z`,
+          fill: 'var(--vintage-medallion-bg)'
+        }));
+        // Right chapel spire & cottage silhouette
+        villageGroup.appendChild(makeEl('path', {
+          d: `M ${rightVillageX - 38} ${vY - 2} L ${rightVillageX - 38} ${vY - 24} L ${rightVillageX - 26} ${vY - 50} L ${rightVillageX - 14} ${vY - 24} L ${rightVillageX - 14} ${vY - 2} Z M ${rightVillageX - 4} ${vY + 4} L ${rightVillageX - 4} ${vY - 16} L ${rightVillageX + 18} ${vY - 28} L ${rightVillageX + 40} ${vY - 16} L ${rightVillageX + 40} ${vY + 4} Z`,
+          fill: 'var(--vintage-medallion-bg)'
+        }));
+        bgGroup.appendChild(villageGroup);
+
+        // Foreground grassy meadow floor
+        bgGroup.appendChild(makeEl('path', {
+          d: `M ${plateX} ${trunkRootY - 30} Q ${trunkCenterX} ${trunkRootY - 76} ${plateX + plateW} ${trunkRootY - 22} L ${plateX + plateW} ${plateY + plateH} L ${plateX} ${plateY + plateH} Z`,
+          fill: 'var(--vintage-meadow)',
+          opacity: '0.62'
+        }));
+        plateContent.appendChild(bgGroup);
+
+        // ===== LAYER 2: LUSH EVER-EXPANDING STIPPLED OAK CANOPY =====
+        const canopyGroup = makeEl('g', { class: 'vintage-canopy-layer' });
+        const crownNodes = Array.from(nodes.values()).filter(n => n.depth >= 1);
+        const canopyTargets = crownNodes.length ? crownNodes : Array.from(nodes.values());
+        const clusters = [];
+
+        // Organic scalloped clusters enveloping every ancestor medallion + branch
+        canopyTargets.forEach(n => {
+          const cx = n.x + n.w / 2;
+          const cy = n.y + n.h / 2;
+          const h1 = hashUnit(n.person.id + ':vc1');
+          const h2 = hashUnit(n.person.id + ':vc2');
+          const r = 104 + Math.round(h1 * 32);
+          clusters.push({ x: cx, y: cy - 6, r });
+          clusters.push({ x: cx - 78 - Math.round(h2 * 18), y: cy + 8, r: Math.round(r * 0.78) });
+          clusters.push({ x: cx + 78 + Math.round(h1 * 18), y: cy + 6, r: Math.round(r * 0.78) });
+          clusters.push({ x: cx + Math.round((h2 - 0.5) * 40), y: cy - 66, r: Math.round(r * 0.72) });
+        });
+
+        // Fill the central oak dome heart so the crown always reads as one majestic continuous oak
+        if (canopyTargets.length) {
+          const cMinX = Math.min(...canopyTargets.map(n => n.x)) + 20;
+          const cMaxX = Math.max(...canopyTargets.map(n => n.x + n.w)) - 20;
+          const cMinY = Math.min(...canopyTargets.map(n => n.y)) + 20;
+          const cMaxY = Math.max(...canopyTargets.map(n => n.y + n.h), trunkForkY + 24);
+          const spanX = Math.max(260, cMaxX - cMinX);
+          const spanY = Math.max(180, cMaxY - cMinY);
+          const cols = Math.max(3, Math.min(8, Math.round(spanX / 170)));
+          const rows = Math.max(2, Math.min(6, Math.round(spanY / 150)));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const tX = cols === 1 ? 0.5 : c / (cols - 1);
+              const tY = rows === 1 ? 0.5 : r / (rows - 1);
+              const px = cMinX + tX * spanX;
+              const py = cMinY + tY * spanY;
+              const normX = (tX - 0.5) * 2;
+              const normY = (tY - 0.5) * 2;
+              // Keep dome rounded rather than boxy corners
+              if (normX * normX + normY * normY > 1.38) continue;
+              clusters.push({
+                x: Math.round(px + (hashUnit(`vfx:${r}:${c}`) - 0.5) * 28),
+                y: Math.round(py + (hashUnit(`vfy:${r}:${c}`) - 0.5) * 24),
+                r: 108 + Math.round(hashUnit(`vfr:${r}:${c}`) * 30)
+              });
+            }
+          }
+        }
+
+        // Helper: scalloped botanical oak-cluster path instead of plain flat circles
+        function scallopedPath(cx, cy, r, seed) {
+          const lobes = 9;
+          const pts = [];
+          for (let i = 0; i < lobes; i++) {
+            const a0 = (i / lobes) * Math.PI * 2;
+            const aMid = ((i + 0.5) / lobes) * Math.PI * 2;
+            const a1 = ((i + 1) / lobes) * Math.PI * 2;
+            const bump = r * (0.94 + hashUnit(`${seed}:${i}`) * 0.19);
+            const dip = r * 0.86;
+            const x0 = cx + Math.cos(a0) * dip;
+            const y0 = cy + Math.sin(a0) * dip;
+            const xm = cx + Math.cos(aMid) * bump;
+            const ym = cy + Math.sin(aMid) * bump;
+            const x1 = cx + Math.cos(a1) * dip;
+            const y1 = cy + Math.sin(a1) * dip;
+            if (i === 0) pts.push(`M ${x0.toFixed(1)} ${y0.toFixed(1)}`);
+            pts.push(`Q ${xm.toFixed(1)} ${ym.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+          }
+          pts.push('Z');
+          return pts.join(' ');
+        }
+
+        // Pass 1: Unified engraved sepia outer silhouette
+        clusters.forEach((c, idx) => {
+          canopyGroup.appendChild(makeEl('path', {
+            d: scallopedPath(c.x, c.y, c.r + 4, `s1:${idx}`),
+            fill: 'var(--vintage-ink)'
+          }));
+        });
+        // Pass 2: Deep antique olive foliage volume
+        clusters.forEach((c, idx) => {
+          canopyGroup.appendChild(makeEl('path', {
+            d: scallopedPath(c.x, c.y + 3, c.r, `s1:${idx}`),
+            fill: 'var(--vintage-foliage-deep)'
+          }));
+        });
+        // Pass 3: Hand-tinted botanical moss mid-layer
+        clusters.forEach((c, idx) => {
+          canopyGroup.appendChild(makeEl('path', {
+            d: scallopedPath(c.x - 3, c.y - 5, Math.max(36, c.r - 11), `s1:${idx}`),
+            fill: 'var(--vintage-foliage-mid)'
+          }));
+        });
+        // Pass 4: Sunlit sage & muted antique russet-ochre hand-tinting highlights
+        clusters.forEach((c, idx) => {
+          const fillCol = idx % 3 === 0 ? 'var(--vintage-foliage-warm)' : 'var(--vintage-foliage-light)';
+          canopyGroup.appendChild(makeEl('path', {
+            d: scallopedPath(c.x - 9, c.y - 16, Math.max(24, Math.round(c.r * 0.58)), `s2:${idx}`),
+            fill: fillCol,
+            opacity: idx % 3 === 0 ? '0.42' : '0.58'
+          }));
+        });
+        // Pass 5: Fine steel-engraving leaf stipple pattern overlay + subtle sunlit sky-peeks
+        clusters.forEach((c, idx) => {
+          canopyGroup.appendChild(makeEl('path', {
+            d: scallopedPath(c.x, c.y, c.r, `s1:${idx}`),
+            fill: 'url(#pat-vintage-stipple)'
+          }));
+          if (idx % 4 === 0) {
+            canopyGroup.appendChild(makeEl('ellipse', {
+              cx: Math.round(c.x + (hashUnit(`pkx:${idx}`) - 0.5) * 44),
+              cy: Math.round(c.y - 18 + (hashUnit(`pky:${idx}`) - 0.5) * 28),
+              rx: 12 + Math.round(hashUnit(`pkr:${idx}`) * 10),
+              ry: 6 + Math.round(hashUnit(`pkr2:${idx}`) * 5),
+              fill: 'var(--vintage-sky-peek)',
+              opacity: '0.45'
+            }));
+          }
+        });
+
+        plateContent.appendChild(canopyGroup);
+
+        // ===== LAYER 3: GNARLED CROSS-HATCHED OAK TRUNK & SWIRLING EXPOSED ROOTS =====
+        const trunkGroup = makeEl('g', { class: 'surface-layer' });
+        const trunkTopY = trunkForkY - 18;
+        const trunkW = Math.min(116, 68 + maxDepth * 10);
+        const halfT = Math.round(trunkW / 2);
+        const midY = Math.round((trunkTopY + trunkRootY) / 2);
+
+        // Mossy foreground root knoll shadow
+        trunkGroup.appendChild(makeEl('ellipse', {
+          cx: trunkCenterX,
+          cy: trunkRootY + 12,
+          rx: Math.min(plateW * 0.42, 310 + maxDepth * 18),
+          ry: 46,
+          fill: 'var(--vintage-foliage-deep)',
+          opacity: '0.32'
+        }));
+
+        // Gnarled oak trunk flaring into sweeping surface roots
+        const rootSpread = Math.round(halfT * 3.4);
+        const trunkD = [
+          `M ${trunkCenterX - halfT} ${trunkTopY}`,
+          `C ${trunkCenterX - halfT + 6} ${midY - 30}, ${trunkCenterX - halfT - 12} ${trunkRootY - 82}, ${trunkCenterX - rootSpread} ${trunkRootY + 12}`,
+          `Q ${trunkCenterX - rootSpread * 0.62} ${trunkRootY + 24}, ${trunkCenterX - halfT * 1.15} ${trunkRootY + 6}`,
+          `Q ${trunkCenterX - halfT * 0.3} ${trunkRootY + 28}, ${trunkCenterX + halfT * 0.2} ${trunkRootY + 8}`,
+          `Q ${trunkCenterX + halfT * 1.1} ${trunkRootY + 26}, ${trunkCenterX + rootSpread} ${trunkRootY + 14}`,
+          `C ${trunkCenterX + halfT + 14} ${trunkRootY - 82}, ${trunkCenterX + halfT - 4} ${midY - 28}, ${trunkCenterX + halfT} ${trunkTopY}`,
+          'Z'
+        ].join(' ');
+
+        trunkGroup.appendChild(makeEl('path', {
+          d: trunkD,
+          fill: 'var(--vintage-bark-mid)',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '2.6',
+          'stroke-linejoin': 'round'
+        }));
+        // Shaded gnarled right half of trunk
+        trunkGroup.appendChild(makeEl('path', {
+          d: `M ${trunkCenterX + 4} ${trunkTopY + 6} C ${trunkCenterX + 12} ${midY}, ${trunkCenterX + halfT * 0.6} ${trunkRootY - 58}, ${trunkCenterX + rootSpread * 0.85} ${trunkRootY + 10} Q ${trunkCenterX + halfT} ${trunkRootY + 18} ${trunkCenterX + 12} ${trunkRootY + 4} C ${trunkCenterX + 8} ${midY}, ${trunkCenterX + 2} ${trunkTopY + 10} ${trunkCenterX + 4} ${trunkTopY + 6} Z`,
+          fill: 'var(--vintage-bark-dark)',
+          opacity: '0.52'
+        }));
+        // Cross-hatched engraving texture over the trunk
+        trunkGroup.appendChild(makeEl('path', {
+          d: trunkD,
+          fill: 'url(#pat-vintage-bark)'
+        }));
+        // Expressive swirling surface root tendrils & bark fissures
+        trunkGroup.appendChild(makeEl('path', {
+          d: [
+            `M ${trunkCenterX - halfT * 0.55} ${trunkTopY + 28} C ${trunkCenterX - halfT * 0.65} ${midY}, ${trunkCenterX - halfT * 0.9} ${trunkRootY - 45}, ${trunkCenterX - rootSpread * 0.78} ${trunkRootY + 12}`,
+            `M ${trunkCenterX - 6} ${trunkTopY + 46} C ${trunkCenterX - 10} ${midY + 12}, ${trunkCenterX - 24} ${trunkRootY - 32}, ${trunkCenterX - halfT * 0.7} ${trunkRootY + 10}`,
+            `M ${trunkCenterX + halfT * 0.35} ${trunkTopY + 34} C ${trunkCenterX + halfT * 0.45} ${midY + 6}, ${trunkCenterX + halfT * 0.85} ${trunkRootY - 38}, ${trunkCenterX + rootSpread * 0.72} ${trunkRootY + 12}`
+          ].join(' '),
+          fill: 'none',
+          stroke: 'var(--vintage-ink)',
+          'stroke-width': '1.9',
+          'stroke-linecap': 'round',
+          opacity: '0.62'
+        }));
+
+        // Stippled antique foreground fern & shrub clusters framing the lower left & right root knoll
+        [-1, 1].forEach(side => {
+          for (let b = 0; b < 4; b++) {
+            const bx = trunkCenterX + side * (rootSpread * 0.78 + b * 68);
+            const by = trunkRootY + 4 + (b % 2) * 14;
+            if (bx < plateX + 20 || bx > plateX + plateW - 20) continue;
+            trunkGroup.appendChild(makeEl('path', {
+              d: scallopedPath(bx, by, 34 + (b % 2) * 12, `bush:${side}:${b}`),
+              fill: b % 2 === 0 ? 'var(--vintage-foliage-deep)' : 'var(--vintage-foliage-mid)',
+              stroke: 'var(--vintage-ink)',
+              'stroke-width': '1.5',
+              opacity: '0.88'
+            }));
+          }
+        });
+
+        plateContent.appendChild(trunkGroup);
+
+        // ===== LAYER 4: EVER-EXPANDING GNARLED OAK LIMBS & MEDALLION SUSPENSION =====
+        const limbsGroup = makeEl('g', { class: 'vintage-limbs-layer' });
+        const leafSprigAnchors = [];
+
+        function appendVintageLimb(d, thickness, fromId, toId, minDepth, isTwig) {
+          const g = makeEl('g', {
+            class: 'vintage-edge',
+            'data-from': fromId,
+            'data-to': toId,
+            'data-min-depth': String(Math.max(0, minDepth))
+          });
+          const outerW = thickness + 4.4;
+          const outlinePath = makeEl('path', {
+            d,
+            fill: 'none',
+            stroke: 'var(--vintage-ink)',
+            'stroke-width': outerW.toFixed(1),
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            class: 'vintage-limb-outline'
+          });
+          const corePath = makeEl('path', {
+            d,
+            fill: 'none',
+            stroke: isTwig ? 'var(--vintage-bark-light)' : 'var(--vintage-bark-mid)',
+            'stroke-width': thickness.toFixed(1),
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            class: 'vintage-limb-core'
+          });
+          outlinePath.dataset.baseWidth = outerW.toFixed(1);
+          outlinePath.dataset.baseOpacity = '1';
+          corePath.dataset.baseWidth = thickness.toFixed(1);
+          corePath.dataset.baseOpacity = '1';
+          g.appendChild(outlinePath);
+          g.appendChild(corePath);
+          limbsGroup.appendChild(g);
+        }
+
+        // Connect focal nodes at root knoll up through the trunk fork to their depth-1 parents,
+        // and connect every ancestor radially outward to their parents on ever-expanding rings!
+        nodes.forEach((childNode, childId) => {
+          childNode.person.parents.forEach(parentId => {
+            if (!nodes.has(parentId)) return;
+            const pNode = nodes.get(parentId);
+            const pCx = pNode.x + pNode.w / 2;
+            const pTopY = pNode.y - 6; // hangs from bough right at top eyelet clasp!
+            const pCy = pNode.y + pNode.h / 2;
+
+            let d;
+            let thick;
+            if (childNode.isFocal) {
+              // Sweeping primary oak bough rising out of the central trunk fork to the parent medallion's top clasp
+              const startX = trunkCenterX + (pCx < trunkCenterX ? -12 : 12);
+              const startY = trunkForkY + 18;
+              const c1x = startX + (pCx - startX) * 0.28;
+              const c1y = startY - 95;
+              const c2x = pCx - (pCx - startX) * 0.18;
+              const c2y = pTopY - 38;
+              d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${pCx} ${pTopY}`;
+              thick = 13.5;
+            } else {
+              // Organic gnarled radial oak limb branching from child outward to parent's suspension point
+              const cCx = childNode.x + childNode.w / 2;
+              const cCy = childNode.y + childNode.h / 2;
+              const midX = (cCx + pCx) / 2;
+              const midY = (cCy + pCy) / 2;
+              const bend = (hashUnit(`${parentId}:${childId}:bd`) - 0.5) * 44;
+              const c1x = cCx + (midX - cCx) * 0.65 + bend * 0.5;
+              const c1y = cCy + (midY - cCy) * 0.45 - 26;
+              const c2x = pCx - (pCx - midX) * 0.45 - bend * 0.35;
+              const c2y = pTopY - 28;
+              d = `M ${cCx} ${cCy - 12} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${pCx} ${pTopY}`;
+              const depth = Math.max(pNode.depth || 1, 1);
+              thick = Math.max(4.4, 12.2 - depth * 1.65);
+            }
+
+            appendVintageLimb(d, thick, parentId, childId, Math.min(childNode.depth || 0, pNode.depth || 1), (pNode.depth || 1) >= 3);
+            leafSprigAnchors.push({ x: pCx, y: pTopY - 6, side: pCx < trunkCenterX ? -1 : 1, seed: `${parentId}-${childId}` });
+          });
+        });
+
+        // Subtle gnarled twigs connecting same-ring siblings/spouses
+        (extraTwigLinks || []).forEach(({ from, to }) => {
+          const a = nodes.get(from);
+          const b = nodes.get(to);
+          if (!a || !b) return;
+          const bHasParent = b.person.parents.some(pid => nodes.has(pid));
+          if (bHasParent) return;
+          const x1 = a.x + a.w / 2;
+          const y1 = a.y + a.h / 2;
+          const x2 = b.x + b.w / 2;
+          const y2 = b.y + b.h / 2;
+          const d = `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 24} ${x2} ${y2}`;
+          appendVintageLimb(d, 4.4, from, to, Math.max(0, a.depth || 0), true);
+        });
+
+        // Delicate botanical tie between the focal couple resting at the roots
+        const drawnFocalSpouses = new Set();
+        nodes.forEach((n1, id1) => {
+          if (!n1.isFocal) return;
+          n1.person.spouses.forEach(id2 => {
+            const key = [id1, id2].sort().join('--');
+            if (drawnFocalSpouses.has(key) || !nodes.has(id2)) return;
+            drawnFocalSpouses.add(key);
+            const n2 = nodes.get(id2);
+            const x1 = n1.x + n1.w / 2;
+            const y1 = n1.y + n1.h / 2;
+            const x2 = n2.x + n2.w / 2;
+            const y2 = n2.y + n2.h / 2;
+            const d = `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + 22} ${x2} ${y2}`;
+            appendVintageLimb(d, 6.5, id1, id2, 0, false);
+          });
+        });
+
+        plateContent.appendChild(limbsGroup);
+
+        // ===== LAYER 5: DELICATE HAND-INKED OAK-LEAF SPRIGS ALONG BOUGHS =====
+        const sprigsGroup = makeEl('g', { class: 'vintage-sprigs-layer' });
+        leafSprigAnchors.slice(0, 26).forEach((la, idx) => {
+          const h = hashUnit(la.seed + ':vsp');
+          if (idx % 2 === 1 && h > 0.6) return;
+          const angle = la.side * (24 + Math.round(h * 34));
+          const wrap = makeEl('g', { transform: `translate(${Math.round(la.x)}, ${Math.round(la.y)}) rotate(${angle})` });
+          const inner = makeEl('g', { class: 'surface-sway' });
+          inner.style.setProperty('--sway-dur', `${(6.8 + h * 3.4).toFixed(1)}s`);
+          inner.style.setProperty('--sway-delay', `${(-h * 4).toFixed(1)}s`);
+
+          // Pair of hand-inked pointed oak leaves with fine central ribs
+          inner.appendChild(makeEl('path', {
+            d: 'M 0 0 C -9 -5, -14 -14, -6 -22 C 1 -16, 3 -7, 0 0 Z',
+            fill: 'var(--vintage-foliage-light)',
+            stroke: 'var(--vintage-ink)',
+            'stroke-width': '1.35',
+            'stroke-linejoin': 'round'
+          }));
+          inner.appendChild(makeEl('path', {
+            d: 'M 0 0 C 9 -6, 15 -14, 10 -21 C 3 -17, 0 -8, 0 0 Z',
+            fill: 'var(--vintage-foliage-mid)',
+            stroke: 'var(--vintage-ink)',
+            'stroke-width': '1.35',
+            'stroke-linejoin': 'round'
+          }));
+          inner.appendChild(makeEl('path', {
+            d: 'M -1 -2 L -5 -15 M 1 -2 L 7 -15',
+            fill: 'none',
+            stroke: 'var(--vintage-ink)',
+            'stroke-width': '0.95',
+            opacity: '0.6'
+          }));
+          wrap.appendChild(inner);
+          sprigsGroup.appendChild(wrap);
+        });
+        plateContent.appendChild(sprigsGroup);
+
+        svg.appendChild(plateContent);
+
+        // ===== LAYER 6: DOUBLE-RULED ANTIQUE LITHOGRAPH PLATE FRAME =====
+        const frameGroup = makeEl('g', { class: 'vintage-frame-layer' });
+        frameGroup.appendChild(makeEl('rect', {
+          x: plateX,
+          y: plateY,
+          width: plateW,
+          height: plateH,
+          fill: 'none',
+          stroke: 'var(--border-ink)',
+          'stroke-width': '2'
+        }));
+        frameGroup.appendChild(makeEl('rect', {
+          x: plateX + 6,
+          y: plateY + 6,
+          width: plateW - 12,
+          height: plateH - 12,
+          fill: 'none',
+          stroke: 'var(--border-ink)',
+          'stroke-width': '0.75',
+          opacity: '0.52'
+        }));
+        svg.appendChild(frameGroup);
+      }
+
       function renderTree() {
         const activePeople = Array.from(state.peopleById.values()).filter(p => !p.isMerged);
+        const viewTree = document.getElementById('view-tree');
         const emptyEl = document.getElementById('tree-empty');
         const svg = document.getElementById('tree-svg');
         const nodesEl = document.getElementById('tree-nodes');
+
+        viewTree.dataset.layoutMode = state.layoutMode;
 
         if (!activePeople.length) {
           svg.innerHTML = '';
@@ -2075,124 +4373,161 @@
         }
         emptyEl.hidden = true;
 
-        if (state.layoutMode === 'bowtie') {
+        const isVintage = state.layoutMode === 'vintage';
+        const isRoots = state.layoutMode === 'roots';
+        if (isVintage) {
+          computeVintageTreeLayout(activePeople);
+        } else if (isRoots) {
+          computeEarthStrataLayout(activePeople);
+        } else if (state.layoutMode === 'bowtie') {
           computeBowtieLayout(activePeople);
         } else {
           computeGenerationsLayout(activePeople);
         }
 
-        const { nodes, columns, wings, width, height } = state.layout;
+        const { nodes, columns, wings, extraTwigLinks, strataMeta, vintageMeta, width, height } = state.layout;
         svg.setAttribute('width', width);
         svg.setAttribute('height', height);
         svg.innerHTML = '';
         nodesEl.innerHTML = '';
 
-        // Wing headers (Bowtie mode)
-        wings.forEach(w => {
-          const el = document.createElement('div');
-          el.className = 'wing-header';
-          el.style.left = `${w.x}px`;
-          el.style.width = `${w.w}px`;
-          el.textContent = w.label;
-          nodesEl.appendChild(el);
-        });
+        // Left-margin Stratigraphic Labels (Roots mode) OR Wing & Generation Headers (Bowtie & Generations modes)
+        if (isRoots && strataMeta && strataMeta.strataBands) {
+          const skyLabel = document.createElement('div');
+          skyLabel.className = 'stratum-label-block';
+          skyLabel.style.top = `${Math.max(24, strataMeta.surfaceY - 82)}px`;
+          skyLabel.innerHTML = `
+            <span class="stratum-horizon-code">Surface · +0.0 m</span>
+            <span class="stratum-horizon-name">Living Canopy</span>
+            <span class="stratum-horizon-sub">Stratigraphic Cross-Section</span>
+          `;
+          nodesEl.appendChild(skyLabel);
 
-        // Generation column headers
-        columns.forEach(col => {
-          const hdr = document.createElement('div');
-          hdr.className = 'gen-header';
-          hdr.style.left = `${col.x}px`;
-          hdr.style.width = `${col.w}px`;
-          const title = document.createElement('div');
-          title.className = 'gen-header-title';
-          title.textContent = col.title;
-          hdr.appendChild(title);
-          nodesEl.appendChild(hdr);
-        });
-
-        // Spouse connectors (subtle dashed ink brackets placed on outward edge)
-        const drawnSpouses = new Set();
-        nodes.forEach((n1, id1) => {
-          n1.person.spouses.forEach(id2 => {
-            const key = [id1, id2].sort().join('--');
-            if (drawnSpouses.has(key) || !nodes.has(id2)) return;
-            drawnSpouses.add(key);
-            const n2 = nodes.get(id2);
-            const y1 = n1.y + n1.h / 2;
-            const y2 = n2.y + n2.h / 2;
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-
-            if (Math.abs(n1.x - n2.x) < 4) {
-              const useLeftEdge = state.layoutMode === 'bowtie' && n1.side === 'left';
-              const edgeX = useLeftEdge ? n1.x : n1.x + n1.w;
-              const bracketX = useLeftEdge ? edgeX - 10 : edgeX + 10;
-              path.setAttribute('d', `M ${edgeX} ${y1} L ${bracketX} ${y1} L ${bracketX} ${y2} L ${edgeX} ${y2}`);
-            } else {
-              const leftNode = n1.x < n2.x ? n1 : n2;
-              const rightNode = n1.x < n2.x ? n2 : n1;
-              const x1 = leftNode.x + leftNode.w;
-              const x2 = rightNode.x;
-              const midX = (x1 + x2) / 2;
-              path.setAttribute('d', `M ${x1} ${leftNode.y + leftNode.h / 2} L ${midX} ${leftNode.y + leftNode.h / 2} L ${midX} ${rightNode.y + rightNode.h / 2} L ${x2} ${rightNode.y + rightNode.h / 2}`);
-            }
-
-            path.setAttribute('fill', 'none');
-            path.setAttribute('stroke', 'var(--line-spouse)');
-            path.setAttribute('stroke-width', '1.8');
-            path.setAttribute('stroke-dasharray', '4 3');
-            path.dataset.from = id1;
-            path.dataset.to = id2;
-            svg.appendChild(path);
+          strataMeta.strataBands.forEach(band => {
+            const lbl = document.createElement('div');
+            lbl.className = 'stratum-label-block';
+            lbl.style.top = `${band.yTop + 16}px`;
+            lbl.innerHTML = `
+              <span class="stratum-horizon-code">${escapeHtml(band.code)} · ${escapeHtml(band.depthMeters)}</span>
+              <span class="stratum-horizon-name">${escapeHtml(band.name)}</span>
+              <span class="stratum-horizon-sub">${escapeHtml(band.genText)}</span>
+            `;
+            nodesEl.appendChild(lbl);
           });
-        });
-
-        // Parent -> Child orthogonal connectors (direction-aware for both wings of Bowtie)
-        nodes.forEach((childNode, childId) => {
-          childNode.person.parents.forEach(parentId => {
-            if (!nodes.has(parentId)) return;
-            const pNode = nodes.get(parentId);
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-
-            if (pNode.x + pNode.w < childNode.x) {
-              const x1 = pNode.x + pNode.w;
-              const y1 = pNode.y + pNode.h / 2;
-              const x2 = childNode.x;
-              const y2 = childNode.y + childNode.h / 2;
-              const midX = x1 + (x2 - x1) * 0.5;
-              path.setAttribute('d', `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`);
-            } else if (childNode.x + childNode.w < pNode.x) {
-              const x1 = pNode.x;
-              const y1 = pNode.y + pNode.h / 2;
-              const x2 = childNode.x + childNode.w;
-              const y2 = childNode.y + childNode.h / 2;
-              const midX = x2 + (x1 - x2) * 0.5;
-              path.setAttribute('d', `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`);
-            } else {
-              const x1 = pNode.x + pNode.w / 2;
-              const y1 = pNode.y < childNode.y ? pNode.y + pNode.h : pNode.y;
-              const x2 = childNode.x + childNode.w / 2;
-              const y2 = pNode.y < childNode.y ? childNode.y : childNode.y + childNode.h;
-              const midY = (y1 + y2) / 2;
-              path.setAttribute('d', `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`);
-            }
-
-            path.setAttribute('fill', 'none');
-            path.setAttribute('stroke', 'var(--line-parent)');
-            path.setAttribute('stroke-width', '1.5');
-            path.setAttribute('opacity', '0.78');
-            path.dataset.from = parentId;
-            path.dataset.to = childId;
-            svg.appendChild(path);
+        } else if (!isVintage) {
+          wings.forEach(w => {
+            const el = document.createElement('div');
+            el.className = 'wing-header';
+            el.style.left = `${w.x}px`;
+            el.style.width = `${w.w}px`;
+            el.textContent = w.label;
+            nodesEl.appendChild(el);
           });
-        });
+
+          columns.forEach(col => {
+            const hdr = document.createElement('div');
+            hdr.className = 'gen-header';
+            hdr.style.left = `${col.x}px`;
+            hdr.style.width = `${col.w}px`;
+            const title = document.createElement('div');
+            title.className = 'gen-header-title';
+            title.textContent = col.title;
+            hdr.appendChild(title);
+            nodesEl.appendChild(hdr);
+          });
+        }
+
+        if (isVintage) {
+          renderVintageTreeSvg(svg, nodes, extraTwigLinks, vintageMeta, width, height);
+        } else if (isRoots) {
+          renderEarthStrataSvg(svg, nodes, extraTwigLinks, strataMeta, width, height);
+        } else {
+          // Standard Bowtie / Generations Spouse Connectors
+          const drawnSpouses = new Set();
+          nodes.forEach((n1, id1) => {
+            n1.person.spouses.forEach(id2 => {
+              const key = [id1, id2].sort().join('--');
+              if (drawnSpouses.has(key) || !nodes.has(id2)) return;
+              drawnSpouses.add(key);
+              const n2 = nodes.get(id2);
+              const y1 = n1.y + n1.h / 2;
+              const y2 = n2.y + n2.h / 2;
+              const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+
+              if (Math.abs(n1.x - n2.x) < 4) {
+                const useLeftEdge = state.layoutMode === 'bowtie' && n1.side === 'left';
+                const edgeX = useLeftEdge ? n1.x : n1.x + n1.w;
+                const bracketX = useLeftEdge ? edgeX - 10 : edgeX + 10;
+                path.setAttribute('d', `M ${edgeX} ${y1} L ${bracketX} ${y1} L ${bracketX} ${y2} L ${edgeX} ${y2}`);
+              } else {
+                const leftNode = n1.x < n2.x ? n1 : n2;
+                const rightNode = n1.x < n2.x ? n2 : n1;
+                const x1 = leftNode.x + leftNode.w;
+                const x2 = rightNode.x;
+                const midX = (x1 + x2) / 2;
+                path.setAttribute('d', `M ${x1} ${leftNode.y + leftNode.h / 2} L ${midX} ${leftNode.y + leftNode.h / 2} L ${midX} ${rightNode.y + rightNode.h / 2} L ${x2} ${rightNode.y + rightNode.h / 2}`);
+              }
+
+              path.setAttribute('fill', 'none');
+              path.setAttribute('stroke', 'var(--line-spouse)');
+              path.setAttribute('stroke-width', '1.8');
+              path.setAttribute('stroke-dasharray', '4 3');
+              path.setAttribute('opacity', '0.85');
+              path.dataset.baseWidth = '1.8';
+              path.dataset.baseOpacity = '0.85';
+              path.dataset.from = id1;
+              path.dataset.to = id2;
+              svg.appendChild(path);
+            });
+          });
+
+          // Standard Parent -> Child orthogonal connectors
+          nodes.forEach((childNode, childId) => {
+            childNode.person.parents.forEach(parentId => {
+              if (!nodes.has(parentId)) return;
+              const pNode = nodes.get(parentId);
+              const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+
+              if (pNode.x + pNode.w < childNode.x) {
+                const x1 = pNode.x + pNode.w;
+                const y1 = pNode.y + pNode.h / 2;
+                const x2 = childNode.x;
+                const y2 = childNode.y + childNode.h / 2;
+                const midX = x1 + (x2 - x1) * 0.5;
+                path.setAttribute('d', `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`);
+              } else if (childNode.x + childNode.w < pNode.x) {
+                const x1 = pNode.x;
+                const y1 = pNode.y + pNode.h / 2;
+                const x2 = childNode.x + childNode.w;
+                const y2 = childNode.y + childNode.h / 2;
+                const midX = x2 + (x1 - x2) * 0.5;
+                path.setAttribute('d', `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`);
+              } else {
+                const x1 = pNode.x + pNode.w / 2;
+                const y1 = pNode.y < childNode.y ? pNode.y + pNode.h : pNode.y;
+                const x2 = childNode.x + childNode.w / 2;
+                const y2 = pNode.y < childNode.y ? childNode.y : childNode.y + childNode.h;
+                const midY = (y1 + y2) / 2;
+                path.setAttribute('d', `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`);
+              }
+
+              path.setAttribute('fill', 'none');
+              path.setAttribute('stroke', 'var(--line-parent)');
+              path.setAttribute('stroke-width', '1.5');
+              path.setAttribute('opacity', '0.78');
+              path.dataset.baseWidth = '1.5';
+              path.dataset.baseOpacity = '0.78';
+              path.dataset.from = parentId;
+              path.dataset.to = childId;
+              svg.appendChild(path);
+            });
+          });
+        }
 
         // Render Person Cards
-        nodes.forEach(({ person, x, y, side }) => {
+        nodes.forEach((entry) => {
+          const { person, x, y, w, h, side, isFocal } = entry;
           const card = document.createElement('div');
-          const genClass = `gen-${Math.min(Math.abs(person.generation), 4)}`;
-          const focalClass = state.layoutMode === 'bowtie' && side === 'center' ? ' center-focal' : '';
-          card.className = `person-node ${genClass}${focalClass}`;
-          if (state.selectedId === person.id) card.classList.add('selected');
           card.dataset.id = person.id;
           card.tabIndex = 0;
           card.setAttribute('role', 'button');
@@ -2200,18 +4535,62 @@
           card.style.left = `${x}px`;
           card.style.top = `${y}px`;
 
-          const flags = [];
-          if (person.hasStory) flags.push('<span class="flag-story">Story</span>');
-          if (person.hasHypothesis) flags.push('<span class="flag-hypo">Hypothesis</span>');
+          if (isVintage) {
+            const focalClass = isFocal ? ' center-focal' : '';
+            const hypoClass = person.hasHypothesis ? ' has-hypothesis' : '';
+            card.className = `person-node vintage-medallion${focalClass}${hypoClass}`;
+            card.style.width = `${w}px`;
+            card.style.minHeight = `${h}px`;
 
-          card.innerHTML = `
-            <div class="node-meta">
-              <span class="node-id-text">${escapeHtml(person.id)}</span>
-              <div class="node-flags">${flags.join('<span aria-hidden="true">·</span>')}</div>
-            </div>
-            <div class="node-name">${escapeHtml(person.fullName)}</div>
-            <div class="node-dates">${escapeHtml(person.birthDeath || 'Dates [Unknown]')}</div>
-          `;
+            const years = compactYears(person.birthDeath);
+            const flags = [];
+            if (person.hasStory) flags.push('<span class="flag-story">Story</span>');
+            if (person.hasHypothesis) flags.push('<span class="flag-hypo">Hypothesis</span>');
+
+            card.innerHTML = `
+              <div class="vintage-years">${escapeHtml(years)}</div>
+              <div class="vintage-name">${escapeHtml(person.fullName)}</div>
+              ${flags.length ? `<div class="vintage-flags">${flags.join('<span aria-hidden="true">·</span>')}</div>` : ''}
+            `;
+          } else if (isRoots) {
+            const focalClass = isFocal ? ' center-focal' : '';
+            const hypoClass = person.hasHypothesis ? ' has-hypothesis' : '';
+            card.className = `person-node strata-card${focalClass}${hypoClass}`;
+            card.style.width = `${w}px`;
+            card.style.minHeight = `${h}px`;
+
+            const years = compactYears(person.birthDeath);
+            const flags = [];
+            if (person.hasStory) flags.push('<span class="flag-story">Story</span>');
+            if (person.hasHypothesis) flags.push('<span class="flag-hypo">Hypothesis</span>');
+
+            card.innerHTML = `
+              <div class="strata-meta">
+                <span class="strata-years">${escapeHtml(years)}</span>
+                <div class="strata-flags">${flags.join('<span aria-hidden="true">·</span>')}</div>
+              </div>
+              <div class="strata-name">${escapeHtml(person.fullName)}</div>
+            `;
+          } else {
+            const genClass = `gen-${Math.min(Math.abs(person.generation), 4)}`;
+            const focalClass = state.layoutMode === 'bowtie' && side === 'center' ? ' center-focal' : '';
+            card.className = `person-node ${genClass}${focalClass}`;
+
+            const flags = [];
+            if (person.hasStory) flags.push('<span class="flag-story">Story</span>');
+            if (person.hasHypothesis) flags.push('<span class="flag-hypo">Hypothesis</span>');
+
+            card.innerHTML = `
+              <div class="node-meta">
+                <span class="node-id-text">${escapeHtml(person.id)}</span>
+                <div class="node-flags">${flags.join('<span aria-hidden="true">·</span>')}</div>
+              </div>
+              <div class="node-name">${escapeHtml(person.fullName)}</div>
+              <div class="node-dates">${escapeHtml(person.birthDeath || 'Dates [Unknown]')}</div>
+            `;
+          }
+
+          if (state.selectedId === person.id) card.classList.add('selected');
 
           card.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -2227,7 +4606,66 @@
           card.addEventListener('mouseleave', clearLineageHighlight);
 
           nodesEl.appendChild(card);
+
+          // Depth-staggered entrance animation radiating from focal couple
+          if (!reduceMotion) {
+            const depthVal = typeof entry.depth === 'number' ? Math.max(0, entry.depth) : Math.abs(person.generation);
+            const ripple = Math.round(hashUnit(person.id + ':anim') * 80);
+            const delayMs = isFocal ? 60 : Math.min(1080, 120 + depthVal * 130 + ripple);
+            card.style.setProperty('--enter-delay', `${delayMs}ms`);
+            card.classList.add('node-enter');
+            const clearEnter = () => {
+              card.classList.remove('node-enter');
+              card.style.removeProperty('--enter-delay');
+            };
+            card.addEventListener('animationend', clearEnter, { once: true });
+            setTimeout(clearEnter, delayMs + 560);
+          }
         });
+
+        // Root / limb / connector ink-drawing growth animation
+        if (!reduceMotion) {
+          const animPaths = isVintage
+            ? svg.querySelectorAll('.vintage-edge path')
+            : (isRoots ? svg.querySelectorAll('.root-edge path') : svg.querySelectorAll('path'));
+          animPaths.forEach(p => {
+            if (p.getAttribute('stroke-dasharray')) return;
+            let len = 0;
+            try {
+              len = Math.ceil(p.getTotalLength());
+            } catch (_) {
+              return;
+            }
+            if (!len || !Number.isFinite(len)) return;
+            const parentGroup = p.closest('.vintage-edge, .root-edge');
+            const minDepth = parentGroup
+              ? parseInt(parentGroup.dataset.minDepth || '0', 10)
+              : 0;
+            const seedId = (parentGroup ? parentGroup.dataset.from : p.dataset.from) || '';
+            const delayMs = Math.min(920, 80 + minDepth * 130 + Math.round(hashUnit(seedId + ':rt') * 65));
+            const durMs = Math.max(340, Math.min(620, Math.round(250 + len * 0.55)));
+
+            p.style.setProperty('--path-len', String(len + 2));
+            p.style.setProperty('--draw-delay', `${delayMs}ms`);
+            p.style.setProperty('--draw-dur', `${durMs}ms`);
+            p.style.setProperty('--path-target-op', p.dataset.baseOpacity || '1');
+            p.style.strokeDasharray = `${len + 2}`;
+            p.style.strokeDashoffset = `${len + 2}`;
+            p.classList.add('ink-draw');
+
+            const clearInk = () => {
+              p.classList.remove('ink-draw');
+              p.style.removeProperty('stroke-dasharray');
+              p.style.removeProperty('stroke-dashoffset');
+              p.style.removeProperty('--path-len');
+              p.style.removeProperty('--draw-delay');
+              p.style.removeProperty('--draw-dur');
+              p.style.removeProperty('--path-target-op');
+            };
+            p.addEventListener('animationend', clearInk, { once: true });
+            setTimeout(clearInk, delayMs + durMs + 160);
+          });
+        }
 
         applyTreeFilters();
       }
@@ -2262,21 +4700,45 @@
           el.classList.toggle('highlighted', match);
           el.classList.toggle('dimmed', !match);
         });
-        document.querySelectorAll('#tree-svg path').forEach(p => {
-          const match = lineage.has(p.dataset.from) && lineage.has(p.dataset.to);
-          p.setAttribute('opacity', match ? '1' : '0.16');
-          p.setAttribute('stroke-width', match ? '2.4' : '1.3');
-        });
+        if (state.layoutMode === 'vintage') {
+          document.querySelectorAll('#tree-svg .vintage-edge').forEach(g => {
+            const match = lineage.has(g.dataset.from) && lineage.has(g.dataset.to);
+            g.classList.toggle('highlighted', match);
+            g.classList.toggle('dimmed', !match);
+          });
+        } else if (state.layoutMode === 'roots') {
+          document.querySelectorAll('#tree-svg .root-edge').forEach(g => {
+            const match = lineage.has(g.dataset.from) && lineage.has(g.dataset.to);
+            g.classList.toggle('highlighted', match);
+            g.classList.toggle('dimmed', !match);
+          });
+        } else {
+          document.querySelectorAll('#tree-svg path').forEach(p => {
+            const match = lineage.has(p.dataset.from) && lineage.has(p.dataset.to);
+            p.setAttribute('opacity', match ? '1' : '0.14');
+            p.setAttribute('stroke-width', match ? '2.4' : (p.dataset.baseWidth || '1.4'));
+          });
+        }
       }
 
       function clearLineageHighlight() {
         document.querySelectorAll('.person-node').forEach(el => {
           el.classList.remove('highlighted', 'dimmed');
         });
-        document.querySelectorAll('#tree-svg path').forEach(p => {
-          p.setAttribute('opacity', '0.78');
-          p.setAttribute('stroke-width', '1.5');
-        });
+        if (state.layoutMode === 'vintage') {
+          document.querySelectorAll('#tree-svg .vintage-edge').forEach(g => {
+            g.classList.remove('highlighted', 'dimmed');
+          });
+        } else if (state.layoutMode === 'roots') {
+          document.querySelectorAll('#tree-svg .root-edge').forEach(g => {
+            g.classList.remove('highlighted', 'dimmed');
+          });
+        } else {
+          document.querySelectorAll('#tree-svg path').forEach(p => {
+            p.setAttribute('opacity', p.dataset.baseOpacity || '0.78');
+            p.setAttribute('stroke-width', p.dataset.baseWidth || '1.5');
+          });
+        }
         applyTreeFilters();
       }
 
@@ -2301,24 +4763,38 @@
       }
 
       // ================= PAN & ZOOM (MOUSE + TOUCH) =================
-      function updateTransform() {
+      let glideTimer = null;
+
+      function updateTransform(animate) {
         const vp = document.getElementById('tree-viewport');
+        if (animate && !reduceMotion) {
+          vp.classList.add('camera-glide');
+          if (glideTimer) clearTimeout(glideTimer);
+          glideTimer = setTimeout(() => vp.classList.remove('camera-glide'), 560);
+        } else {
+          vp.classList.remove('camera-glide');
+          if (glideTimer) clearTimeout(glideTimer);
+        }
         const { x, y, scale } = state.transform;
         vp.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
         document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
       }
 
-      function fitTreeToScreen() {
+      function fitTreeToScreen(animate) {
         const container = document.getElementById('view-tree');
         const rect = container.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const scaleX = (rect.width - 72) / state.layout.width;
-        const scaleY = (rect.height - 96) / state.layout.height;
-        const scale = Math.max(0.28, Math.min(1, Math.min(scaleX, scaleY)));
+        const isWideIllustrated = state.layoutMode === 'roots' || state.layoutMode === 'vintage';
+        const padX = isWideIllustrated ? 40 : 72;
+        const padY = isWideIllustrated ? 60 : 96;
+        const scaleX = (rect.width - padX) / state.layout.width;
+        const scaleY = (rect.height - padY) / state.layout.height;
+        const minScale = isWideIllustrated ? 0.14 : 0.28;
+        const scale = Math.max(minScale, Math.min(1, Math.min(scaleX, scaleY)));
         state.transform.scale = scale;
         state.transform.x = (rect.width - state.layout.width * scale) / 2;
         state.transform.y = Math.max(24, (rect.height - state.layout.height * scale) / 2);
-        updateTransform();
+        updateTransform(Boolean(animate));
       }
 
       function centerOnPerson(id) {
@@ -2327,22 +4803,22 @@
         const container = document.getElementById('view-tree');
         const rect = container.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const scale = Math.max(state.transform.scale, 0.85);
+        const scale = Math.max(state.transform.scale, 0.9);
         const drawerOpen = document.getElementById('profile-drawer').classList.contains('open');
         const drawerOffset = drawerOpen && rect.width > 860 ? 180 : 0;
         state.transform.scale = scale;
         state.transform.x = (rect.width - drawerOffset) / 2 - (node.x + node.w / 2) * scale;
         state.transform.y = rect.height / 2 - (node.y + node.h / 2) * scale;
-        updateTransform();
+        updateTransform(true);
       }
 
-      function zoomAroundPoint(newScale, cx, cy) {
-        const clamped = Math.max(0.22, Math.min(2.2, newScale));
+      function zoomAroundPoint(newScale, cx, cy, animate) {
+        const clamped = Math.max(0.14, Math.min(2.6, newScale));
         const ratio = clamped / state.transform.scale;
         state.transform.x = cx - (cx - state.transform.x) * ratio;
         state.transform.y = cy - (cy - state.transform.y) * ratio;
         state.transform.scale = clamped;
-        updateTransform();
+        updateTransform(Boolean(animate));
       }
 
       function initPanZoom() {
@@ -2363,7 +4839,7 @@
           if (!isDragging) return;
           state.transform.x = e.clientX - startX;
           state.transform.y = e.clientY - startY;
-          updateTransform();
+          updateTransform(false);
         });
 
         window.addEventListener('mouseup', () => {
@@ -2375,7 +4851,7 @@
           e.preventDefault();
           const factor = e.deltaY < 0 ? 1.1 : 0.9;
           const rect = container.getBoundingClientRect();
-          zoomAroundPoint(state.transform.scale * factor, e.clientX - rect.left, e.clientY - rect.top);
+          zoomAroundPoint(state.transform.scale * factor, e.clientX - rect.left, e.clientY - rect.top, false);
         }, { passive: false });
 
         let touchMode = null;
@@ -2401,7 +4877,7 @@
             e.preventDefault();
             state.transform.x = e.touches[0].clientX - startX;
             state.transform.y = e.touches[0].clientY - startY;
-            updateTransform();
+            updateTransform(false);
           } else if (touchMode === 'pinch' && e.touches.length === 2) {
             e.preventDefault();
             const dist = Math.hypot(
@@ -2412,7 +4888,7 @@
               const rect = container.getBoundingClientRect();
               const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
               const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-              zoomAroundPoint(state.transform.scale * (dist / lastPinchDist), cx, cy);
+              zoomAroundPoint(state.transform.scale * (dist / lastPinchDist), cx, cy, false);
             }
             lastPinchDist = dist;
           }
@@ -2425,13 +4901,13 @@
 
         document.getElementById('zoom-in').addEventListener('click', () => {
           const rect = container.getBoundingClientRect();
-          zoomAroundPoint(state.transform.scale * 1.18, rect.width / 2, rect.height / 2);
+          zoomAroundPoint(state.transform.scale * 1.18, rect.width / 2, rect.height / 2, true);
         });
         document.getElementById('zoom-out').addEventListener('click', () => {
           const rect = container.getBoundingClientRect();
-          zoomAroundPoint(state.transform.scale * 0.84, rect.width / 2, rect.height / 2);
+          zoomAroundPoint(state.transform.scale * 0.84, rect.width / 2, rect.height / 2, true);
         });
-        document.getElementById('zoom-fit').addEventListener('click', fitTreeToScreen);
+        document.getElementById('zoom-fit').addEventListener('click', () => fitTreeToScreen(true));
       }
 
       // ================= PROFILE DRAWER =================
