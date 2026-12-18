@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Tree Archive — Interactive Genealogy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment-bg: #efe3c8;
+      --parchment-light: #f9f2e2;
+      --parchment-card: #fcf7eb;
+      --parchment-dark: #dfd0ae;
+      --ink-primary: #2b1d12;
+      --ink-secondary: #5c4632;
+      --ink-muted: #846c54;
+      --accent-rust: #7d3c1b;
+      --accent-rust-hover: #5e2b11;
+      --accent-gold: #b58d46;
+      --accent-sage: #4a634b;
+      --border-soft: #cbb68e;
+      --border-strong: #9e8154;
+      --shadow-card: 0 3px 10px rgba(43, 29, 18, 0.12);
+      --shadow-drawer: -8px 0 30px rgba(36, 23, 12, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--parchment-bg);
+    }
+
+    /* Vintage Parchment Surface */
+    .parchment-surface {
+      background-color: var(--parchment-bg);
+      background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 235, 0.72) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(168, 132, 78, 0.28) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(120, 88, 45, 0.22) 100%);
+    }
+
+    /* ================= LOCK SCREEN ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--parchment-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(43, 29, 18, 0.2), inset 0 0 0 4px rgba(181, 141, 70, 0.15);
+      text-align: center;
+      position: relative;
+    }
+
+    .lock-emblem {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      display: grid;
+      place-items: center;
+      background: rgba(181, 141, 70, 0.1);
+      color: var(--accent-rust);
+    }
+
+    .lock-card h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .lock-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .lock-form { text-align: left; }
+
+    .lock-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      background: #fffdf8;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent-rust);
+      box-shadow: 0 0 0 3px rgba(125, 60, 27, 0.14);
+    }
+
+    .lock-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fffaf0;
+      background: var(--accent-rust);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .lock-btn:hover:not(:disabled) { background: var(--accent-rust-hover); }
+    .lock-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .lock-status {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    .lock-status.error { color: #a12722; }
+    .lock-status.info { color: var(--ink-secondary); }
+
+    /* ================= MAIN APP SHELL ================= */
+    #app-shell {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    #app-shell.visible { display: flex; }
+
+    .topbar {
+      height: 60px;
+      padding: 0 18px;
+      background: rgba(249, 242, 226, 0.94);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 40;
+      backdrop-filter: blur(6px);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(203, 182, 142, 0.28);
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { color: var(--ink-primary); background: rgba(255, 255, 255, 0.45); }
+    .nav-tab.active {
+      background: var(--parchment-card);
+      color: var(--accent-rust);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(43, 29, 18, 0.12);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 210px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 10px 7px 30px;
+      font-size: 0.82rem;
+      background: #fffdf8;
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent-rust); }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      background: var(--parchment-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--accent-rust);
+      color: var(--accent-rust);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-sage);
+      display: inline-block;
+    }
+    .sync-dot.loading { background: var(--accent-gold); animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ================= VIEWS CONTAINER ================= */
+    .main-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view-panel {
+      display: none;
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+    }
+    .view-panel.active { display: block; }
+
+    /* ================= TREE VIEW ================= */
+    #view-tree {
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+    #view-tree.dragging { cursor: grabbing; }
+
+    .compass-watermark {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      width: 110px;
+      height: 110px;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tree-viewport {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    #tree-nodes {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .gen-header {
+      position: absolute;
+      top: 24px;
+      text-align: center;
+      pointer-events: none;
+      border-bottom: 1px solid rgba(158, 129, 84, 0.45);
+      padding-bottom: 6px;
+    }
+
+    .gen-header-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+
+    .gen-header-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .person-node {
+      position: absolute;
+      width: 224px;
+      background: var(--parchment-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-rust);
+      border-radius: 5px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s, border-color 0.15s;
+    }
+
+    .person-node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(43, 29, 18, 0.2);
+      z-index: 10;
+    }
+
+    .person-node.selected {
+      border-color: var(--accent-rust);
+      box-shadow: 0 0 0 3px rgba(125, 60, 27, 0.22), 0 8px 20px rgba(43, 29, 18, 0.22);
+      z-index: 12;
+    }
+
+    .person-node.dimmed { opacity: 0.28; }
+    .person-node.highlighted { opacity: 1; border-color: var(--accent-rust); }
+
+    .person-node.gen-0 { border-left-color: #2f5d62; }
+    .person-node.gen-1 { border-left-color: #7d3c1b; }
+    .person-node.gen-2 { border-left-color: #9b6b2f; }
+    .person-node.gen-3 { border-left-color: #5b4b7a; }
+    .person-node.gen-4 { border-left-color: #4a634b; }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .node-id {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: rgba(203, 182, 142, 0.3);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .node-badges {
+      display: flex;
+      gap: 4px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .badge-dot.story { background: var(--accent-sage); }
+    .badge-dot.hypo { background: #c8861e; }
+
+    .node-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .node-dates {
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tree Controls & Filter Bar */
+    .tree-toolbar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      background: rgba(252, 247, 235, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-rust);
+      color: #fffaf0;
+      border-color: var(--accent-rust);
+    }
+
+    .zoom-controls {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(252, 247, 235, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: rgba(203, 182, 142, 0.35); }
+    .zoom-label {
+      font-size: 0.76rem;
+      min-width: 44px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .tree-legend {
+      position: absolute;
+      left: 16px;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 12px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      background: rgba(252, 247, 235, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+
+    /* ================= TABLE & CARD VIEWS ================= */
+    .content-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .archival-table-wrap {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    table.archival-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .archival-table th {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(203, 182, 142, 0.35);
+      color: var(--ink-primary);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .archival-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(203, 182, 142, 0.45);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .archival-table tbody tr { cursor: pointer; transition: background 0.12s; }
+    .archival-table tbody tr:hover { background: rgba(181, 141, 70, 0.12); }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .story-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .story-card h3:hover { color: var(--accent-rust); text-decoration: underline; }
+
+    .story-block-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-rust);
+      margin-bottom: 3px;
+    }
+
+    .story-text {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-found { background: #dcebd9; color: #265429; }
+    .status-needs { background: #f8e7c4; color: #87550a; }
+    .status-dead { background: #f0d7d5; color: #8a241f; }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #f8e7c4;
+      color: #87550a;
+    }
+
+    /* ================= SLIDE-OVER PROFILE DRAWER ================= */
+    #profile-drawer {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 100vw;
+      background: var(--parchment-light);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-drawer);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #profile-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(203, 182, 142, 0.22);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .drawer-close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(203, 182, 142, 0.6);
+      padding-bottom: 4px;
+    }
+
+    .rel-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rel-pill {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      background: var(--parchment-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .rel-pill:hover {
+      background: var(--accent-rust);
+      color: #fffaf0;
+      border-color: var(--accent-rust);
+    }
+
+    a.ext-link {
+      color: var(--accent-rust);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    @media (max-width: 860px) {
+      .brand-meta, .tree-legend { display: none; }
+      .search-wrap { width: 150px; }
+      .topbar { padding: 0 10px; gap: 8px; }
+      .nav-tab { padding: 6px 8px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body class="parchment-surface">
+
+  <!-- ================= LOCK SCREEN ================= -->
+  <section id="lock-screen" class="parchment-surface">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22v-8" />
+          <path d="M12 14c-3.5 0-6-2.5-6-6a6 6 0 0 1 12 0c0 3.5-2.5 6-6 6Z" />
+          <path d="M9 10c0-1.7 1.3-3 3-3" />
+        </svg>
+      </div>
+      <h1>Family Tree Archive</h1>
+      <p>Enter the family passphrase to load the live Master Family Ledger, Life Stories, and Research Log.</p>
+      <form id="lock-form" class="lock-form">
+        <label class="lock-label" for="passphrase-input">Family Passphrase</label>
+        <input id="passphrase-input" class="lock-input" type="password" autocomplete="current-password" placeholder="Enter passphrase..." required />
+        <label class="lock-remember">
+          <input id="remember-checkbox" type="checkbox" checked />
+          Remember on this device for 30 days
+        </label>
+        <button id="unlock-btn" class="lock-btn" type="submit">Unlock Live Archive</button>
+        <div id="lock-status" class="lock-status" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APPLICATION ================= -->
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <div class="brand-title">Family Tree Explorer</div>
+          <div id="brand-meta" class="brand-meta">Live Google Sheets Sync</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Archive Views">
+        <button class="nav-tab active" data-view="tree">Tree View</button>
+        <button class="nav-tab" data-view="ledger">Master Ledger</button>
+        <button class="nav-tab" data-view="stories">Life Stories</button>
+        <button class="nav-tab" data-view="research">Research Log</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="global-search" class="search-input" type="search" placeholder="Search ancestor..." />
+        </div>
+        <button id="refresh-btn" class="btn-subtle" title="Pull latest rows from Google Sheets">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span>Refresh Live</span>
+        </button>
+        <button id="lock-btn" class="btn-subtle" title="Lock archive and clear saved passphrase">Lock</button>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <!-- TREE VIEW -->
+      <section id="view-tree" class="view-panel active">
+        <div class="tree-toolbar">
+          <button class="filter-pill active" data-filter="all">All Members</button>
+          <button class="filter-pill" data-filter="story">Has Life Story</button>
+          <button class="filter-pill" data-filter="hypothesis">Has Hypothesis</button>
+        </div>
+
+        <div id="tree-viewport" class="tree-viewport">
+          <svg id="tree-svg"></svg>
+          <div id="tree-nodes"></div>
+        </div>
+
+        <!-- Subtle Compass Watermark -->
+        <svg class="compass-watermark" viewBox="0 0 100 100" fill="none" stroke="#5c4632" stroke-width="1.2">
+          <circle cx="50" cy="50" r="42" stroke-dasharray="3 3" />
+          <circle cx="50" cy="50" r="32" />
+          <polygon points="50,6 56,44 50,50 44,44" fill="#5c4632" />
+          <polygon points="50,94 56,56 50,50 44,56" />
+          <polygon points="6,50 44,44 50,50 44,56" />
+          <polygon points="94,50 56,44 50,50 56,56" />
+        </svg>
+
+        <div class="tree-legend">
+          <span class="legend-item"><span class="badge-dot story"></span> Life Story</span>
+          <span class="legend-item"><span class="badge-dot hypo"></span> Hypothesis / Pending</span>
+          <span class="legend-item">Hover node to trace lineage</span>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="zoom-out" class="zoom-btn" title="Zoom Out">&minus;</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button id="zoom-in" class="zoom-btn" title="Zoom In">+</button>
+          <button id="zoom-fit" class="zoom-btn" title="Fit Tree to Screen" style="width:auto;padding:0 8px;font-size:0.74rem;">Fit</button>
+        </div>
+      </section>
+
+      <!-- MASTER LEDGER VIEW -->
+      <section id="view-ledger" class="view-panel">
+        <div class="content-container">
+          <h2 class="section-heading">Master Family Ledger</h2>
+          <p class="section-sub">Complete live directory from Google Sheets. Click any row to open the full profile drawer.</p>
+          <div class="archival-table-wrap">
+            <table class="archival-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Gen</th>
+                  <th>Birth / Death</th>
+                  <th>Relationships</th>
+                  <th>Notes &amp; Sources</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIFE STORIES VIEW -->
+      <section id="view-stories" class="view-panel">
+        <div class="content-container">
+          <h2 class="section-heading">Ancestor Life Stories</h2>
+          <p class="section-sub">Preserved biographies, occupations, historical context, and source excerpts.</p>
+          <div id="stories-grid" class="stories-grid"></div>
+        </div>
+      </section>
+
+      <!-- RESEARCH LOG VIEW -->
+      <section id="view-research" class="view-panel">
+        <div class="content-container">
+          <h2 class="section-heading">Genealogical Research Log</h2>
+          <p class="section-sub">Tracked searches, verified finds, dead ends, and leads awaiting corroboration.</p>
+          <div class="archival-table-wrap">
+            <table class="archival-table">
+              <thead>
+                <tr>
+                  <th>Target ID</th>
+                  <th>Search Query / Source Checked</th>
+                  <th>Status</th>
+                  <th>Key Findings &amp; Links</th>
+                </tr>
+              </thead>
+              <tbody id="research-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= SLIDE-OVER PROFILE DRAWER ================= -->
+  <aside id="profile-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-id" class="node-id" style="display:inline-block;margin-bottom:4px;"></div>
+        <div id="drawer-name" class="drawer-title"></div>
+      </div>
+      <button id="drawer-close" class="drawer-close" aria-label="Close profile">&times;</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script>
+    // Live Google Apps Script Endpoint (password is verified server-side; zero personal data stored here)
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxEcJob-oi9Xmevu2oQACxvxD_BJGrsrgRoWltA1ZvJyLHqSNh9Yl4yZYmx8NIlmOHu/exec';
+    const STORAGE_KEY = 'family_tree_archive_auth_v1';
+    const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+
+    const state = {
+      password: null,
+      syncedAt: null,
+      ledger: [],
+      lifeStories: [],
+      researchLog: [],
+      peopleById: new Map(),
+      storiesById: new Map(),
+      activeFilter: 'all',
+      searchQuery: '',
+      selectedId: null,
+      layout: { nodes: new Map(), width: 1200, height: 800 },
+      transform: { x: 40, y: 40, scale: 1 }
+    };
+
+    // ================= AUTH & LIVE FETCH =================
+    function getSavedPassword() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.password && parsed.expiresAt > Date.now()) {
+          return parsed.password;
+        }
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      return null;
+    }
+
+    function savePassword(pwd, remember) {
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          password: pwd,
+          expiresAt: Date.now() + REMEMBER_MS
+        }));
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    async function fetchLiveData(password) {
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ password })
+      });
+      if (!resp.ok) throw new Error('Network error contacting Google Sheets API.');
+      const json = await resp.json();
+      if (!json.ok) throw new Error(json.error || 'Incorrect passphrase.');
+      return json;
+    }
+
+    function normalizeAndLoad(data) {
+      state.syncedAt = data.syncedAt || new Date().toISOString();
+      state.ledger = Array.isArray(data.ledger) ? data.ledger : [];
+      state.lifeStories = Array.isArray(data.lifeStories) ? data.lifeStories : [];
+      state.researchLog = Array.isArray(data.researchLog) ? data.researchLog : [];
+
+      state.peopleById.clear();
+      state.storiesById.clear();
+
+      state.lifeStories.forEach(s => {
+        const pid = (s['Person ID'] || '').trim();
+        if (pid) state.storiesById.set(pid, s);
+      });
+
+      state.ledger.forEach(row => {
+        const id = (row['ID'] || '').trim();
+        if (!id) return;
+        const fullName = (row['Full Name'] || '[Unknown]').trim();
+        const genNum = parseInt(row['Generation'], 10);
+        const relText = row['Relationships'] || '';
+        const notes = row['Notes & Sources'] || '';
+        const isMerged = /merged into/i.test(fullName) || /merged into/i.test(relText);
+
+        const person = {
+          id,
+          fullName,
+          generation: Number.isNaN(genNum) ? 0 : genNum,
+          birthDeath: (row['Birth / Death'] || '').trim(),
+          relationshipsRaw: relText,
+          notes,
+          isMerged,
+          parents: extractIds(relText, /Parents?\s*:\s*([^;]+)/i),
+          spouses: extractIds(relText, /Spouses?\s*:\s*([^;]+)/i),
+          children: extractIds(relText, /Children\s*:\s*([^;]+)/i),
+          siblings: extractIds(relText, /Siblings?\s*:\s*([^;]+)/i),
+          hasStory: state.storiesById.has(id),
+          hasHypothesis: /\[Hypothesis\]|\[Pending Verification\]/i.test(notes)
+        };
+        state.peopleById.set(id, person);
+      });
+
+      // Symmetrize parent/child and spouse links in case one side wasn't listed
+      state.peopleById.forEach(p => {
+        p.parents.forEach(pid => {
+          const parent = state.peopleById.get(pid);
+          if (parent && !parent.children.includes(p.id)) parent.children.push(p.id);
+        });
+        p.children.forEach(cid => {
+          const child = state.peopleById.get(cid);
+          if (child && !child.parents.includes(p.id)) child.parents.push(p.id);
+        });
+        p.spouses.forEach(sid => {
+          const sp = state.peopleById.get(sid);
+          if (sp && !sp.spouses.includes(p.id)) sp.spouses.push(p.id);
+        });
+      });
+
+      const activeCount = Array.from(state.peopleById.values()).filter(p => !p.isMerged).length;
+      const syncTime = new Date(state.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      document.getElementById('brand-meta').textContent = `${activeCount} Members · Synced ${syncTime}`;
+
+      renderTree();
+      renderLedgerTable();
+      renderStoriesGrid();
+      renderResearchTable();
+      setTimeout(fitTreeToScreen, 40);
+    }
+
+    function extractIds(text, regex) {
+      const match = text.match(regex);
+      if (!match) return [];
+      const found = match[1].match(/P\d{3,}/g);
+      return found ? Array.from(new Set(found)) : [];
+    }
+
+    // ================= TREE LAYOUT & RENDERING =================
+    function computeTreeLayout() {
+      const activePeople = Array.from(state.peopleById.values()).filter(p => !p.isMerged);
+      const gens = Array.from(new Set(activePeople.map(p => p.generation))).sort((a, b) => a - b);
+
+      const COL_WIDTH = 290;
+      const NODE_W = 224;
+      const NODE_H = 88;
+      const ROW_GAP = 26;
+      const SPOUSE_GAP = 14;
+      const GROUP_GAP = 42;
+      const TOP_PAD = 95;
+      const LEFT_PAD = 60;
+
+      const nodes = new Map();
+      let maxHeight = 600;
+
+      gens.forEach((gen, colIdx) => {
+        const x = LEFT_PAD + colIdx * COL_WIDTH;
+        const genPeople = activePeople.filter(p => p.generation === gen);
+
+        // Group spouses together so couples sit adjacent vertically
+        const visited = new Set();
+        const units = [];
+        genPeople.sort((a, b) => a.id.localeCompare(b.id)).forEach(p => {
+          if (visited.has(p.id)) return;
+          visited.add(p.id);
+          const unit = [p];
+          p.spouses.forEach(sid => {
+            const sp = state.peopleById.get(sid);
+            if (sp && !sp.isMerged && sp.generation === gen && !visited.has(sp.id)) {
+              visited.add(sp.id);
+              unit.push(sp);
+            }
+          });
+          units.push(unit);
+        });
+
+        let y = TOP_PAD;
+        units.forEach(unit => {
+          unit.forEach((person, idx) => {
+            nodes.set(person.id, { person, x, y, w: NODE_W, h: NODE_H });
+            y += NODE_H + (idx < unit.length - 1 ? SPOUSE_GAP : 0);
+          });
+          y += GROUP_GAP;
+        });
+
+        if (y + 80 > maxHeight) maxHeight = y + 80;
+      });
+
+      const totalWidth = LEFT_PAD * 2 + Math.max(gens.length, 1) * COL_WIDTH;
+      state.layout = { nodes, gens, colWidth: COL_WIDTH, leftPad: LEFT_PAD, nodeW: NODE_W, width: totalWidth, height: maxHeight };
+    }
+
+    function genLabel(g) {
+      if (g === 0) return 'Generation 0';
+      if (g === -1) return 'Parents (Gen -1)';
+      if (g === -2) return 'Grandparents (Gen -2)';
+      if (g === -3) return 'Great-Grandparents (Gen -3)';
+      if (g === -4) return '2x Great-Grandparents (Gen -4)';
+      return `Generation ${g}`;
+    }
+
+    function renderTree() {
+      computeTreeLayout();
+      const { nodes, gens, colWidth, leftPad, nodeW, width, height } = state.layout;
+      const svg = document.getElementById('tree-svg');
+      const nodesEl = document.getElementById('tree-nodes');
+
+      svg.setAttribute('width', width);
+      svg.setAttribute('height', height);
+      svg.innerHTML = '';
+      nodesEl.innerHTML = '';
+
+      // Generation column headers
+      gens.forEach((g, idx) => {
+        const hdr = document.createElement('div');
+        hdr.className = 'gen-header';
+        hdr.style.left = `${leftPad + idx * colWidth}px`;
+        hdr.style.width = `${nodeW}px`;
+        hdr.innerHTML = `<div class="gen-header-title">${genLabel(g)}</div>`;
+        nodesEl.appendChild(hdr);
+      });
+
+      // Draw Spouse Connectors (vertical double-gold bracket)
+      const drawnSpouses = new Set();
+      nodes.forEach((n1, id1) => {
+        n1.person.spouses.forEach(id2 => {
+          const key = [id1, id2].sort().join('--');
+          if (drawnSpouses.has(key) || !nodes.has(id2)) return;
+          drawnSpouses.add(key);
+          const n2 = nodes.get(id2);
+          const x = n1.x + n1.w + 8;
+          const y1 = n1.y + n1.h / 2;
+          const y2 = n2.y + n2.h / 2;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${n1.x + n1.w} ${y1} L ${x} ${y1} L ${x} ${y2} L ${n2.x + n2.w} ${y2}`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#b58d46');
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('stroke-dasharray', '4 3');
+          path.dataset.from = id1;
+          path.dataset.to = id2;
+          svg.appendChild(path);
+        });
+      });
+
+      // Draw Parent -> Child Orthogonal Connectors
+      nodes.forEach((childNode, childId) => {
+        childNode.person.parents.forEach(parentId => {
+          if (!nodes.has(parentId)) return;
+          const pNode = nodes.get(parentId);
+          const x1 = pNode.x + pNode.w;
+          const y1 = pNode.y + pNode.h / 2;
+          const x2 = childNode.x;
+          const y2 = childNode.y + childNode.h / 2;
+          const midX = x1 + (x2 - x1) * 0.52;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#8c6d46');
+          path.setAttribute('stroke-width', '1.6');
+          path.setAttribute('opacity', '0.78');
+          path.dataset.from = parentId;
+          path.dataset.to = childId;
+          svg.appendChild(path);
+        });
+      });
+
+      // Render Person Cards
+      nodes.forEach(({ person, x, y }) => {
+        const card = document.createElement('div');
+        const genClass = `gen-${Math.min(Math.abs(person.generation), 4)}`;
+        card.className = `person-node ${genClass}`;
+        card.dataset.id = person.id;
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+
+        const badges = [];
+        if (person.hasStory) badges.push('<span class="badge-dot story" title="Has Life Story"></span>');
+        if (person.hasHypothesis) badges.push('<span class="badge-dot hypo" title="Contains Hypothesis / Pending Verification"></span>');
+
+        card.innerHTML = `
+          <div class="node-top">
+            <span class="node-id">${escapeHtml(person.id)}</span>
+            <div class="node-badges">${badges.join('')}</div>
+          </div>
+          <div class="node-name">${escapeHtml(person.fullName)}</div>
+          <div class="node-dates">${escapeHtml(person.birthDeath || 'Dates [Unknown]')}</div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openProfileDrawer(person.id);
+        });
+        card.addEventListener('mouseenter', () => highlightLineage(person.id));
+        card.addEventListener('mouseleave', clearLineageHighlight);
+
+        nodesEl.appendChild(card);
+      });
+
+      applyTreeFilters();
+    }
+
+    function getLineageSet(startId) {
+      const set = new Set([startId]);
+      // Walk ancestors
+      const upQueue = [startId];
+      while (upQueue.length) {
+        const curr = state.peopleById.get(upQueue.shift());
+        if (!curr) continue;
+        curr.parents.forEach(pid => {
+          if (!set.has(pid)) { set.add(pid); upQueue.push(pid); }
+        });
+      }
+      // Walk descendants
+      const downQueue = [startId];
+      while (downQueue.length) {
+        const curr = state.peopleById.get(downQueue.shift());
+        if (!curr) continue;
+        curr.children.forEach(cid => {
+          if (!set.has(cid)) { set.add(cid); downQueue.push(cid); }
+        });
+      }
+      // Include immediate spouses
+      const base = state.peopleById.get(startId);
+      if (base) base.spouses.forEach(sid => set.add(sid));
+      return set;
+    }
+
+    function highlightLineage(id) {
+      const lineage = getLineageSet(id);
+      document.querySelectorAll('.person-node').forEach(el => {
+        const match = lineage.has(el.dataset.id);
+        el.classList.toggle('highlighted', match);
+        el.classList.toggle('dimmed', !match);
+      });
+      document.querySelectorAll('#tree-svg path').forEach(p => {
+        const match = lineage.has(p.dataset.from) && lineage.has(p.dataset.to);
+        p.setAttribute('opacity', match ? '1' : '0.16');
+        p.setAttribute('stroke-width', match ? '2.6' : '1.4');
+      });
+    }
+
+    function clearLineageHighlight() {
+      document.querySelectorAll('.person-node').forEach(el => {
+        el.classList.remove('highlighted', 'dimmed');
+      });
+      document.querySelectorAll('#tree-svg path').forEach(p => {
+        p.setAttribute('opacity', '0.78');
+        p.setAttribute('stroke-width', '1.6');
+      });
+      applyTreeFilters();
+    }
+
+    function applyTreeFilters() {
+      const q = state.searchQuery.trim().toLowerCase();
+      document.querySelectorAll('.person-node').forEach(el => {
+        const p = state.peopleById.get(el.dataset.id);
+        if (!p) return;
+        let visible = true;
+        if (state.activeFilter === 'story' && !p.hasStory) visible = false;
+        if (state.activeFilter === 'hypothesis' && !p.hasHypothesis) visible = false;
+        if (q && !(p.fullName.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q))) {
+          visible = false;
+        }
+        el.classList.toggle('dimmed', !visible);
+      });
+    }
+
+    // ================= PAN & ZOOM =================
+    function updateTransform() {
+      const vp = document.getElementById('tree-viewport');
+      const { x, y, scale } = state.transform;
+      vp.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitTreeToScreen() {
+      const container = document.getElementById('view-tree');
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const scaleX = (rect.width - 60) / state.layout.width;
+      const scaleY = (rect.height - 80) / state.layout.height;
+      const scale = Math.max(0.35, Math.min(1, Math.min(scaleX, scaleY)));
+      state.transform.scale = scale;
+      state.transform.x = (rect.width - state.layout.width * scale) / 2;
+      state.transform.y = Math.max(24, (rect.height - state.layout.height * scale) / 2);
+      updateTransform();
+    }
+
+    function centerOnPerson(id) {
+      const node = state.layout.nodes.get(id);
+      if (!node) return;
+      const container = document.getElementById('view-tree');
+      const rect = container.getBoundingClientRect();
+      const scale = Math.max(state.transform.scale, 0.85);
+      state.transform.scale = scale;
+      state.transform.x = rect.width / 2 - (node.x + node.w / 2) * scale - 140;
+      state.transform.y = rect.height / 2 - (node.y + node.h / 2) * scale;
+      updateTransform();
+    }
+
+    function initPanZoom() {
+      const container = document.getElementById('view-tree');
+      let isDragging = false;
+      let startX = 0, startY = 0;
+
+      container.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.person-node, .zoom-controls, .tree-toolbar')) return;
+        isDragging = true;
+        startX = e.clientX - state.transform.x;
+        startY = e.clientY - state.transform.y;
+        container.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        state.transform.x = e.clientX - startX;
+        state.transform.y = e.clientY - startY;
+        updateTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+        container.classList.remove('dragging');
+      });
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        const rect = container.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const newScale = Math.max(0.25, Math.min(2.2, state.transform.scale * factor));
+        const ratio = newScale / state.transform.scale;
+        state.transform.x = mx - (mx - state.transform.x) * ratio;
+        state.transform.y = my - (my - state.transform.y) * ratio;
+        state.transform.scale = newScale;
+        updateTransform();
+      }, { passive: false });
+
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        state.transform.scale = Math.min(2.2, state.transform.scale * 1.18);
+        updateTransform();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        state.transform.scale = Math.max(0.25, state.transform.scale * 0.84);
+        updateTransform();
+      });
+      document.getElementById('zoom-fit').addEventListener('click', fitTreeToScreen);
+    }
+
+    // ================= PROFILE DRAWER =================
+    function openProfileDrawer(id) {
+      const person = state.peopleById.get(id);
+      if (!person) return;
+      state.selectedId = id;
+
+      document.querySelectorAll('.person-node').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === id);
+      });
+
+      document.getElementById('drawer-id').textContent = `${person.id} · ${genLabel(person.generation)}`;
+      document.getElementById('drawer-name').textContent = person.fullName;
+
+      const relBlock = (label, ids) => {
+        if (!ids.length) return '';
+        const pills = ids.map(rid => {
+          const target = state.peopleById.get(rid);
+          const name = target ? `${target.fullName} (${rid})` : rid;
+          return `<button class="rel-pill" data-jump="${escapeHtml(rid)}">${escapeHtml(name)}</button>`;
+        }).join('');
+        return `<div style="margin-bottom:8px;"><div class="story-block-label">${label}</div><div class="rel-pills">${pills}</div></div>`;
+      };
+
+      const story = state.storiesById.get(id);
+      const relatedLogs = state.researchLog.filter(r => (r['Target ID'] || '').includes(id));
+
+      let html = `
+        <div>
+          <div class="drawer-section-title">Vital Information</div>
+          <div class="story-text">${formatRichText(person.birthDeath || '[Unknown]')}</div>
+        </div>
+        <div>
+          <div class="drawer-section-title">Family Connections</div>
+          ${relBlock('Parents', person.parents)}
+          ${relBlock('Spouse', person.spouses)}
+          ${relBlock('Siblings', person.siblings)}
+          ${relBlock('Children', person.children)}
+          ${(!person.parents.length && !person.spouses.length && !person.siblings.length && !person.children.length)
+            ? `<div class="story-text">${escapeHtml(person.relationshipsRaw || '[Unknown]')}</div>` : ''}
+        </div>
+        <div>
+          <div class="drawer-section-title">Ledger Notes &amp; Sources</div>
+          <div class="story-text">${formatRichText(person.notes || 'No notes recorded.')}</div>
+        </div>
+      `;
+
+      if (story) {
+        html += `
+          <div>
+            <div class="drawer-section-title">Life Story Narrative</div>
+            <div class="story-text">${formatRichText(story['Life Story Narrative'] || '')}</div>
+          </div>
+          ${story['Key Milestones & Occupations'] ? `
+          <div>
+            <div class="drawer-section-title">Milestones &amp; Occupations</div>
+            <div class="story-text">${formatRichText(story['Key Milestones & Occupations'])}</div>
+          </div>` : ''}
+          ${story['Historical Context & Community'] ? `
+          <div>
+            <div class="drawer-section-title">Historical Context &amp; Community</div>
+            <div class="story-text">${formatRichText(story['Historical Context & Community'])}</div>
+          </div>` : ''}
+          ${story['Sources & Excerpts'] ? `
+          <div>
+            <div class="drawer-section-title">Sources &amp; Excerpts</div>
+            <div class="story-text">${formatRichText(story['Sources & Excerpts'])}</div>
+          </div>` : ''}
+        `;
+      }
+
+      if (relatedLogs.length) {
+        const logItems = relatedLogs.map(r => {
+          const status = r['Status (Found / Dead End / Needs Verification)'] || '';
+          return `
+            <div style="padding:10px;background:var(--parchment-card);border:1px solid var(--border-soft);border-radius:5px;margin-bottom:8px;">
+              <div style="margin-bottom:4px;">${renderStatusBadge(status)}</div>
+              <div style="font-size:0.78rem;font-weight:600;margin-bottom:4px;">${escapeHtml(r['Search Query / Source Checked'] || '')}</div>
+              <div class="story-text" style="font-size:0.8rem;">${formatRichText(r['Key Findings & Links'] || '')}</div>
+            </div>
+          `;
+        }).join('');
+        html += `<div><div class="drawer-section-title">Research Log (${relatedLogs.length})</div>${logItems}</div>`;
+      }
+
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = html;
+      body.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jump;
+          openProfileDrawer(targetId);
+          centerOnPerson(targetId);
+        });
+      });
+
+      const drawer = document.getElementById('profile-drawer');
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeProfileDrawer() {
+      const drawer = document.getElementById('profile-drawer');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      state.selectedId = null;
+      document.querySelectorAll('.person-node.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    // ================= TABLE & STORY VIEWS =================
+    function renderLedgerTable() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const tbody = document.getElementById('ledger-tbody');
+      const rows = Array.from(state.peopleById.values()).filter(p => {
+        if (!q) return true;
+        return p.fullName.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = rows.map(p => `
+        <tr data-id="${escapeHtml(p.id)}">
+          <td><strong>${escapeHtml(p.id)}</strong></td>
+          <td><strong>${escapeHtml(p.fullName)}</strong></td>
+          <td>${p.generation}</td>
+          <td>${escapeHtml(p.birthDeath)}</td>
+          <td>${escapeHtml(p.relationshipsRaw)}</td>
+          <td>${formatRichText(p.notes)}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => openProfileDrawer(tr.dataset.id));
+      });
+    }
+
+    function renderStoriesGrid() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const grid = document.getElementById('stories-grid');
+      const items = state.lifeStories.filter(s => {
+        if (!q) return true;
+        return JSON.stringify(s).toLowerCase().includes(q);
+      });
+
+      if (!items.length) {
+        grid.innerHTML = '<p class="story-text">No matching life stories found.</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map(s => {
+        const pid = (s['Person ID'] || '').trim();
+        return `
+          <article class="story-card">
+            <div>
+              <span class="node-id">${escapeHtml(pid)}</span>
+              <h3 data-open="${escapeHtml(pid)}">${escapeHtml(s['Full Name'] || pid)}</h3>
+            </div>
+            <div>
+              <div class="story-block-label">Life Story</div>
+              <div class="story-text">${formatRichText(s['Life Story Narrative'] || '')}</div>
+            </div>
+            ${s['Key Milestones & Occupations'] ? `
+            <div>
+              <div class="story-block-label">Milestones &amp; Occupations</div>
+              <div class="story-text">${formatRichText(s['Key Milestones & Occupations'])}</div>
+            </div>` : ''}
+            ${s['Historical Context & Community'] ? `
+            <div>
+              <div class="story-block-label">Historical Context</div>
+              <div class="story-text">${formatRichText(s['Historical Context & Community'])}</div>
+            </div>` : ''}
+            ${s['Sources & Excerpts'] ? `
+            <div>
+              <div class="story-block-label">Sources</div>
+              <div class="story-text">${formatRichText(s['Sources & Excerpts'])}</div>
+            </div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => openProfileDrawer(el.dataset.open));
+      });
+    }
+
+    function renderResearchTable() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const tbody = document.getElementById('research-tbody');
+      const items = state.researchLog.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+
+      tbody.innerHTML = items.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r['Target ID'] || '')}</strong></td>
+          <td>${escapeHtml(r['Search Query / Source Checked'] || '')}</td>
+          <td>${renderStatusBadge(r['Status (Found / Dead End / Needs Verification)'] || '')}</td>
+          <td>${formatRichText(r['Key Findings & Links'] || '')}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderStatusBadge(status) {
+      const s = status.toLowerCase();
+      let cls = 'status-needs';
+      if (s.includes('found')) cls = 'status-found';
+      else if (s.includes('dead')) cls = 'status-dead';
+      return `<span class="status-badge ${cls}">${escapeHtml(status || 'Pending')}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRichText(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/(\[Hypothesis\]|\[Pending Verification\])/gi, '<span class="tag-chip">$1</span>');
+      safe = safe.replace(/(https?:\/\/[^\s<)]+)/g, '<a class="ext-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      return safe;
+    }
+
+    // ================= UI WIRING =================
+    function showApp() {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('app-shell').classList.add('visible');
+    }
+
+    function lockApp() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.password = null;
+      state.ledger = [];
+      state.lifeStories = [];
+      state.researchLog = [];
+      state.peopleById.clear();
+      state.storiesById.clear();
+      closeProfileDrawer();
+      document.getElementById('app-shell').classList.remove('visible');
+      document.getElementById('lock-screen').style.display = 'flex';
+      document.getElementById('passphrase-input').value = '';
+      document.getElementById('lock-status').textContent = '';
+    }
+
+    async function handleUnlock(password, remember) {
+      const btn = document.getElementById('unlock-btn');
+      const status = document.getElementById('lock-status');
+      btn.disabled = true;
+      status.className = 'lock-status info';
+      status.textContent = 'Connecting to Master Family Ledger...';
+
+      try {
+        const data = await fetchLiveData(password);
+        state.password = password;
+        savePassword(password, remember);
+        showApp();
+        normalizeAndLoad(data);
+      } catch (err) {
+        status.className = 'lock-status error';
+        status.textContent = err.message || 'Unable to unlock archive.';
+        localStorage.removeItem(STORAGE_KEY);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('lock-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('passphrase-input').value.trim();
+      const remember = document.getElementById('remember-checkbox').checked;
+      if (pwd) handleUnlock(pwd, remember);
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', async () => {
+      if (!state.password) return;
+      const dot = document.getElementById('sync-dot');
+      dot.classList.add('loading');
+      try {
+        const data = await fetchLiveData(state.password);
+        normalizeAndLoad(data);
+      } catch (err) {
+        alert('Refresh failed: ' + err.message);
+      } finally {
+        dot.classList.remove('loading');
+      }
+    });
+
+    document.getElementById('lock-btn').addEventListener('click', lockApp);
+    document.getElementById('drawer-close').addEventListener('click', closeProfileDrawer);
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`view-${tab.dataset.view}`).classList.add('active');
+        if (tab.dataset.view === 'tree') setTimeout(fitTreeToScreen, 30);
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.activeFilter = pill.dataset.filter;
+        applyTreeFilters();
+      });
+    });
+
+    document.getElementById('global-search').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      applyTreeFilters();
+      renderLedgerTable();
+      renderStoriesGrid();
+      renderResearchTable();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProfileDrawer();
+    });
+
+    initPanZoom();
+
+    // Auto-unlock if a valid 30-day passphrase is saved
+    const saved = getSavedPassword();
+    if (saved) {
+      handleUnlock(saved, true);
+    }
+  </script>
+</body>
+</html>
