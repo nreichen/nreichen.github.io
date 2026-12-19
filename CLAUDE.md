@@ -169,7 +169,8 @@ menu and text selection turned off (`.logo img`).
   ~2 KB each), three hand-drawn bars in the same cream and dark outline;
   same scale for all frames (they differ more in width than height). Still
   turns 90° when the sidebar opens (`.menu-icon.open`), slowly and gently:
-  0.8s ease-in-out (owner found the old 0.3s turn "violent", 2026-12-19).
+  0.6s ease-in-out (owner found the old 0.3s turn "violent" and 0.8s a
+  touch slow, 2026-12-19).
 
 - **Sidebar links — live (2026-12-19).** `images/logos/sidebar/film/1–3.png`
   ("35mm Film", 416×108) and `…/super8/1–3.png` ("Super 8", 324×108),
