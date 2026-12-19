@@ -116,9 +116,10 @@
             object-fit: contain;
         }
 
+        /* A slow, gentle quarter turn when the menu opens or closes */
         .menu-icon {
             left: 20px;
-            transition: transform 0.3s ease;
+            transition: transform 0.8s ease-in-out;
         }
 
         .menu-icon.open {
@@ -182,24 +183,26 @@
             user-select: none;
         }
 
-        /* Sidebar menu: no panel, just links over the background. While
-           closed it is also hidden, so Tab and screen readers skip its links;
-           the hide waits until the 0.3s slide-out has finished. */
+        /* Sidebar menu: no panel, just links over the background. It fades
+           in and out in place. While closed it is also hidden, so Tab and
+           screen readers skip its links; the hide waits until the 0.5s
+           fade-out has finished. */
         .sidebar {
             position: fixed;
             top: 0;
-            left: -250px;
+            left: 0;
             width: 250px;
             height: 100%;
+            opacity: 0;
             visibility: hidden;
-            transition: left 0.3s ease, visibility 0s linear 0.3s;
+            transition: opacity 0.5s ease-in-out, visibility 0s linear 0.5s;
             z-index: 900;
         }
 
         .sidebar.open {
-            left: 0;
+            opacity: 1;
             visibility: visible;
-            transition-delay: 0s;  /* show at once when opening */
+            transition: opacity 0.5s ease-in-out, visibility 0s;  /* show at once when opening */
         }
 
         .sidebar-content {
@@ -240,7 +243,7 @@
 
         .gallery-page,
         .video-page {
-            transition: padding-top 0.3s ease;
+            transition: padding-top 0.5s ease-in-out;  /* with the fade */
         }
 
         body.menu-push .gallery-page,
@@ -849,9 +852,9 @@
 
         // ---- Logos ----
         // Each logo plays its frames back and forth, one step every
-        // LOGO_FRAME_MS: 1 2 3 2 1 2 3 … (two frames just alternate). The
-        // logos are offset from each other by a fraction of a step so they
-        // don't all change at the same instant. Visitors who ask their
+        // LOGO_FRAME_MS: 1 2 3 2 1 2 3 … (two frames just alternate). All
+        // the drawings (title, menu, moon, sidebar links) step together on
+        // one clock, so everything wiggles in time. Visitors who ask their
         // device to reduce motion see frame 1 held.
         const LOGO_FRAME_MS = 500;
 
@@ -872,18 +875,11 @@
             logo.dataset.direction = direction;
         }
 
-        function startAnimating(logo, delay) {
-            setTimeout(function() {
-                stepLogo(logo);
-                setInterval(stepLogo, LOGO_FRAME_MS, logo);
-            }, LOGO_FRAME_MS + delay);
-        }
-
         if (!reduceMotion) {
             const logos = document.querySelectorAll('.logo');
-            logos.forEach(function(logo, i) {
-                startAnimating(logo, LOGO_FRAME_MS * i / logos.length);
-            });
+            setInterval(function() {
+                logos.forEach(stepLogo);
+            }, LOGO_FRAME_MS);
         }
     </script>
 </body>

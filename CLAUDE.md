@@ -117,10 +117,11 @@ frames (`.logo-frame` children, in order) stacked in one spot. Only the frame
 with class `current` shows; the first frame carries it in the HTML so it shows
 before any script runs. The script moves `current` back and forth through the
 frames, one step every `LOGO_FRAME_MS` (500 ms): 1 2 3 2 1 2 3 … (two frames
-just alternate). All three start on their own when the page loads, each
-offset by a third of a step (moon, then menu, then title) so they don't
-change in the same instant. Visitors with reduced motion turned on see
-frame 1 held.
+just alternate). **All the drawings step together on one clock** (one
+`setInterval` steps every `.logo`), so the title, menu, moon and sidebar
+links wiggle in time (owner's request, 2026-12-19; until then each was
+offset by a fraction of a step). Visitors with reduced motion turned on
+see frame 1 held.
 
 The title used to hold still until someone clicked the middle dot; since
 2026-11-09 it plays on its own like the others (owner's request).
@@ -167,7 +168,8 @@ menu and text selection turned off (`.logo img`).
 - **Menu — live (2026-11-09).** `images/logos/menu/site/1–3.png` (120×96,
   ~2 KB each), three hand-drawn bars in the same cream and dark outline;
   same scale for all frames (they differ more in width than height). Still
-  turns 90° when the sidebar opens (`.menu-icon.open`).
+  turns 90° when the sidebar opens (`.menu-icon.open`), slowly and gently:
+  0.8s ease-in-out (owner found the old 0.3s turn "violent", 2026-12-19).
 
 - **Sidebar links — live (2026-12-19).** `images/logos/sidebar/film/1–3.png`
   ("35mm Film", 416×108) and `…/super8/1–3.png` ("Super 8", 324×108),
@@ -245,12 +247,13 @@ added, revisit the name. Film is the home page for now
 showed the same page. Add Home back when there's a real home page. More pages
 will be added later.
 
-The closed sidebar is `visibility: hidden` as well as slid off-screen, so Tab
-goes from the menu button straight to the page and screen readers skip its
-links. The hide is delayed by the 0.3s slide-out
-(`transition: left 0.3s ease, visibility 0s linear 0.3s`) and lifted at once
-on opening (`transition-delay: 0s` on `.sidebar.open`), so the animation still
-plays both ways.
+The sidebar **fades in and out in place** (opacity, 0.5s ease-in-out;
+owner's request 2026-12-19, it used to slide in from the left). The closed
+sidebar is `visibility: hidden` as well as transparent, so Tab goes from
+the menu button straight to the page and screen readers skip its links.
+The hide is delayed until the fade-out ends
+(`transition: opacity 0.5s ease-in-out, visibility 0s linear 0.5s`) and
+lifted at once on opening, so the fade plays both ways.
 
 **Opening the menu slides the page down** (owner's request, 2026-11-09), so
 the links sit on the mountains instead of on the first photo (dark-gray
@@ -258,7 +261,7 @@ link text over a dark photo was unreadable). `toggleSidebar()` sets
 `--menu-space` to 24px below the last link (measured each time, so new
 links are accounted for) and adds `body.menu-push`, which raises the Film
 and Super 8 pages' top padding from 100px to that, animated with the
-slide. Only when opened within 100px of the top; further down, sliding
+fade (0.5s). Only when opened within 100px of the top; further down, sliding
 would just make the photos on screen jump, so the links sit over photos
 there. The owner explicitly does **not** want a backdrop or a strip of
 the mountain picture behind the links ("I want it to be clear").
