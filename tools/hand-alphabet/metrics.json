@@ -1,0 +1,723 @@
+{
+ "name": "Nathan Hand Alphabet",
+ "style": "Matches the hand-drawn nathan·reichen title on Nathan's website",
+ "colors": {
+  "fill": "#F8F1EA",
+  "outline": "#333333"
+ },
+ "canvas_height": 480,
+ "baseline_y": 343,
+ "x_height": 165,
+ "ascender_top_y": 49,
+ "cap_top_y": 67,
+ "digit_top_y": 70,
+ "descender_bottom_y": 429,
+ "note": "Heights are measured to the outside of the outline. Every PNG shares the same canvas height and baseline, so letters line up when their top edges are level.",
+ "stroke_px": 26,
+ "outline_px": 9,
+ "animation": {
+  "frames": 3,
+  "order": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "step_ms": 500,
+  "video_frames_per_step": {
+   "18fps": 9,
+   "24fps": 12,
+   "30fps": 15
+  }
+ },
+ "spacing": {
+  "space_px": 87,
+  "tracking_px": -4
+ },
+ "glyphs": {
+  "a": {
+   "files": [
+    "lowercase/a_1.png",
+    "lowercase/a_2.png",
+    "lowercase/a_3.png"
+   ],
+   "width": 212,
+   "movement_px": 6.05
+  },
+  "b": {
+   "files": [
+    "lowercase/b_1.png",
+    "lowercase/b_2.png",
+    "lowercase/b_3.png"
+   ],
+   "width": 217,
+   "movement_px": 6.02
+  },
+  "c": {
+   "files": [
+    "lowercase/c_1.png",
+    "lowercase/c_2.png",
+    "lowercase/c_3.png"
+   ],
+   "width": 181,
+   "movement_px": 6.0
+  },
+  "d": {
+   "files": [
+    "lowercase/d_1.png",
+    "lowercase/d_2.png",
+    "lowercase/d_3.png"
+   ],
+   "width": 223,
+   "movement_px": 6.01
+  },
+  "e": {
+   "files": [
+    "lowercase/e_1.png",
+    "lowercase/e_2.png",
+    "lowercase/e_3.png"
+   ],
+   "width": 190,
+   "movement_px": 6.28
+  },
+  "f": {
+   "files": [
+    "lowercase/f_1.png",
+    "lowercase/f_2.png",
+    "lowercase/f_3.png"
+   ],
+   "width": 203,
+   "movement_px": 6.31
+  },
+  "g": {
+   "files": [
+    "lowercase/g_1.png",
+    "lowercase/g_2.png",
+    "lowercase/g_3.png"
+   ],
+   "width": 203,
+   "movement_px": 5.87
+  },
+  "h": {
+   "files": [
+    "lowercase/h_1.png",
+    "lowercase/h_2.png",
+    "lowercase/h_3.png"
+   ],
+   "width": 231,
+   "movement_px": 6.05
+  },
+  "i": {
+   "files": [
+    "lowercase/i_1.png",
+    "lowercase/i_2.png",
+    "lowercase/i_3.png"
+   ],
+   "width": 99,
+   "movement_px": 5.91
+  },
+  "j": {
+   "files": [
+    "lowercase/j_1.png",
+    "lowercase/j_2.png",
+    "lowercase/j_3.png"
+   ],
+   "width": 150,
+   "movement_px": 5.86
+  },
+  "k": {
+   "files": [
+    "lowercase/k_1.png",
+    "lowercase/k_2.png",
+    "lowercase/k_3.png"
+   ],
+   "width": 206,
+   "movement_px": 6.11
+  },
+  "l": {
+   "files": [
+    "lowercase/l_1.png",
+    "lowercase/l_2.png",
+    "lowercase/l_3.png"
+   ],
+   "width": 103,
+   "movement_px": 5.93
+  },
+  "m": {
+   "files": [
+    "lowercase/m_1.png",
+    "lowercase/m_2.png",
+    "lowercase/m_3.png"
+   ],
+   "width": 268,
+   "movement_px": 6.11
+  },
+  "n": {
+   "files": [
+    "lowercase/n_1.png",
+    "lowercase/n_2.png",
+    "lowercase/n_3.png"
+   ],
+   "width": 213,
+   "movement_px": 6.03
+  },
+  "o": {
+   "files": [
+    "lowercase/o_1.png",
+    "lowercase/o_2.png",
+    "lowercase/o_3.png"
+   ],
+   "width": 212,
+   "movement_px": 6.01
+  },
+  "p": {
+   "files": [
+    "lowercase/p_1.png",
+    "lowercase/p_2.png",
+    "lowercase/p_3.png"
+   ],
+   "width": 219,
+   "movement_px": 5.85
+  },
+  "q": {
+   "files": [
+    "lowercase/q_1.png",
+    "lowercase/q_2.png",
+    "lowercase/q_3.png"
+   ],
+   "width": 224,
+   "movement_px": 5.94
+  },
+  "r": {
+   "files": [
+    "lowercase/r_1.png",
+    "lowercase/r_2.png",
+    "lowercase/r_3.png"
+   ],
+   "width": 173,
+   "movement_px": 6.06
+  },
+  "s": {
+   "files": [
+    "lowercase/s_1.png",
+    "lowercase/s_2.png",
+    "lowercase/s_3.png"
+   ],
+   "width": 191,
+   "movement_px": 6.0
+  },
+  "t": {
+   "files": [
+    "lowercase/t_1.png",
+    "lowercase/t_2.png",
+    "lowercase/t_3.png"
+   ],
+   "width": 201,
+   "movement_px": 6.03
+  },
+  "u": {
+   "files": [
+    "lowercase/u_1.png",
+    "lowercase/u_2.png",
+    "lowercase/u_3.png"
+   ],
+   "width": 221,
+   "movement_px": 5.93
+  },
+  "v": {
+   "files": [
+    "lowercase/v_1.png",
+    "lowercase/v_2.png",
+    "lowercase/v_3.png"
+   ],
+   "width": 184,
+   "movement_px": 5.93
+  },
+  "w": {
+   "files": [
+    "lowercase/w_1.png",
+    "lowercase/w_2.png",
+    "lowercase/w_3.png"
+   ],
+   "width": 265,
+   "movement_px": 6.03
+  },
+  "x": {
+   "files": [
+    "lowercase/x_1.png",
+    "lowercase/x_2.png",
+    "lowercase/x_3.png"
+   ],
+   "width": 194,
+   "movement_px": 6.08
+  },
+  "y": {
+   "files": [
+    "lowercase/y_1.png",
+    "lowercase/y_2.png",
+    "lowercase/y_3.png"
+   ],
+   "width": 193,
+   "movement_px": 6.04
+  },
+  "z": {
+   "files": [
+    "lowercase/z_1.png",
+    "lowercase/z_2.png",
+    "lowercase/z_3.png"
+   ],
+   "width": 196,
+   "movement_px": 6.16
+  },
+  "A": {
+   "files": [
+    "uppercase/A_1.png",
+    "uppercase/A_2.png",
+    "uppercase/A_3.png"
+   ],
+   "width": 218,
+   "movement_px": 5.97
+  },
+  "B": {
+   "files": [
+    "uppercase/B_1.png",
+    "uppercase/B_2.png",
+    "uppercase/B_3.png"
+   ],
+   "width": 209,
+   "movement_px": 6.05
+  },
+  "C": {
+   "files": [
+    "uppercase/C_1.png",
+    "uppercase/C_2.png",
+    "uppercase/C_3.png"
+   ],
+   "width": 241,
+   "movement_px": 6.03
+  },
+  "D": {
+   "files": [
+    "uppercase/D_1.png",
+    "uppercase/D_2.png",
+    "uppercase/D_3.png"
+   ],
+   "width": 215,
+   "movement_px": 6.0
+  },
+  "E": {
+   "files": [
+    "uppercase/E_1.png",
+    "uppercase/E_2.png",
+    "uppercase/E_3.png"
+   ],
+   "width": 208,
+   "movement_px": 5.89
+  },
+  "F": {
+   "files": [
+    "uppercase/F_1.png",
+    "uppercase/F_2.png",
+    "uppercase/F_3.png"
+   ],
+   "width": 197,
+   "movement_px": 6.07
+  },
+  "G": {
+   "files": [
+    "uppercase/G_1.png",
+    "uppercase/G_2.png",
+    "uppercase/G_3.png"
+   ],
+   "width": 304,
+   "movement_px": 5.67
+  },
+  "H": {
+   "files": [
+    "uppercase/H_1.png",
+    "uppercase/H_2.png",
+    "uppercase/H_3.png"
+   ],
+   "width": 243,
+   "movement_px": 5.96
+  },
+  "I": {
+   "files": [
+    "uppercase/I_1.png",
+    "uppercase/I_2.png",
+    "uppercase/I_3.png"
+   ],
+   "width": 173,
+   "movement_px": 5.96
+  },
+  "J": {
+   "files": [
+    "uppercase/J_1.png",
+    "uppercase/J_2.png",
+    "uppercase/J_3.png"
+   ],
+   "width": 221,
+   "movement_px": 5.83
+  },
+  "K": {
+   "files": [
+    "uppercase/K_1.png",
+    "uppercase/K_2.png",
+    "uppercase/K_3.png"
+   ],
+   "width": 223,
+   "movement_px": 6.02
+  },
+  "L": {
+   "files": [
+    "uppercase/L_1.png",
+    "uppercase/L_2.png",
+    "uppercase/L_3.png"
+   ],
+   "width": 199,
+   "movement_px": 5.97
+  },
+  "M": {
+   "files": [
+    "uppercase/M_1.png",
+    "uppercase/M_2.png",
+    "uppercase/M_3.png"
+   ],
+   "width": 282,
+   "movement_px": 5.82
+  },
+  "N": {
+   "files": [
+    "uppercase/N_1.png",
+    "uppercase/N_2.png",
+    "uppercase/N_3.png"
+   ],
+   "width": 240,
+   "movement_px": 6.07
+  },
+  "O": {
+   "files": [
+    "uppercase/O_1.png",
+    "uppercase/O_2.png",
+    "uppercase/O_3.png"
+   ],
+   "width": 286,
+   "movement_px": 5.99
+  },
+  "P": {
+   "files": [
+    "uppercase/P_1.png",
+    "uppercase/P_2.png",
+    "uppercase/P_3.png"
+   ],
+   "width": 207,
+   "movement_px": 6.01
+  },
+  "Q": {
+   "files": [
+    "uppercase/Q_1.png",
+    "uppercase/Q_2.png",
+    "uppercase/Q_3.png"
+   ],
+   "width": 290,
+   "movement_px": 6.05
+  },
+  "R": {
+   "files": [
+    "uppercase/R_1.png",
+    "uppercase/R_2.png",
+    "uppercase/R_3.png"
+   ],
+   "width": 212,
+   "movement_px": 5.95
+  },
+  "S": {
+   "files": [
+    "uppercase/S_1.png",
+    "uppercase/S_2.png",
+    "uppercase/S_3.png"
+   ],
+   "width": 205,
+   "movement_px": 6.0
+  },
+  "T": {
+   "files": [
+    "uppercase/T_1.png",
+    "uppercase/T_2.png",
+    "uppercase/T_3.png"
+   ],
+   "width": 243,
+   "movement_px": 5.97
+  },
+  "U": {
+   "files": [
+    "uppercase/U_1.png",
+    "uppercase/U_2.png",
+    "uppercase/U_3.png"
+   ],
+   "width": 230,
+   "movement_px": 5.83
+  },
+  "V": {
+   "files": [
+    "uppercase/V_1.png",
+    "uppercase/V_2.png",
+    "uppercase/V_3.png"
+   ],
+   "width": 245,
+   "movement_px": 6.04
+  },
+  "W": {
+   "files": [
+    "uppercase/W_1.png",
+    "uppercase/W_2.png",
+    "uppercase/W_3.png"
+   ],
+   "width": 286,
+   "movement_px": 5.92
+  },
+  "X": {
+   "files": [
+    "uppercase/X_1.png",
+    "uppercase/X_2.png",
+    "uppercase/X_3.png"
+   ],
+   "width": 243,
+   "movement_px": 5.95
+  },
+  "Y": {
+   "files": [
+    "uppercase/Y_1.png",
+    "uppercase/Y_2.png",
+    "uppercase/Y_3.png"
+   ],
+   "width": 238,
+   "movement_px": 6.15
+  },
+  "Z": {
+   "files": [
+    "uppercase/Z_1.png",
+    "uppercase/Z_2.png",
+    "uppercase/Z_3.png"
+   ],
+   "width": 231,
+   "movement_px": 5.9
+  },
+  "0": {
+   "files": [
+    "digits/0_1.png",
+    "digits/0_2.png",
+    "digits/0_3.png"
+   ],
+   "width": 228,
+   "movement_px": 6.05
+  },
+  "1": {
+   "files": [
+    "digits/1_1.png",
+    "digits/1_2.png",
+    "digits/1_3.png"
+   ],
+   "width": 133,
+   "movement_px": 6.25
+  },
+  "2": {
+   "files": [
+    "digits/2_1.png",
+    "digits/2_2.png",
+    "digits/2_3.png"
+   ],
+   "width": 213,
+   "movement_px": 5.83
+  },
+  "3": {
+   "files": [
+    "digits/3_1.png",
+    "digits/3_2.png",
+    "digits/3_3.png"
+   ],
+   "width": 186,
+   "movement_px": 6.0
+  },
+  "4": {
+   "files": [
+    "digits/4_1.png",
+    "digits/4_2.png",
+    "digits/4_3.png"
+   ],
+   "width": 216,
+   "movement_px": 6.01
+  },
+  "5": {
+   "files": [
+    "digits/5_1.png",
+    "digits/5_2.png",
+    "digits/5_3.png"
+   ],
+   "width": 199,
+   "movement_px": 6.04
+  },
+  "6": {
+   "files": [
+    "digits/6_1.png",
+    "digits/6_2.png",
+    "digits/6_3.png"
+   ],
+   "width": 211,
+   "movement_px": 6.01
+  },
+  "7": {
+   "files": [
+    "digits/7_1.png",
+    "digits/7_2.png",
+    "digits/7_3.png"
+   ],
+   "width": 201,
+   "movement_px": 5.91
+  },
+  "8": {
+   "files": [
+    "digits/8_1.png",
+    "digits/8_2.png",
+    "digits/8_3.png"
+   ],
+   "width": 196,
+   "movement_px": 5.99
+  },
+  "9": {
+   "files": [
+    "digits/9_1.png",
+    "digits/9_2.png",
+    "digits/9_3.png"
+   ],
+   "width": 203,
+   "movement_px": 5.61
+  },
+  ".": {
+   "files": [
+    "punctuation/period_1.png",
+    "punctuation/period_2.png",
+    "punctuation/period_3.png"
+   ],
+   "width": 81,
+   "movement_px": 3.71
+  },
+  ",": {
+   "files": [
+    "punctuation/comma_1.png",
+    "punctuation/comma_2.png",
+    "punctuation/comma_3.png"
+   ],
+   "width": 102,
+   "movement_px": 3.6
+  },
+  "'": {
+   "files": [
+    "punctuation/apostrophe_1.png",
+    "punctuation/apostrophe_2.png",
+    "punctuation/apostrophe_3.png"
+   ],
+   "width": 76,
+   "movement_px": 3.49
+  },
+  "\"": {
+   "files": [
+    "punctuation/quotedbl_1.png",
+    "punctuation/quotedbl_2.png",
+    "punctuation/quotedbl_3.png"
+   ],
+   "width": 127,
+   "movement_px": 3.21
+  },
+  "!": {
+   "files": [
+    "punctuation/exclam_1.png",
+    "punctuation/exclam_2.png",
+    "punctuation/exclam_3.png"
+   ],
+   "width": 91,
+   "movement_px": 3.79
+  },
+  "?": {
+   "files": [
+    "punctuation/question_1.png",
+    "punctuation/question_2.png",
+    "punctuation/question_3.png"
+   ],
+   "width": 184,
+   "movement_px": 3.57
+  },
+  "&": {
+   "files": [
+    "punctuation/ampersand_1.png",
+    "punctuation/ampersand_2.png",
+    "punctuation/ampersand_3.png"
+   ],
+   "width": 199,
+   "movement_px": 3.63
+  },
+  "-": {
+   "files": [
+    "punctuation/hyphen_1.png",
+    "punctuation/hyphen_2.png",
+    "punctuation/hyphen_3.png"
+   ],
+   "width": 164,
+   "movement_px": 3.42
+  },
+  "(": {
+   "files": [
+    "punctuation/parenleft_1.png",
+    "punctuation/parenleft_2.png",
+    "punctuation/parenleft_3.png"
+   ],
+   "width": 132,
+   "movement_px": 3.44
+  },
+  ")": {
+   "files": [
+    "punctuation/parenright_1.png",
+    "punctuation/parenright_2.png",
+    "punctuation/parenright_3.png"
+   ],
+   "width": 135,
+   "movement_px": 3.5
+  },
+  ":": {
+   "files": [
+    "punctuation/colon_1.png",
+    "punctuation/colon_2.png",
+    "punctuation/colon_3.png"
+   ],
+   "width": 90,
+   "movement_px": 3.55
+  },
+  ";": {
+   "files": [
+    "punctuation/semicolon_1.png",
+    "punctuation/semicolon_2.png",
+    "punctuation/semicolon_3.png"
+   ],
+   "width": 101,
+   "movement_px": 3.49
+  },
+  "/": {
+   "files": [
+    "punctuation/slash_1.png",
+    "punctuation/slash_2.png",
+    "punctuation/slash_3.png"
+   ],
+   "width": 194,
+   "movement_px": 3.5
+  },
+  "·": {
+   "files": [
+    "punctuation/middot_1.png",
+    "punctuation/middot_2.png",
+    "punctuation/middot_3.png"
+   ],
+   "width": 99,
+   "movement_px": 3.51
+  }
+ }
+}

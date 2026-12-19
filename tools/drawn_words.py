@@ -1,12 +1,11 @@
 """Make sidebar labels in Nathan's hand-drawn alphabet.
 
-Usage: python3 tools/drawn_words.py ALPHABET_DIR "35mm Film" film "Super 8" super8
-                                     (pairs of TEXT NAME; needs numpy and Pillow)
+Usage: python3 tools/drawn_words.py "35mm Film" film "Super 8" super8
+                       (pairs of TEXT NAME; needs numpy and Pillow)
 
-ALPHABET_DIR is the "Nathan Hand Alphabet" folder (in Nathan's Drive under
-Film, as "Nathan Hand Alphabet.zip"; unzip it first). Its compose.py sets
-each word and gives 3 drawings ("frames") of it, the same 1 2 3 idea as
-the title, menu and moon.
+Uses the alphabet in tools/hand-alphabet/ (a copy of "Nathan Hand Alphabet"
+from Nathan's Drive, Film folder). Its compose.py sets each word and gives
+3 drawings ("frames") of it, the same 1 2 3 idea as the title, menu and moon.
 
 Writes images/logos/sidebar/NAME/1.png, 2.png, 3.png from the repo root.
 Every word is cut from the same band of the alphabet's canvas (top of the
@@ -22,12 +21,12 @@ BAND = (15, 440)      # rows of the alphabet's 480px canvas: capitals' tops
                       # (with bounce) down to the bottom of g/p/y tails
 OUT_HEIGHT = 108      # 3x the 36px the sidebar shows
 
-root = sys.argv[1]
-pairs = sys.argv[2:]
+repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.path.join(repo, 'tools', 'hand-alphabet')
+pairs = sys.argv[1:]
 sys.path.insert(0, root)
 from compose import compose  # noqa: E402  (from the alphabet folder)
 
-repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for text, name in zip(pairs[::2], pairs[1::2]):
     frames = compose(text, root)
     boxes = [f.getchannel('A').getbbox() for f in frames]

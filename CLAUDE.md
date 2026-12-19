@@ -174,17 +174,18 @@ menu and text selection turned off (`.logo img`).
   ~5–6 KB each, shown 36px tall. Each link is a `.logo` (class
   `sidebar-link logo`, `aria-label` names it, frames have `alt=""`), so the
   logo script animates them with the others. Made from the owner's
-  **hand alphabet** with `tools/drawn_words.py` (usage in the file).
+  **hand alphabet** (`tools/hand-alphabet/`) with `tools/drawn_words.py`.
 
 **The hand alphabet ("Nathan Hand Alphabet").** A full set of letters,
 digits and punctuation drawn to match the title (cream `#F8F1EA`, outline
 `#333`), three drawings per character, made in Dec 2026 and first used for
-the Seattle Summer Super 8 tape titles. It lives in the owner's Drive under
-**Film › Nathan Hand Alphabet** (`Nathan Hand Alphabet.zip`, with a
-preview GIF); it is not in this repo. Unzip it and pass the folder to
-`tools/drawn_words.py "TEXT" name …` to make a new label (e.g. an About
-link); its own `compose.py` (needs numpy) sets the words, and its README
-explains sizes and animation. Text set this way should replace typed text
+the Seattle Summer Super 8 tape titles. A copy is in this repo at
+**`tools/hand-alphabet/`** (3.5 MB, added 2026-12-19, owner's request; the
+original is in the owner's Drive under Film › Nathan Hand Alphabet). Run
+`python3 tools/drawn_words.py "TEXT" name …` to make a new label (e.g. an
+About link); the alphabet's own `compose.py` (needs numpy) sets the words,
+and its README explains sizes and animation. If the owner updates the
+alphabet in Drive, refresh the copy here. Text set this way should replace typed text
 in the header and sidebar (owner's request: match the title).
 
 All the logos, the sidebar links and the tab icon are now the owner's
