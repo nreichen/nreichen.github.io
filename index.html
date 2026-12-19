@@ -32,15 +32,6 @@
             font-display: swap;
         }
 
-        /* Semibold, only for the sidebar links (cream letters with a dark
-           outline need thicker strokes so the cream shows) */
-        @font-face {
-            font-family: 'Instrument Sans';
-            src: url('fonts/instrument-sans-latin-600-normal.woff2') format('woff2');
-            font-weight: 600;
-            font-display: swap;
-        }
-
         /* Light and dark versions of the site. The visitor's device setting
            picks one until they choose with the moon button, which sets
            data-theme on <html>. Each has its own background picture and
@@ -215,21 +206,24 @@
             padding: 80px 20px 20px;
         }
 
-        /* Links drawn like the title in both modes: cream letters with a
-           dark outline. The stroke is painted behind the letters
-           (paint-order), so only its outer half shows, as an outline. */
+        /* Links are Nathan's hand-drawn words (his alphabet, made with
+           tools/drawn_words.py), three frames each that wiggle like the
+           title. Same in both modes: cream letters, dark outline. */
         .sidebar-link {
-            display: block;
-            margin-bottom: 15px;
-            color: var(--logo-cream);
-            -webkit-text-stroke: 3px var(--logo-ink);
-            paint-order: stroke fill;
+            display: grid;
+            justify-items: start;
+            width: max-content;
+            margin-bottom: 6px;
             text-decoration: none;
-            font-size: 20px;
-            font-weight: 600;
             /* Same faint shadow as the title and icons */
             filter: drop-shadow(0 1px 2px var(--icon-shadow));
             transition: opacity 0.2s;
+        }
+
+        .sidebar-link img {
+            display: block;
+            height: 36px;  /* the drawings are 3x this */
+            width: auto;
         }
 
         .sidebar-link:hover {
@@ -424,8 +418,16 @@
     <!-- Sidebar menu -->
     <nav id="sidebar" class="sidebar">
         <div class="sidebar-content">
-            <a href="#film" class="sidebar-link">35mm Film</a>
-            <a href="#super8" class="sidebar-link">Super 8</a>
+            <a href="#film" class="sidebar-link logo" aria-label="35mm Film">
+                <img class="logo-frame current" src="images/logos/sidebar/film/1.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/film/2.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/film/3.png" alt="" draggable="false">
+            </a>
+            <a href="#super8" class="sidebar-link logo" aria-label="Super 8">
+                <img class="logo-frame current" src="images/logos/sidebar/super8/1.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/super8/2.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/super8/3.png" alt="" draggable="false">
+            </a>
         </div>
     </nav>
 

@@ -103,13 +103,10 @@ block, and `--text-color` points at one or the other per mode. Photo
 captions are always `--logo-cream`, since they sit on a dark band in both
 modes.
 
-The sidebar has no panel: its links sit directly on the background, drawn
-like the title in **both** modes (owner's request, 2026-11-09): cream
-letters (`--logo-cream`) with a dark `--logo-ink` outline, semibold 20px,
-plus the title's faint drop shadow. The outline is a 3px
-`-webkit-text-stroke` with `paint-order: stroke fill`, so the stroke sits
-behind the letters and only its outer 1.5px shows (Chrome 123+, Safari,
-Firefox). Readable over gallery photos too. Opening the menu at the top of a page slides
+The sidebar has no panel: its links sit directly on the background. They
+are the owner's **hand-drawn words** (since 2026-12-19, see Logos), the
+same cream and dark outline as the title in both modes, plus the title's
+faint drop shadow. Readable over gallery photos too. Opening the menu at the top of a page slides
 the content down below the links (see Sidebar), so they sit on clear
 mountains there.
 
@@ -172,8 +169,26 @@ menu and text selection turned off (`.logo img`).
   same scale for all frames (they differ more in width than height). Still
   turns 90° when the sidebar opens (`.menu-icon.open`).
 
-All three logos and the tab icon are now the owner's drawings; the SVG
-placeholders are gone.
+- **Sidebar links — live (2026-12-19).** `images/logos/sidebar/film/1–3.png`
+  ("35mm Film", 416×108) and `…/super8/1–3.png` ("Super 8", 324×108),
+  ~5–6 KB each, shown 36px tall. Each link is a `.logo` (class
+  `sidebar-link logo`, `aria-label` names it, frames have `alt=""`), so the
+  logo script animates them with the others. Made from the owner's
+  **hand alphabet** with `tools/drawn_words.py` (usage in the file).
+
+**The hand alphabet ("Nathan Hand Alphabet").** A full set of letters,
+digits and punctuation drawn to match the title (cream `#F8F1EA`, outline
+`#333`), three drawings per character, made in Dec 2026 and first used for
+the Seattle Summer Super 8 tape titles. It lives in the owner's Drive under
+**Film › Nathan Hand Alphabet** (`Nathan Hand Alphabet.zip`, with a
+preview GIF); it is not in this repo. Unzip it and pass the folder to
+`tools/drawn_words.py "TEXT" name …` to make a new label (e.g. an About
+link); its own `compose.py` (needs numpy) sets the words, and its README
+explains sizes and animation. Text set this way should replace typed text
+in the header and sidebar (owner's request: match the title).
+
+All the logos, the sidebar links and the tab icon are now the owner's
+drawings; the SVG placeholders are gone.
 
 Before the drawing, the title was text in Cousine, a monospace font (picked
 because the owner liked how the title looked on a machine that substituted
@@ -194,13 +209,11 @@ photo captions, Super 8 titles/dates/paragraphs and the "coming soon" line
 all inherit it; fallbacks are Helvetica Neue, Arial, sans-serif. It was
 picked over Inter, Arimo, DM Sans, Work Sans and Geist partly because it's
 narrow, so phone captions with a place ("Fall 2025 · Seattle, WA") fit on
-one line more often. The sidebar links alone use **semibold (600)**,
-`fonts/instrument-sans-latin-600-normal.woff2` (17 KB, same package):
-outlined cream letters need thicker strokes for the cream to show (regular
-looked thin; bold looked heavy next to the title). Nothing else uses bold
-or italic; if that changes, add the matching file from the same package
-rather than letting the browser fake it.
-No preload: hidden captions and sidebar links still lay out text, so the
+one line more often. Nothing uses bold or italic (the sidebar links used
+semibold from 2026-11-09 until they became drawings on 2026-12-19; that
+file was removed); if that changes, add the matching file from the same
+package rather than letting the browser fake it.
+No preload: hidden captions still lay out text, so the
 font is fetched early anyway.
 
 ## Browser tab (title and icon)
