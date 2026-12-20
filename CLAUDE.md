@@ -173,7 +173,8 @@ menu and text selection turned off (`.logo img`).
   touch slow, 2026-12-19).
 
 - **Sidebar links — live (2026-12-19).** `images/logos/sidebar/film/1–3.png`
-  ("35mm Film", 416×108) and `…/super8/1–3.png` ("Super 8", 324×108),
+  ("35mm Film", 416×108), `…/super8/1–3.png` ("Super 8", 324×108) and
+  `…/about/1–3.png` ("About", 263×108, added 2026-12-20),
   ~5–6 KB each, shown 36px tall. Each link is a `.logo` (class
   `sidebar-link logo`, `aria-label` names it, frames have `alt=""`), so the
   logo script animates them with the others. Made from the owner's
@@ -239,7 +240,10 @@ SVG icon now. If the drawing is redone, upload a new `n` and rerun the script.
 
 ## Sidebar
 
-Links: 35mm Film (`#film`) and Super 8 (`#super8`). The first link said
+Links: 35mm Film (`#film`), Super 8 (`#super8`) and About (`#about`, added
+2026-12-20; for now `<main id="about">` only says "About page coming soon."
+until the page is written; see the About page notes on the sprint board).
+The first link said
 just "Film" until 2026-11-11, renamed because Super 8 is film too (briefly
 "Film Photos", then the owner chose "35mm Film" the same day; everything on
 the page is from 35mm cameras). If medium-format or instant photos are ever
@@ -268,7 +272,8 @@ there. The owner explicitly does **not** want a backdrop or a strip of
 the mountain picture behind the links ("I want it to be clear").
 
 Pages are `<main>` sections in `index.html`, switched by the URL hash in
-`showCurrentPage()`: `#super8` shows Super 8; anything else (no hash, `#`,
+`showCurrentPage()`: `#super8` shows Super 8, `#about` shows About; anything
+else (no hash, `#`,
 `#film`, the old `#photography`, typos) shows Film. The title also goes home
 (see Logos).
 

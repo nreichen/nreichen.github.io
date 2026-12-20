@@ -431,6 +431,11 @@
                 <img class="logo-frame" src="images/logos/sidebar/super8/2.png" alt="" draggable="false">
                 <img class="logo-frame" src="images/logos/sidebar/super8/3.png" alt="" draggable="false">
             </a>
+            <a href="#about" class="sidebar-link logo" aria-label="About">
+                <img class="logo-frame current" src="images/logos/sidebar/about/1.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/about/2.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/sidebar/about/3.png" alt="" draggable="false">
+            </a>
         </div>
     </nav>
 
@@ -443,6 +448,11 @@
     <!-- Super 8 page (YouTube projects), shown when the URL ends in #super8 -->
     <main id="super8" class="video-page" hidden>
         <div id="videoList"></div>
+    </main>
+
+    <!-- About page, shown when the URL ends in #about (to be written) -->
+    <main id="about" class="video-page" hidden>
+        <p class="gallery-empty">About page coming soon.</p>
     </main>
 
     <!-- List of film photos; edit photos.js to add more -->
@@ -819,13 +829,20 @@
             });
         }
 
+        const aboutElement = document.getElementById('about');
+
         function showCurrentPage() {
             // Film is the home page for now, so any address other than
-            // #super8 shows it (including #photography, its first address)
+            // #super8 or #about shows it (including #photography, its first
+            // address)
             const onSuper8 = window.location.hash === '#super8';
-            filmElement.hidden = onSuper8;
+            const onAbout = window.location.hash === '#about';
+            filmElement.hidden = onSuper8 || onAbout;
             super8Element.hidden = !onSuper8;
-            if (onSuper8) {
+            aboutElement.hidden = !onAbout;
+            if (onAbout) {
+                // nothing to load yet
+            } else if (onSuper8) {
                 startSuper8();
             } else {
                 startGallery();
