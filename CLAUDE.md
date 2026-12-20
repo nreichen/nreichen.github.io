@@ -466,3 +466,15 @@ The password and the twelve per-round code words are known only to the owner;
 page can't be edited in place: changes mean rebuilding it from its unencrypted
 source, which isn't in this repo. `noindex` keeps it out of search engines,
 and nothing on the main site links to it.
+
+## Lead cockpit (`lease/`)
+
+`lease/index.html` is only a doorway (added 2026-12-20, owner's request): it
+redirects to the owner's lead cockpit, a Google Apps Script web app owned by
+his outreach Google account and deployed with "Who has access: Only myself",
+so Google sign-in is the lock. The page holds **no lead data** and no secret;
+its only setting is `COCKPIT_URL` (the script's `/exec` address). The script
+source lives outside this public repo (owner's project files and Drive), since
+it can send email and edit his lead tracker. `noindex` and `no-referrer` are
+set, and nothing on the main site links to it. Never commit lead data or a
+copy of the script here.

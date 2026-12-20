@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>leads · nathan·reichen</title>
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <script>
+    // Apply saved light/dark choice before first paint (matches main site)
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (_) {}
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root { --bg: #F3ECE1; --card: #FAF6F0; --ink: #333333; --ink-3: #7C7369; --border: #D7CEC1; --btn-bg: #333333; --btn-text: #F8F1EA; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #22201D; --card: #2C2925; --ink: #F8F1EA; --ink-3: #A99E91; --border: #45403A; --btn-bg: #F8F1EA; --btn-text: #222222; color-scheme: dark; }
+    }
+    :root[data-theme="dark"] { --bg: #22201D; --card: #2C2925; --ink: #F8F1EA; --ink-3: #A99E91; --border: #45403A; --btn-bg: #F8F1EA; --btn-text: #222222; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; align-items: center; }
+    .title-link { margin-top: 24px; line-height: 0; position: relative; display: inline-block; }
+    .title-link img { height: 34px; width: auto; max-width: 80vw; object-fit: contain; }
+    .logo-frame:not(.current) { position: absolute; inset: 0; visibility: hidden; }
+    .card { margin: 12vh 16px 0; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; text-align: center; }
+    h1 { font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+    p { color: var(--ink-3); margin: 0 0 20px; line-height: 1.45; }
+    .btn { display: inline-block; font: inherit; font-size: 15px; border-radius: 999px; padding: 10px 22px; background: var(--btn-bg); color: var(--btn-text); text-decoration: none; }
+    .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a href="../" class="title-link logo" aria-label="nathan·reichen home">
+    <img class="logo-frame current" src="../images/logos/title/site/1.png" alt="nathan·reichen" draggable="false" />
+    <img class="logo-frame" src="../images/logos/title/site/2.png" alt="" draggable="false" />
+    <img class="logo-frame" src="../images/logos/title/site/3.png" alt="" draggable="false" />
+  </a>
+  <!-- Doorway only. The cockpit itself is a Google Apps Script web app that
+       only Nathan's Google account can open; this page holds no lead data. -->
+  <section class="card">
+    <h1>Lead cockpit</h1>
+    <p id="msg">Opening… Google will ask you to sign in if needed.</p>
+    <a class="btn" id="go" href="#">Open the cockpit</a>
+  </section>
+  <script>
+    (function () {
+      'use strict';
+      // Apps Script web app deployed with "Who has access: Only myself".
+      const COCKPIT_URL = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';
+      const ok = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(COCKPIT_URL);
+      const go = document.getElementById('go');
+      if (!ok) {
+        document.getElementById('msg').textContent = 'Not connected yet.';
+        go.hidden = true;
+        return;
+      }
+      go.href = COCKPIT_URL;
+      location.replace(COCKPIT_URL);
+    })();
+    // Hand-drawn title wiggle, 500 ms ping-pong like the main site
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const frames = document.querySelectorAll('.title-link > .logo-frame');
+      let i = 0, dir = 1;
+      setInterval(() => {
+        if (i + dir < 0 || i + dir >= frames.length) dir = -dir;
+        frames[i].classList.remove('current'); i += dir; frames[i].classList.add('current');
+      }, 500);
+    })();
+  </script>
+</body>
+</html>
