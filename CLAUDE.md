@@ -240,9 +240,10 @@ SVG icon now. If the drawing is redone, upload a new `n` and rerun the script.
 
 ## Sidebar
 
-Links: 35mm Film (`#film`), Super 8 (`#super8`) and About (`#about`, added
-2026-12-20; for now `<main id="about">` only says "About page coming soon."
-until the page is written; see the About page notes on the sprint board).
+Links, in order: About (`#about`, added 2026-12-20, moved to the top the
+same day at the owner's request; for now `<main id="about">` only says "About page coming soon."
+until the page is written; see the About page notes on the sprint board),
+35mm Film (`#film`) and Super 8 (`#super8`).
 The first link said
 just "Film" until 2026-11-11, renamed because Super 8 is film too (briefly
 "Film Photos", then the owner chose "35mm Film" the same day; everything on
