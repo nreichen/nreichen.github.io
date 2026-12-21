@@ -9,7 +9,7 @@ window.WRITINGS = [
 // A paper.md starts with a small header between two --- lines:
 //     ---
 //     title: The title
-//     date: 9 November 2020
+//     date: Dec 21, 2026
 //     ---
 // then the text. Markdown kept deliberately small:
 //   - a blank line starts a new paragraph (lines in between join up)
