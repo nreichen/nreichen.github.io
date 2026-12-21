@@ -552,4 +552,4 @@ anything and don't re-import from Drive over his edits.
   in that doc, Claude fixed the Bostrom quote (10¹⁶, checked against the
   paper), redid the Works Cited/Consulted in MLA, and made small grammar
   fixes without changing meaning. The QUESTION prompt line is left off the
-  site (his comment). Date shows "2026" (owner's choice, 2026-12-21).
+  site (his comment). Date shows "21 December 2026" (owner's choice, 2026-12-21).
