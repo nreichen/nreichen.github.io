@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- /ai page, in the spirit of Derek Sivers' sive.rs/ai: how AI is (and
+         isn't) used on this site. The words on this page are Nathan's own;
+         don't add or reword any. -->
+    <title>AI · nathan·reichen</title>
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <script>
+        // Same light/dark choice as the main site (saved by its moon button)
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (e) {}
+    </script>
+    <style>
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        /* Same colors and background pictures as the main site */
+        :root {
+            --logo-ink: #333;
+            --logo-cream: #F8F1EA;
+            --background-image: url('../images/background-light.jpg');
+            --background-color: white;
+            --text-color: var(--logo-ink);
+            --icon-shadow: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --background-image: url('../images/background-dark.jpg');
+                --background-color: #222;
+                --text-color: var(--logo-cream);
+                --icon-shadow: rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --background-image: url('../images/background-dark.jpg');
+            --background-color: #222;
+            --text-color: var(--logo-cream);
+            --icon-shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: var(--background-image) 35% center / cover no-repeat;
+        }
+
+        /* Drawings (title and heading): three frames stacked in one spot,
+           only the .current one shows */
+        .logo {
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 1px 2px var(--icon-shadow));
+        }
+
+        .logo-frame {
+            grid-area: 1 / 1;
+        }
+
+        .logo-frame:not(.current) {
+            visibility: hidden;
+        }
+
+        .logo img {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Title, linking home, in the same spot as on the main site */
+        .site-title {
+            margin: 20px 0 0;
+        }
+
+        .site-title img {
+            display: block;
+            height: 40px;
+            width: auto;
+            max-width: calc(100vw - 40px);
+            object-fit: contain;
+        }
+
+        main {
+            width: 100%;
+            max-width: 640px;
+            box-sizing: border-box;
+            padding: 64px 20px 60px;
+        }
+
+        .page-heading {
+            margin: 0 0 28px;
+            justify-items: start;
+            place-items: start;
+        }
+
+        .page-heading img {
+            display: block;
+            height: 48px;
+            width: auto;
+        }
+
+        main p {
+            margin: 0 0 1em;
+            font-size: 19px;
+            line-height: 1.55;
+            /* Keeps the text readable over the background picture */
+            text-shadow: 0 1px 2px var(--icon-shadow);
+        }
+    </style>
+</head>
+<body>
+    <h1 class="site-title">
+        <a href="../" class="logo" aria-label="nathan·reichen">
+            <img class="logo-frame current" src="../images/logos/title/site/1.png" alt="nathan·reichen" draggable="false">
+            <img class="logo-frame" src="../images/logos/title/site/2.png" alt="nathan·reichen" draggable="false">
+            <img class="logo-frame" src="../images/logos/title/site/3.png" alt="nathan·reichen" draggable="false">
+        </a>
+    </h1>
+
+    <main>
+        <h2 class="page-heading logo" aria-label="AI">
+            <img class="logo-frame current" src="../images/logos/headings/ai/1.png" alt="" draggable="false">
+            <img class="logo-frame" src="../images/logos/headings/ai/2.png" alt="" draggable="false">
+            <img class="logo-frame" src="../images/logos/headings/ai/3.png" alt="" draggable="false">
+        </h2>
+
+        <!-- Nathan's words, as he wrote them -->
+        <p>All writing is by myself on the website.</p>
+    </main>
+
+    <script>
+        // The drawings play 1 2 3 2 1 …, one step every half second, all on
+        // one clock, like the main site. Reduced motion holds frame 1.
+        const LOGO_FRAME_MS = 500;
+
+        function stepLogo(logo) {
+            const frames = logo.querySelectorAll(':scope > .logo-frame');
+            if (frames.length < 2) return;
+            let index = Array.prototype.findIndex.call(frames, function(frame) {
+                return frame.classList.contains('current');
+            });
+            let direction = Number(logo.dataset.direction) || 1;
+            if (index + direction < 0 || index + direction >= frames.length) {
+                direction = -direction;
+            }
+            frames[Math.max(index, 0)].classList.remove('current');
+            index = Math.max(index, 0) + direction;
+            frames[index].classList.add('current');
+            logo.dataset.direction = direction;
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const logos = document.querySelectorAll('.logo');
+            setInterval(function() {
+                logos.forEach(stepLogo);
+            }, LOGO_FRAME_MS);
+        }
+    </script>
+</body>
+</html>

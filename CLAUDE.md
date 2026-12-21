@@ -11,6 +11,16 @@
 The site is plain static HTML (`index.html` + `images/`), no build step. `.nojekyll`
 is present, so GitHub serves the files as-is rather than running Jekyll.
 
+## All writing is the owner's
+
+Every piece of prose on the site (pages, blurbs, About, blog posts, the
+/ai page) is written by the owner himself (owner's rule, 2026-12-21; the
+/ai page says so). Claude builds pages and puts his words in exactly as
+given; it never drafts, rewrites or pads site text. If a page needs words
+he hasn't written, leave a clear placeholder and ask him. Small interface
+labels Claude added earlier ("… coming soon." lines, alt text) are the
+exception he should know about; ask before adding new ones.
+
 ## Workflow
 
 Commit and push directly to `main` (owner's preference since 2026-11-06) — no
@@ -479,3 +489,16 @@ source lives outside this public repo (owner's project files and Drive), since
 it can send email and edit his lead tracker. `noindex` and `no-referrer` are
 set, and nothing on the main site links to it. Never commit lead data or a
 copy of the script here.
+
+## /ai page (`ai/`)
+
+`ai/index.html`, live at nathanreichen.com/ai (added 2026-12-21, owner's
+request), in the spirit of Derek Sivers' sive.rs/ai: how AI is and isn't
+used on the site, so the blog (next) can link to it. Same background,
+light/dark (reads the main site's saved `theme`), font and drawn title
+(home link) as the main site, plus a heading "AI" drawn in the hand
+alphabet (`images/logos/headings/ai/`, made with `tools/drawn_words.py
+--into headings "AI" ai`). The drawings step together on one clock like
+the main site. The body is only the owner's words, verbatim: "All writing
+is by myself on the website." Not in the sidebar (owner didn't ask); the
+blog will link to it.

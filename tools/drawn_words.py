@@ -2,12 +2,15 @@
 
 Usage: python3 tools/drawn_words.py "35mm Film" film "Super 8" super8
                        (pairs of TEXT NAME; needs numpy and Pillow)
+       python3 tools/drawn_words.py --into headings "AI" ai
+                       (page headings go in images/logos/headings/)
 
 Uses the alphabet in tools/hand-alphabet/ (a copy of "Nathan Hand Alphabet"
 from Nathan's Drive, Film folder). Its compose.py sets each word and gives
 3 drawings ("frames") of it, the same 1 2 3 idea as the title, menu and moon.
 
-Writes images/logos/sidebar/NAME/1.png, 2.png, 3.png from the repo root.
+Writes images/logos/sidebar/NAME/1.png (or images/logos/DIR/NAME/ with
+--into DIR), 2.png, 3.png from the repo root.
 Every word is cut from the same band of the alphabet's canvas (top of the
 capitals to the bottom of the tails) and scaled the same way, so all the
 labels have letters of one size on one baseline. Width is trimmed to the
@@ -23,7 +26,11 @@ OUT_HEIGHT = 108      # 3x the 36px the sidebar shows
 
 repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 root = os.path.join(repo, 'tools', 'hand-alphabet')
-pairs = sys.argv[1:]
+args = sys.argv[1:]
+into = 'sidebar'
+if args[:1] == ['--into']:
+    into, args = args[1], args[2:]
+pairs = args
 sys.path.insert(0, root)
 from compose import compose  # noqa: E402  (from the alphabet folder)
 
@@ -32,7 +39,7 @@ for text, name in zip(pairs[::2], pairs[1::2]):
     boxes = [f.getchannel('A').getbbox() for f in frames]
     left = min(b[0] for b in boxes) - 4
     right = max(b[2] for b in boxes) + 4
-    out = os.path.join(repo, 'images', 'logos', 'sidebar', name)
+    out = os.path.join(repo, 'images', 'logos', into, name)
     os.makedirs(out, exist_ok=True)
     scale = OUT_HEIGHT / (BAND[1] - BAND[0])
     for k, f in enumerate(frames, 1):
