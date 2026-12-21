@@ -517,10 +517,11 @@ separate page rather than a `#hash` section.
 
 Pieces come from the owner's **Writing Samples** folder in his Drive
 (nathanreichen@gmail.com, under Career). Put his text in exactly as
-written: keep his header block, title, citations and works cited; fix
-plain typos only and record each one here. The list entry is the piece's
-own title plus a class · school · term line, no blurb unless he writes
-one. Book and journal titles are italic, so the paper pages also load
+written: keep his title, citations and works cited; fix plain typos only
+and record each one here. Show only the date, no class, professor or
+school (owner's request, 2026-12-21): the list entry is the piece's own
+title and date, and the page's header block is just the date. No blurb
+unless he writes one. Book and journal titles are italic, so the paper pages also load
 `fonts/instrument-sans-latin-400-italic.woff2` (same @fontsource package
 as the regular weight).
 
