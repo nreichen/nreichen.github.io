@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Writings: a list of Nathan's pieces, each on its own page under
-         writings/. Titles and class lines come from the papers themselves;
-         don't add or reword any prose (see CLAUDE.md). -->
+         writings/. The list is writings.js; titles and dates come from each
+         piece's paper.md. Don't add or reword any prose (see CLAUDE.md). -->
     <title>Writings · nathan·reichen</title>
     <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -172,16 +172,15 @@
             <img class="logo-frame" src="../images/logos/headings/writings/3.png" alt="" draggable="false">
         </h2>
 
-        <!-- Newest first. Each entry: the piece's own title, then its date
-             (owner: date only, no class or school). -->
-        <ul class="writing-list">
-            <li>
-                <a href="scope-insensitivity/">Scope Insensitivity &amp; Existential Risk</a>
-                <span class="writing-meta">9 November 2020</span>
-            </li>
-        </ul>
+        <!-- Filled from writings.js: each piece's title and date come from
+             its paper.md -->
+        <ul id="writingList" class="writing-list"></ul>
     </main>
 
+    <script src="writings.js"></script>
+    <script>
+        showWritingList();
+    </script>
     <script>
         // The drawings play 1 2 3 2 1 …, one step every half second, all on
         // one clock, like the main site. Reduced motion holds frame 1.

@@ -508,22 +508,39 @@ blog will link to it.
 ## Writings (`writings/`)
 
 `writings/index.html` lists Nathan's pieces (added 2026-12-21, owner's
-request); each piece is its own page in `writings/<slug>/index.html`. Same
-background, light/dark, font, drawn title (home link) and one-clock
-drawings as /ai. The heading is "Writings" in the hand alphabet
-(`images/logos/headings/writings/`); the sidebar link is the same word
-(`images/logos/sidebar/writings/`), last in the sidebar, and goes to the
-separate page rather than a `#hash` section.
+request); each piece is a folder `writings/<slug>/` holding **`paper.md`**
+(the text, in Markdown) and `index.html` (the page that shows it, the same
+copy in every folder). Same background, light/dark, font, drawn title (home
+link) and one-clock drawings as /ai. The heading is "Writings" in the hand
+alphabet (`images/logos/headings/writings/`); the sidebar link is the same
+word (`images/logos/sidebar/writings/`), last in the sidebar, and goes to
+the separate page rather than a `#hash` section.
+
+**Markdown so the owner can edit on GitHub** (owner's choice, 2026-12-21).
+He edits `paper.md` in github.com's editor and commits; no build step.
+`writings/writings.js` holds the list (`window.WRITINGS`, folder names,
+newest first) and a small renderer that both pages call: `showWritingList()`
+fetches each piece's `paper.md` for the list's title and date, and
+`showPaper()` fills `<article id="paper">` from the `paper.md` beside it.
+`paper.md` starts with a header (`title:` and `date:` between `---`
+lines), then the text. Supported Markdown, kept small on purpose: blank
+line = new paragraph, `## Heading`, `*italic*`. A heading named Works
+Cited, Works Consulted, Sources, References or Bibliography starts the
+sources list (smaller, hanging indent). Nothing else (no bold, links or
+lists); extend the renderer if the owner needs more. To add a piece: new
+folder with a copy of an existing piece's `index.html` and a new
+`paper.md`, then add the folder name to `WRITINGS`.
 
 Pieces come from the owner's **Writing Samples** folder in his Drive
 (nathanreichen@gmail.com, under Career). Put his text in exactly as
 written: keep his title, citations and works cited; fix plain typos only
 and record each one here. Show only the date, no class, professor or
-school (owner's request, 2026-12-21): the list entry is the piece's own
-title and date, and the page's header block is just the date. No blurb
-unless he writes one. Book and journal titles are italic, so the paper pages also load
+school (owner's request, 2026-12-21). No blurb unless he writes one. Book
+and journal titles are italic, so the piece pages also load
 `fonts/instrument-sans-latin-400-italic.woff2` (same @fontsource package
-as the regular weight).
+as the regular weight). Once a piece is on the site, `paper.md` is the
+master copy: the owner may edit it directly, so read it before changing
+anything and don't re-import from Drive over his edits.
 
 - **Scope Insensitivity & Existential Risk** (`scope-insensitivity/`),
   PHIL 250, Fall 2020. Typo fixes: "abstract, topics" → "abstract topics";
