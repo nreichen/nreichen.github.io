@@ -525,8 +525,8 @@ He edits `paper.md` in github.com's editor and commits; no build step.
 newest first) and a small renderer that both pages call: `showWritingList()`
 fetches each piece's `paper.md` for the list's title and date, and
 `showPaper()` fills `<article id="paper">` from the `paper.md` beside it.
-`paper.md` starts with a header (`title:` and `date:` between `---`
-lines), then the text. Supported Markdown, kept small on purpose: blank
+`paper.md` starts with a header (`title:`, `date:` and optional
+`edited:` between `---` lines; dates written like "Nov 9, 2020"), then the text. Supported Markdown, kept small on purpose: blank
 line = new paragraph, `## Heading`, `*italic*`. A heading named Works
 Cited, Works Consulted, Sources, References or Bibliography starts the
 sources list (smaller, hanging indent). Nothing else (no bold, links or
@@ -552,4 +552,6 @@ anything and don't re-import from Drive over his edits.
   in that doc, Claude fixed the Bostrom quote (10¹⁶, checked against the
   paper), redid the Works Cited/Consulted in MLA, and made small grammar
   fixes without changing meaning. The QUESTION prompt line is left off the
-  site (his comment). Date shows "Dec 21, 2026" (owner's choice, 2026-12-21).
+  site (his comment). Dated "Nov 9, 2020" (when written) with `edited: Dec 21, 2026`;
+  the list shows only the original date, the paper page shows
+  "Nov 9, 2020 · Edited Dec 21, 2026" (owner's choice, 2026-12-21).

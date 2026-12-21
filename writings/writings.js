@@ -9,7 +9,8 @@ window.WRITINGS = [
 // A paper.md starts with a small header between two --- lines:
 //     ---
 //     title: The title
-//     date: Dec 21, 2026
+//     date: Nov 9, 2020
+//     edited: Dec 21, 2026      (optional; shown on the piece's page only)
 //     ---
 // then the text. Markdown kept deliberately small:
 //   - a blank line starts a new paragraph (lines in between join up)
@@ -74,7 +75,10 @@ window.WRITINGS = [
         load('paper.md').then(function(paper) {
             document.title = (paper.meta.title || '') + ' · nathan·reichen';
             article.innerHTML =
-                (paper.meta.date ? '<p class="paper-date">' + escapeHtml(paper.meta.date) + '</p>' : '') +
+                (paper.meta.date || paper.meta.edited ? '<p class="paper-date">' +
+                    [paper.meta.date ? escapeHtml(paper.meta.date) : '',
+                     paper.meta.edited ? 'Edited ' + escapeHtml(paper.meta.edited) : '']
+                        .filter(Boolean).join(' · ') + '</p>' : '') +
                 (paper.meta.title ? '<h1>' + inline(paper.meta.title) + '</h1>' : '') +
                 paper.html;
         }).catch(function(error) {
