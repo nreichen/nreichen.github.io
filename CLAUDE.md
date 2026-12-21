@@ -543,8 +543,10 @@ master copy: the owner may edit it directly, so read it before changing
 anything and don't re-import from Drive over his edits.
 
 - **Scope Insensitivity & Existential Risk** (`scope-insensitivity/`),
-  PHIL 250, Fall 2020. Typo fixes: "abstract, topics" → "abstract topics";
-  "Measuring Non Use Damages" → "Nonuse" (matches his works cited);
-  "(Desvouges et al.)" → "(Desvousges et al.)"; "humans go exist" →
-  "humans go extinct"; "Factfullness" → "Factfulness". Left as written:
-  "utilitarianism standpoint", "take prevalence".
+  PHIL 250, Fall 2020. Replaced 2026-12-21 with the owner's own revision
+  from his Drive doc "02 - PHIL 250 Paper, Scope Insensitivity and
+  Existential Risk (2020)" (he rewrote parts himself). On his explicit asks
+  in that doc, Claude fixed the Bostrom quote (10¹⁶, checked against the
+  paper), redid the Works Cited/Consulted in MLA, and made small grammar
+  fixes without changing meaning. The QUESTION prompt line is left off the
+  site (his comment). Date shows "2026" (owner's choice, 2026-12-21).
