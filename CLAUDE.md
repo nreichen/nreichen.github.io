@@ -504,3 +504,29 @@ the coding and deployment of this website, but all writing is entirely my
 own, written without the use of AI." then, as its own paragraph, "We write so
 we know what we think." Not in the sidebar (owner didn't ask); the
 blog will link to it.
+
+## Writings (`writings/`)
+
+`writings/index.html` lists Nathan's pieces (added 2026-12-21, owner's
+request); each piece is its own page in `writings/<slug>/index.html`. Same
+background, light/dark, font, drawn title (home link) and one-clock
+drawings as /ai. The heading is "Writings" in the hand alphabet
+(`images/logos/headings/writings/`); the sidebar link is the same word
+(`images/logos/sidebar/writings/`), last in the sidebar, and goes to the
+separate page rather than a `#hash` section.
+
+Pieces come from the owner's **Writing Samples** folder in his Drive
+(nathanreichen@gmail.com, under Career). Put his text in exactly as
+written: keep his header block, title, citations and works cited; fix
+plain typos only and record each one here. The list entry is the piece's
+own title plus a class · school · term line, no blurb unless he writes
+one. Book and journal titles are italic, so the paper pages also load
+`fonts/instrument-sans-latin-400-italic.woff2` (same @fontsource package
+as the regular weight).
+
+- **Scope Insensitivity & Existential Risk** (`scope-insensitivity/`),
+  PHIL 250, Fall 2020. Typo fixes: "abstract, topics" → "abstract topics";
+  "Measuring Non Use Damages" → "Nonuse" (matches his works cited);
+  "(Desvouges et al.)" → "(Desvousges et al.)"; "humans go exist" →
+  "humans go extinct"; "Factfullness" → "Factfulness". Left as written:
+  "utilitarianism standpoint", "take prevalence".

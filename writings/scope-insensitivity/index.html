@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Nathan's PHIL 250 paper (University of Michigan, November 2020),
+         from his Writing Samples folder in Drive. His words as written:
+         only plain typos were fixed (see the list in CLAUDE.md, Writings).
+         Don't add or reword any prose. -->
+    <title>Scope Insensitivity &amp; Existential Risk · nathan·reichen</title>
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <script>
+        // Same light/dark choice as the main site (saved by its moon button)
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (e) {}
+    </script>
+    <style>
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('../../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        /* Italic, for book and journal titles (same font package) */
+        @font-face {
+            font-family: 'Instrument Sans';
+            src: url('../../fonts/instrument-sans-latin-400-italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        /* Same colors and background pictures as the main site */
+        :root {
+            --logo-ink: #333;
+            --logo-cream: #F8F1EA;
+            --background-image: url('../../images/background-light.jpg');
+            --background-color: white;
+            --text-color: var(--logo-ink);
+            --icon-shadow: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --background-image: url('../../images/background-dark.jpg');
+                --background-color: #222;
+                --text-color: var(--logo-cream);
+                --icon-shadow: rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --background-image: url('../../images/background-dark.jpg');
+            --background-color: #222;
+            --text-color: var(--logo-cream);
+            --icon-shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: var(--background-image) 35% center / cover no-repeat;
+        }
+
+        /* Drawings (title and heading): three frames stacked in one spot,
+           only the .current one shows */
+        .logo {
+            display: grid;
+            place-items: center;
+            filter: drop-shadow(0 1px 2px var(--icon-shadow));
+        }
+
+        .logo-frame {
+            grid-area: 1 / 1;
+        }
+
+        .logo-frame:not(.current) {
+            visibility: hidden;
+        }
+
+        .logo img {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .site-title {
+            margin: 20px 0 0;
+        }
+
+        .site-title img {
+            display: block;
+            height: 40px;
+            width: auto;
+            max-width: calc(100vw - 40px);
+            object-fit: contain;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            box-sizing: border-box;
+            padding: 64px 20px 60px;
+        }
+
+        .page-heading {
+            display: grid;
+            margin: 0 0 28px;
+            place-items: start;
+        }
+
+        .page-heading img {
+            display: block;
+            height: 48px;
+            width: auto;
+        }
+
+        /* The heading drawing links back to the Writings list */
+        .page-heading a {
+            display: grid;
+        }
+
+        .page-heading img {
+            height: 36px;
+        }
+
+        article {
+            font-size: 19px;
+            line-height: 1.6;
+            /* Keeps the text readable over the background picture */
+            text-shadow: 0 1px 2px var(--icon-shadow);
+        }
+
+        /* The paper's own header block (name, professor, class, date) */
+        .paper-header {
+            margin: 0 0 28px;
+            font-size: 15px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+
+        .paper-header p {
+            margin: 0;
+        }
+
+        article h1 {
+            margin: 0 0 20px;
+            font-size: 30px;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        article h2 {
+            margin: 40px 0 12px;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        article p {
+            margin: 0 0 1em;
+        }
+
+        .paper-question {
+            margin-bottom: 1.6em;
+            font-size: 17px;
+            opacity: 0.85;
+        }
+
+        blockquote {
+            margin: 0 0 1em;
+            padding-left: 18px;
+            border-left: 2px solid currentColor;
+        }
+
+        .sources p {
+            font-size: 15px;
+            line-height: 1.5;
+            padding-left: 24px;
+            text-indent: -24px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="site-title">
+        <a href="../../" class="logo" aria-label="nathan·reichen">
+            <img class="logo-frame current" src="../../images/logos/title/site/1.png" alt="nathan·reichen" draggable="false">
+            <img class="logo-frame" src="../../images/logos/title/site/2.png" alt="nathan·reichen" draggable="false">
+            <img class="logo-frame" src="../../images/logos/title/site/3.png" alt="nathan·reichen" draggable="false">
+        </a>
+    </h1>
+
+    <main>
+        <div class="page-heading">
+            <a href="../" class="logo" aria-label="Writings">
+                <img class="logo-frame current" src="../../images/logos/headings/writings/1.png" alt="" draggable="false">
+                <img class="logo-frame" src="../../images/logos/headings/writings/2.png" alt="" draggable="false">
+                <img class="logo-frame" src="../../images/logos/headings/writings/3.png" alt="" draggable="false">
+            </a>
+        </div>
+
+        <!-- Nathan's words, as he wrote them -->
+        <article>
+            <div class="paper-header">
+                <p>Nathan Reichenbach</p>
+                <p>Professor Manley</p>
+                <p>PHIL 250: Changing The World</p>
+                <p>9 November 2020</p>
+            </div>
+
+            <h1>Scope Insensitivity &amp; Existential Risk</h1>
+
+            <p class="paper-question">QUESTION - How should we overcome scope insensitivity to appropriately care about existential risk?  How should we use existential risk to frame the way we think about whether we should focus on mitigating future suffering or present suffering?</p>
+
+            <p>Conventional wisdom has it that we make most of our decisions based on how we feel in any given instant, which includes how we act in moral situations.  But this is not necessarily a bad thing — in fact, feelings allow us to make fast decisions, which save us time and energy.  However, the downfall of relying on our feelings to assess situations is that feelings don’t scale up to making decisions that involve large numbers.  In other words, after a certain point, our reaction to large numbers reaches a ceiling.  Our inability to scale up our feelings to larger numbers is a phenomenon referred to as scope insensitivity.  This can be routinely observed in many aspects of our behavior, especially when it comes to how we think about abstract topics such as existential risk.  It is for this reason that as we think about the future of our species, it is essential that we keep in mind scope insensitivity.  A failure to do so would ensure an improper evaluation of existential risk.  Through this, we can think more clearly about whether we should devote more resources to mitigating the suffering of living people, or the suffering of future generations.</p>
+
+            <p>One textbook example of scope insensitivity is demonstrated in “Measuring Nonuse Damages Using Contingent Valuation” by Desvousges et al., in which a group of subjects are asked the price they would pay to save 2,000 / 20,000 / 200,000 migrating birds from drowning in uncovered oil ponds.  To each of these options, the groups respectively answer $80, $78, and $88 (Desvousges et al.).  Simply put, our intuition is unreliable when it comes to assessing moral situations involving numbers bigger than 1,000.  Similarly, this experiment speaks to our default tendency to act upon our initial feeling upon seeing a statistic, which doesn’t actually represent the scope of a situation.  This flaw in our reasoning is especially worrisome when the problem we are assessing is how we should think about existential risk as a species.</p>
+
+            <p>Before assessing how we should act regarding existential risk, first, we must attempt to wrap our heads around the scope of this situation.  In his paper on existential risk, Nick Bostrom attempts to assess how many lives would be lost if an existential catastrophe were to occur as he writes, “the expected loss of an existential catastrophe is greater than the value of human lives. This implies that the expected value of reducing existential risk by a mere <em>one millionth of one percentage point</em> is at least a hundred times the value of a million human lives” (Bostrom).  In other words, Bostrom’s point is that the potential value of human flourishing and wellbeing in the future is incomprehensibly large.  I would wager here that people’s reactions don’t scale with this number, which is an important consideration.  Instead, in order to realize the scope of the future that confronts us, we must strive to use our imagination to picture the possible extremes of the future — one in which humans go extinct, and a future in which human lives flourish.  Only then can we begin to think about how much we should care about the long-term future of humanity.</p>
+
+            <p>The philosopher Derek Parfit explores three possibilities of potential future worlds as he writes, “I believe that if we destroy mankind, as we now can, this outcome will be much worse than most people think. Compare three outcomes: (1) Peace. (2) A nuclear war that kills 99% of the world's existing population. (3) A nuclear war that kills 100%. (2) would be worse than (1), and (3) would be worse than (2). Which is the greater of these two differences? Most people believe that the greater difference is between (1) and (2). I believe that the difference between (2) and (3) is very much greater.” (Parfit).  Parfit’s reasoning for this is that the Earth should remain habitable for at least a billion years, so if we compare the possible future history to a whole day, we may have only lived through a fraction of a second.  Therefore, if we let ourselves destroy civilization, from a utilitarianism standpoint, the destruction of the future would destroy the vast amount of future flourishing and well-being humans would have experienced.</p>
+
+            <p>Of course, I agree with Parfit that the world of peace and well-being is the preferable choice out of the three worlds.  However, imagine there is a fourth option in which there only exists infinite human suffering.  Which world is worse, the world where there is infinite suffering or the world where humans are extinct?  Personally, from a utilitarian viewpoint of maximizing well-being and minimizing suffering it makes sense to opt for the world where humans are extinct over the one where all humans suffer endlessly, because the net suffering in the first world is infinite, while the net suffering is zero in the world where humans are extinct.  Here, many readers would probably object that such a world of endless suffering is impossible, thus it isn’t useful to provoke such a thought experiment.  To that I would say two things.  First, a world akin to endless suffering is very much possible.  For example, a future world in which a malicious person is the first to control an extremely powerful technology giving that person the ability to have people experience suffering.  Second, this thought experiment is valuable in that, on the level of the individual, it establishes that people would rather choose nonexistence over a life full of suffering.  I’m confident that all people will agree that this is a reasonable conclusion to make, and if not, I would argue that they’re not fully grasping what it would be like to live in a world in which there is infinite suffering for all humans.  Furthermore, making judgements on whether lives aren’t worth living is something we routinely do in society today, as practices of administering euthanasia to suffering animals and occasionally humans is becoming more acceptable.</p>
+
+            <p>This line of reasoning leads to a query: how can we turn a blind eye to the current lives that are filled with more suffering right now?  Since we would prefer people to not exist over living lives filled with suffering, we can therefore conclude that we must prioritize trying to mitigate the existing suffering in people's lives right now over mitigating the potential suffering of potential future lives.  This is for the very fact that current lives filled with suffering are lives that actually exist.  In other words, their suffering is real and is felt daily by living people, so it should therefore take prevalence over the suffering or well-being that could exist in the future.</p>
+
+            <p>This is not to say that we shouldn’t care about the future well-being of others.  In fact, I think making an effort to alleviate living people of their current suffering right now is transitively an act of longtermism. To put it another way, as we improve the well-being of living people today, we are also in turn benefitting future people, who will live lives with greater degrees of well-being due to the systems and technologies we improve upon today.  For instance, this can be observed as the increases in medicine and science continue to improve each year, preventing deaths that would have killed people only a few generations ago.  As Rosling summarizes this positive global trend in his book <em>Factfulness</em>, “...every country in the world has improved its life expectancy over the last 200 years.  In fact almost every country has improved by almost every measure” (Rosling).  This advancement not only benefits living people, but it also benefits future people who will live longer lives as a result of our present innovation.</p>
+
+            <p>However, this is not to say that future generations aren’t worth our consideration.  We still should have people thinking about mitigating existential risks because of the vast amounts of potential well-being that could be lost — this is where we need to look at Bostrom’s number and realize that our feelings can’t scale up to how vast the future well-being might actually be.  We should overcompensate in the effort we put into mitigating existential risk because initial feelings alone won’t sufficiently motivate us to take appropriate action.  But keeping scope insensitivity in mind, we should still prioritize mitigating present suffering in the world because it is true that we would prefer a world in which no one exists over a world in which there only exists suffering.  In turn, our present efforts to mitigate current suffering will ensure that there is less suffering in the lives of future people.</p>
+
+            <div class="sources">
+                <h2>Works Cited</h2>
+                <p>Bostrom, Nick. “Existential Risk Prevention as Global Priority.” <em>Global Policy</em>, vol. 4, no. 1, 2013, pp. 15–31., doi:10.1111/1758-5899.12002.</p>
+                <p>Desvousges, William, et al. “Measuring Nonuse Damages Using Contingent Valuation: An Experimental Evaluation of Accuracy.” 2010, doi:10.3768/rtipress.2009.bk.0001.1009.</p>
+                <p>Rosling, Hans, et al. <em>Factfulness</em>. Flammarion, 2019.</p>
+                <p>Parfit, Derek. <em>Reasons and Persons</em>. Clarendon Press, 1987.</p>
+
+                <h2>Works Consulted</h2>
+                <p>“Scope Insensitivity.” <em>LessWrong</em>, www.lesswrong.com/posts/2ftJ38y9SRBCBsCzy/scope-insensitivity.</p>
+                <p>Soares, Nate. “On Caring.” <em>Minding Our Way</em>, Minding Our Way, 15 Sept. 2015, mindingourway.com/on-caring/.</p>
+                <p>Todd, Benjamin. “Extinction Risk.” <em>80,000 Hours</em>, 23 Sept. 2020, 80000hours.org/articles/extinction-risk/.</p>
+            </div>
+        </article>
+    </main>
+    <script>
+        // The drawings play 1 2 3 2 1 …, one step every half second, all on
+        // one clock, like the main site. Reduced motion holds frame 1.
+        const LOGO_FRAME_MS = 500;
+
+        function stepLogo(logo) {
+            const frames = logo.querySelectorAll(':scope > .logo-frame');
+            if (frames.length < 2) return;
+            let index = Array.prototype.findIndex.call(frames, function(frame) {
+                return frame.classList.contains('current');
+            });
+            let direction = Number(logo.dataset.direction) || 1;
+            if (index + direction < 0 || index + direction >= frames.length) {
+                direction = -direction;
+            }
+            frames[Math.max(index, 0)].classList.remove('current');
+            index = Math.max(index, 0) + direction;
+            frames[index].classList.add('current');
+            logo.dataset.direction = direction;
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const logos = document.querySelectorAll('.logo');
+            setInterval(function() {
+                logos.forEach(stepLogo);
+            }, LOGO_FRAME_MS);
+        }
+    </script>
+</body>
+</html>
