@@ -500,7 +500,7 @@ light/dark (reads the main site's saved `theme`), font and drawn title
 alphabet (`images/logos/headings/ai/`, made with `tools/drawn_words.py
 --into headings "AI" ai`). The drawings step together on one clock like
 the main site. The body is only the owner's words, verbatim (2026-12-21): "AI was used in
-the coding and deployment of this website, but all writing on the website
-is my own, without the use of AI." then, as its own paragraph, "We write so
+the coding and deployment of this website, but all writing is entirely my
+own, written without the use of AI." then, as its own paragraph, "We write so
 we know what we think." Not in the sidebar (owner didn't ask); the
 blog will link to it.
