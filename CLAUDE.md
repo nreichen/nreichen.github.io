@@ -499,10 +499,13 @@ light/dark (reads the main site's saved `theme`), font and drawn title
 (home link) as the main site, plus a heading "AI" drawn in the hand
 alphabet (`images/logos/headings/ai/`, made with `tools/drawn_words.py
 --into headings "AI" ai`). The drawings step together on one clock like
-the main site. The body is only the owner's words, verbatim (2026-12-21): "AI was used in
-the coding and deployment of this website, but all writing is entirely my
-own, written without the use of AI." then, as its own paragraph, "We write so
-we know what we think." Not in the sidebar (owner didn't ask); the
+the main site. The body is only the owner's words, verbatim (updated 2026-12-21, his
+text): "AI was used in the coding and deployment of this website, but all
+writing is my own. Occasionally I'll use AI for minor grammatical edits,
+instructing it to preserve the actual meaning of the writing. I'll also use
+AI as a sparring thought partner to work through ideas." then, as its own
+paragraph, "We write so we know what we think. It's the effort of writing
+that makes it worthwhile." Not in the sidebar (owner didn't ask); the
 blog will link to it.
 
 ## Writings (`writings/`)
