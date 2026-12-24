@@ -314,7 +314,8 @@
             opacity: 1;
         }
 
-        /* A RETO 3D shot's three stills, stacked; bounced like the drawings */
+        /* The stills of a RETO 3D shot (or four-frame scan), stacked;
+           bounced like the drawings */
         .reto {
             height: 100%;
             grid-template: 100% / 100%;
@@ -725,7 +726,8 @@
             image.src = photo.src;
 
             if (photo.bounce) {
-                // A RETO 3D shot: its stills are a .logo like the drawings,
+                // A RETO 3D shot (3 stills) or a scan of four frames (4):
+                // the stills are a .logo like the drawings,
                 // so the one clock in drawings.js bounces them in time with
                 // the title. It starts once every still has loaded.
                 const stills = [image];

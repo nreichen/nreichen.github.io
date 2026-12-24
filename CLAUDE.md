@@ -450,6 +450,13 @@ sidebar aren't duplicated.
   stills from the RETO app's clip. Reduced motion holds the first still. The
   videos were removed from the site (originals are in Drive; the graded
   videos are in git at `feb064f`).
+- **The four-frame photos bounce too** (00010–00040, owner's yes on
+  2026-12-24). Each was one scan of four frames in a row; now it's four
+  stills with `bounce: 4`, stepping 1 2 3 4 3 2 on the same clock.
+  `tools/strip_frames.py` cuts them from the 3000px Drive scans, lines them
+  up on the main subject (the shop's roof, the bank, the boat, the rider),
+  crops to the shared area and evens out the brightness; the exact settings
+  are in its docstring. The old strips are in git at `f63a89e`.
 - **Every photo was graded** (owner's request, 2026-12-24): scanner haze,
   color casts and underexposure fixed one photo at a time, 128 of 195
   stills and 20 of 29 RETO shots changed (commit `2ed73b1`; the ungraded

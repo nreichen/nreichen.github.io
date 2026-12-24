@@ -13,14 +13,15 @@
 //
 // `bounce: 3` is a RETO 3D shot: three stills (00060.jpg, 00060-2.jpg,
 // 00060-3.jpg) that bounce 1 2 3 2 in time with the drawings. Make them from
-// the RETO app's clip with tools/reto_frames.py.
+// the RETO app's clip with tools/reto_frames.py. `bounce: 4` is the same with
+// four stills, cut from a scan of four frames with tools/strip_frames.py.
 //
 // Keep photos around 1600px on the long edge so the page loads quickly.
 window.PHOTOS = [
-    { src: 'images/photography/00010.jpg', season: 'Fall', year: 2025, location: 'Washington' },
-    { src: 'images/photography/00020.jpg', season: 'Fall', year: 2025, location: 'Seattle' },
-    { src: 'images/photography/00030.jpg', season: 'Fall', year: 2025, location: 'Seattle' },
-    { src: 'images/photography/00040.jpg', season: 'Fall', year: 2025, location: 'Seattle' },
+    { src: 'images/photography/00010.jpg', bounce: 4, season: 'Fall', year: 2025, location: 'Washington' },
+    { src: 'images/photography/00020.jpg', bounce: 4, season: 'Fall', year: 2025, location: 'Seattle' },
+    { src: 'images/photography/00030.jpg', bounce: 4, season: 'Fall', year: 2025, location: 'Seattle' },
+    { src: 'images/photography/00040.jpg', bounce: 4, season: 'Fall', year: 2025, location: 'Seattle' },
     { src: 'images/photography/00050.jpg', season: 'Summer', year: 2024, location: 'Berlin' },
     { src: 'images/photography/00060.jpg', bounce: 3, season: 'Spring', year: 2024, location: 'Nepal' },
     { src: 'images/photography/00070.jpg', bounce: 3, season: 'Spring', year: 2024, location: 'Nepal' },
