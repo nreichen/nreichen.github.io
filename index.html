@@ -334,6 +334,19 @@
             text-align: center;
         }
 
+        /* About page picture, kept small on purpose */
+        .portrait {
+            width: 120px;
+            margin: 0 auto 24px;
+        }
+
+        .portrait img {
+            display: block;
+            width: 120px;
+            height: auto;
+            aspect-ratio: 360 / 556;  /* the files are 3x this size */
+        }
+
         /* Super 8 page: one YouTube project per row, centered, each with a
            title, a paragraph and a link to watch it on YouTube */
         .video-page {
@@ -458,6 +471,13 @@
 
     <!-- About page, shown when the URL ends in #about (to be written) -->
     <main id="about" class="video-page" hidden>
+        <!-- Nathan's RETO 3D shot: its three frames bounce 1 2 3 2 1 … on the
+             same clock as the drawings, so it moves in time with the title -->
+        <div class="portrait logo">
+            <img class="logo-frame current" src="images/about/portrait-1.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
+            <img class="logo-frame" src="images/about/portrait-2.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
+            <img class="logo-frame" src="images/about/portrait-3.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
+        </div>
         <p class="gallery-empty">About page coming soon.</p>
     </main>
 
@@ -658,6 +678,10 @@
             photoGridElement.addEventListener(type, function(event) {
                 if (event.target.closest('.photo')) event.preventDefault();
             });
+        });
+
+        document.querySelector('.portrait').addEventListener('contextmenu', function(event) {
+            event.preventDefault();
         });
 
         function showNextBatch() {

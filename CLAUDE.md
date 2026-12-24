@@ -288,6 +288,19 @@ else (no hash, `#`,
 `#film`, the old `#photography`, typos) shows Film. The title also goes home
 (see Logos).
 
+## About page picture
+
+`<main id="about">` has a small bouncing RETO 3D portrait of the owner
+above the "coming soon" line (added 2026-12-24, his request; **keep it
+small**, "I don't want to be egocentric": 120px wide). It isn't a GIF: a GIF
+runs on its own timer and would drift from the drawings. It's a `.logo`
+holding the shot's three frames (`images/about/portrait-1..3.jpg`, 360×556,
+~20 KB each), so it steps on the same 500 ms clock as the title. The frames
+came from the RETO app's MP4 he uploaded (three stills looped 1 2 3 2 at
+0.25s each), with 12px trimmed off the bottom because two of them showed a
+black film edge there. They load only when About is opened, and right-click
+saving is off like the gallery. The `alt` is his title, "nathan·reichen".
+
 ## Film page (photo gallery)
 
 Lives inside `index.html` as `<main id="film">`, shown at the bare address
