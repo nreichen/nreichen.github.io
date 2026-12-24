@@ -321,6 +321,10 @@
             grid-template: 100% / 100%;
         }
 
+        .photo .reto img {
+            object-fit: cover;  /* never stretched, whatever its shape */
+        }
+
         .photo figcaption {
             position: absolute;
             left: 0;
@@ -723,7 +727,10 @@
                 console.warn('Could not load photo:', photo.src);
                 figure.remove();
             });
-            image.src = photo.src;
+            // A bouncing shot asks for its first still by a different address
+            // than the single picture it may have replaced, so a browser that
+            // saved the old one doesn't mix the two
+            image.src = photo.src + (photo.bounce ? '?bounce=' + photo.bounce : '');
 
             if (photo.bounce) {
                 // A RETO 3D shot (3 stills) or a scan of four frames (4):

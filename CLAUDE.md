@@ -457,6 +457,9 @@ sidebar aren't duplicated.
   up on the main subject (the shop's roof, the bank, the boat, the rider),
   crops to the shared area and evens out the brightness; the exact settings
   are in its docstring. The old strips are in git at `f63a89e`.
+  A bouncing shot's first still is asked for as `NAME.jpg?bounce=N`: phones
+  that had the old picture saved under the same name showed it as frame 1 and
+  stretched the others to its shape (the owner caught it on the cyclists).
 - **Every photo was graded** (owner's request, 2026-12-24): scanner haze,
   color casts and underexposure fixed one photo at a time, 128 of 195
   stills and 20 of 29 RETO shots changed (commit `2ed73b1`; the ungraded
