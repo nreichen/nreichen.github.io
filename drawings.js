@@ -174,6 +174,14 @@
                 drawn.appendChild(drawWord(word, random, loaded.letters, loaded.sheets, pixelHeight));
             });
 
+            // The whole text's width on one line, in ems, for CSS that wants
+            // it to fit on one (the photo captions)
+            const gap = (SPACE - 2 * SIDE) / BAND_HEIGHT;
+            const width = Array.from(drawn.children).reduce(function(total, word) {
+                return total + parseFloat(word.firstChild.style.width);
+            }, gap * (drawn.children.length - 1));
+            drawn.style.setProperty('--line-width', width.toFixed(3));
+
             // Shrink the text if its longest word is wider than the space
             const widest = Math.max.apply(null, Array.from(drawn.children, function(word) {
                 return word.scrollWidth;

@@ -335,9 +335,22 @@
             pointer-events: none;
         }
 
-        /* Captions are written in Nathan's hand alphabet (drawings.js) */
+        /* Captions are written in Nathan's hand alphabet (drawings.js),
+           always on one line: smaller when the photo is too narrow. (100cqi
+           is the room for the caption, --line-width its length in ems.) */
+        .photo figcaption {
+            container-type: inline-size;
+        }
+
         .photo figcaption .drawn {
-            font-size: 14px;
+            flex-wrap: nowrap;
+            font-size: min(14px, calc(99cqi / var(--line-width)));
+        }
+
+        @media (max-width: 700px) {
+            .photo figcaption {
+                padding: 16px 7px 6px;
+            }
         }
 
         /* Hover is on the photo itself (.photo-frame), not its square cell,

@@ -241,8 +241,11 @@ Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
 `letters.json`), made by `tools/alphabet_sheets.py` from
 `tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
 owner's requests, 2026-12-24): **Super 8 titles** (24px; 36px until he asked for "smaller too" the same
-day) and **photo captions** (14px everywhere, down from 32px, "way too
-big", by way of 16px, which looks the size of the old typed ones. Each is drawn
+day) and **photo captions** (at most 14px, down from 32px, "way too big", and
+always on **one line** (his request): on a photo too narrow for that the
+text shrinks to fit, about 8px on a vertical photo on a phone. `drawText()`
+sets `--line-width`, the text's length in ems, and the CSS divides the
+caption's width by it, so it stays right when a phone is turned. Each is drawn
 the first time it's hovered, tapped or focused, since there are 200+). The
 Writings list was handwritten for a few hours the same day; he changed his
 mind, so its titles and dates are typed again.
