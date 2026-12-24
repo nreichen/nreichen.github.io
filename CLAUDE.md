@@ -240,9 +240,9 @@ and the Writings pages (/ai still has its own copy of the clock):
 Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
 `letters.json`), made by `tools/alphabet_sheets.py` from
 `tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
-owner's requests, 2026-12-24): **Super 8 titles** (36px, 32px on phones)
-and **photo captions** (16px everywhere, which looks the same size as the
-14px typed captions before it; he found 32px "way too big". Each is drawn
+owner's requests, 2026-12-24): **Super 8 titles** (24px; 36px until he asked for "smaller too" the same
+day) and **photo captions** (14px everywhere, down from 32px, "way too
+big", by way of 16px, which looks the size of the old typed ones. Each is drawn
 the first time it's hovered, tapped or focused, since there are 200+). The
 Writings list was handwritten for a few hours the same day; he changed his
 mind, so its titles and dates are typed again.
@@ -412,7 +412,7 @@ sidebar aren't duplicated.
 - Site copies are made from the Drive originals: EXIF rotation baked in
   (00780–00810 were stored sideways with a rotate flag), long edge 1600px,
   progressive JPEG quality 80, metadata stripped (~330 KB each) **except
-  the colour profile**: some 3D-camera stills are Display P3 (29 were; 6
+  the colour profile**: some 3D-camera stills are Display P3 (29 were; 4
   remain on the site, by today's numbers: 00130, 00210, 00270, 00390) and must
   keep their ICC profile, or browsers read them as sRGB and they look ~13%
   less saturated (fixed 2026-11-09; they had been stripped). Files
