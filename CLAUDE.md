@@ -92,7 +92,15 @@ dark values appear twice: once for the device setting, once for the toggle):
 |---|---|---|
 | Picture | `images/background-light.jpg` | `images/background-dark.jpg` |
 | Text (Super 8 page etc.) | `#333`, the logos' dark outline (`--logo-ink`) | `#F8F1EA`, the logos' cream fill (`--logo-cream`) |
-| Color while the picture loads | white | `#222` |
+| Color while the picture loads | white | `#0f0f0f` |
+
+**Quieter pictures** (owner's request, 2026-12-24: closer to black and
+white, mountain "less eye grabbing"; he picked A, the mildest of three
+strengths). Both files were squeezed toward near-black / near-white: dark =
+`8 + (v - mean*0.55) * 0.50`, light = `238 + (v - 215) * 0.45` per pixel.
+To try another strength, start from the originals, not these files
+(`git show 6ab3f82:images/background-dark.jpg`, same for light). B was
+base 10 / 245 with contrast 0.28 / 0.26; C was 11 / 249 with 0.13.
 
 The picture covers the whole window behind every page, fixed in place while
 scrolling (a `position: fixed` layer on `body::before`, since iOS ignores
