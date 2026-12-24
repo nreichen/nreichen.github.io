@@ -15,6 +15,10 @@
 //             and was uploaded without black bars on the sides
 window.SUPER8 = [
     {
+        youtube: 'https://youtu.be/0wWNfqaJPnk',
+        title: "Seattle Summer '25 on Super 8",
+    },
+    {
         youtube: 'https://youtu.be/oFkHPYYVwRY',
         title: 'Crete, Greece on Super 8',
         // season/year/location and blurb to come

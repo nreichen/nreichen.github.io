@@ -468,8 +468,9 @@ YouTube" link (owner's call) — the player's title and logo click through.
 - Project list: `super8.js` (`window.SUPER8`), shown in file order. Each entry
   is `{ youtube, title?, season?, year?, location?, blurb?, ratio? }`.
   `youtube` takes any YouTube link or a bare 11-character ID. With no
-  `title` (the Crete film has one: "Crete, Greece on Super 8", with the
-  comma, 2026-12-24), the page shows the video's own YouTube title (owner's choice,
+  `title` (both films have one: "Seattle Summer '25 on Super 8" and "Crete,
+  Greece on Super 8", with the comma, 2026-12-24; use a straight ', the
+  alphabet has no curly one), the page shows the video's own YouTube title (owner's choice,
   2026-11-21), read from the player (`getVideoData().title`) once it loads;
   the heading stays hidden until then. This sandbox can't reach YouTube,
   so the real title can't be checked from here. In `blurb`, a
