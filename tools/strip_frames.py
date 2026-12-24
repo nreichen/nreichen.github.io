@@ -25,6 +25,22 @@ Pillow. What was used for the four on the site:
     "24,426,799,1598 836,426,1485,1598 1520,426,2168,1598 2203,426,2982,1598"
   cyclists          --subject 480,1015,660,1290 --frames
     "30,421,800,1584 838,421,1482,1584 1522,421,2164,1584 2204,421,2980,1584"
+
+The grids run top left, bottom left, bottom right, top right (you can tell
+from people walking), and the golf swing left to right, top row first. These
+scans were color graded at full size first, the same grade as the old copies:
+
+  dancer            --subject 510,420,778,859 --frames
+    "26,26,2030,1440 26,1512,2030,2877 2222,1496,4064,2877 2222,26,4064,1455"
+  festival crowd    --subject 1136,662,1395,1145 --frames
+    "26,26,2030,1440 26,1517,2030,2877 2060,1494,4064,2877 2060,26,4064,1455"
+  kids area         --subject 268,528,1002,1234 --frames
+    "28,28,2032,1449 28,1523,2032,2877 2064,1506,4066,2877 2064,28,4066,1463"
+  blue room         --subject 708,1050,938,1872 --frames
+    "51,612,938,2300 1082,612,1979,2300"
+  golf swing        --subject 290,385,346,520 --frames
+    "2,2,468,671 492,2,889,671 914,2,1310,671 1335,2,1796,671
+     2,679,471,1347 496,679,894,1347 919,679,1316,1347 1341,679,1796,1347"
 """
 import argparse
 import numpy as np
@@ -108,6 +124,7 @@ def main():
                              (1, 0, x - west, 0, 1, y - north), Image.BICUBIC)
               for x, y in spots]
     for number, still in enumerate(level(stills), 1):
+        still.thumbnail((1200, 1200), Image.LANCZOS)
         still.save(a.out + ('' if number == 1 else f'-{number}') + '.jpg',
                    quality=82, progressive=True, optimize=True)
 

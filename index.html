@@ -335,7 +335,7 @@
             padding: 24px 7px 3px;
             /* Captions sit on a dark band in both modes, so always cream */
             color: var(--logo-cream);
-            font-size: 14px;
+            font-size: 11px;
             background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
             opacity: 0;
             transition: opacity 0.2s ease;
@@ -351,12 +351,16 @@
 
         .photo figcaption .drawn {
             flex-wrap: nowrap;
-            font-size: min(14px, calc(99cqi / var(--line-width)));
+            font-size: min(10px, calc(99cqi / var(--line-width)));
         }
 
         @media (max-width: 700px) {
             .photo figcaption {
-                padding: 14px 4px 1px;
+                padding: 14px 4px 2px;
+            }
+
+            .photo figcaption .drawn {
+                font-size: min(8px, calc(99cqi / var(--line-width)));
             }
         }
 
@@ -733,10 +737,10 @@
             image.src = photo.src + (photo.bounce ? '?bounce=' + photo.bounce : '');
 
             if (photo.bounce) {
-                // A RETO 3D shot (3 stills) or a scan of four frames (4):
-                // the stills are a .logo like the drawings,
-                // so the one clock in drawings.js bounces them in time with
-                // the title. It starts once every still has loaded.
+                // A RETO 3D shot, or a scan of several frames: its stills
+                // are a .logo like the drawings, so the one clock in
+                // drawings.js bounces them in time with the title. It starts
+                // once every still has loaded.
                 const stills = [image];
                 for (let number = 2; number <= photo.bounce; number += 1) {
                     const still = document.createElement('img');

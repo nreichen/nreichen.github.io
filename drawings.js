@@ -167,7 +167,10 @@
             drawn.setAttribute('aria-hidden', 'true');
             element.appendChild(drawn);
             const size = parseFloat(getComputedStyle(drawn).fontSize) || 36;
-            const pixelHeight = Math.round(size * Math.min(3, Math.max(2, window.devicePixelRatio || 1)));
+            // Small text gets extra pixels, so it stays sharp when someone
+            // zooms in on a photo
+            const pixelHeight = Math.max(48,
+                Math.round(size * Math.min(3, Math.max(2, window.devicePixelRatio || 1))));
             const random = randomFrom(plain);
             // A "·" stays with the word before it, never alone on a line
             plain.split(/\s+(?!·)/).forEach(function(word) {

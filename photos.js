@@ -13,8 +13,9 @@
 //
 // `bounce: 3` is a RETO 3D shot: three stills (00060.jpg, 00060-2.jpg,
 // 00060-3.jpg) that bounce 1 2 3 2 in time with the drawings. Make them from
-// the RETO app's clip with tools/reto_frames.py. `bounce: 4` is the same with
-// four stills, cut from a scan of four frames with tools/strip_frames.py.
+// the RETO app's clip with tools/reto_frames.py. Any other number is the
+// same with that many stills, cut from one scan of several frames with
+// tools/strip_frames.py.
 //
 // Keep photos around 1600px on the long edge so the page loads quickly.
 window.PHOTOS = [
@@ -57,11 +58,11 @@ window.PHOTOS = [
     { src: 'images/photography/00370.jpg', bounce: 3, season: 'Spring', year: 2024, location: 'Japan' },
     { src: 'images/photography/00380.jpg', bounce: 3, season: 'Spring', year: 2024, location: 'Japan' },
     { src: 'images/photography/00390.jpg', season: 'Spring', year: 2024, location: 'Japan' },
-    { src: 'images/photography/00400.jpg', season: 'Spring', year: 2024, location: 'Japan' },
-    { src: 'images/photography/00410.jpg', season: 'Spring', year: 2024, location: 'Japan' },
-    { src: 'images/photography/00420.jpg', season: 'Spring', year: 2024, location: 'Japan' },
-    { src: 'images/photography/00430.jpg', season: 'Spring', year: 2024, location: 'Japan' },
-    { src: 'images/photography/00440.jpg', season: 'Summer', year: 2024, location: 'Michigan' },
+    { src: 'images/photography/00400.jpg', bounce: 4, season: 'Spring', year: 2024, location: 'Japan' },
+    { src: 'images/photography/00410.jpg', bounce: 4, season: 'Spring', year: 2024, location: 'Japan' },
+    { src: 'images/photography/00420.jpg', bounce: 4, season: 'Spring', year: 2024, location: 'Japan' },
+    { src: 'images/photography/00430.jpg', bounce: 2, season: 'Spring', year: 2024, location: 'Japan' },
+    { src: 'images/photography/00440.jpg', bounce: 8, season: 'Summer', year: 2024, location: 'Michigan' },
     { src: 'images/photography/00450.jpg', season: 'Summer', year: 2021, location: 'Hawaii' },
     { src: 'images/photography/00460.jpg', season: 'Summer', year: 2021, location: 'Hawaii' },
     { src: 'images/photography/00470.jpg', season: 'Summer', year: 2021, location: 'Hawaii' },

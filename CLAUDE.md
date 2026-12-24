@@ -241,9 +241,11 @@ Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
 `letters.json`), made by `tools/alphabet_sheets.py` from
 `tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
 owner's requests, 2026-12-24): **Super 8 titles** (24px; 36px until he asked for "smaller too" the same
-day) and **photo captions** (at most 14px, down from 32px, "way too big", and
+day) and **photo captions** (10px, 8px on phones; he asked for smaller four
+times, from 32px by way of 16 and 14, and
 always on **one line** (his request): on a photo too narrow for that the
-text shrinks to fit, about 8px on a vertical photo on a phone. `drawText()`
+text shrinks to fit. Small text is drawn with extra pixels, because he
+zooms in on his phone. `drawText()`
 sets `--line-width`, the text's length in ems, and the CSS divides the
 caption's width by it, so it stays right when a phone is turned. They sit
 tucked into the photo's lower left corner, about 7px in, 4px on phones (his
@@ -450,9 +452,11 @@ sidebar aren't duplicated.
   stills from the RETO app's clip. Reduced motion holds the first still. The
   videos were removed from the site (originals are in Drive; the graded
   videos are in git at `feb064f`).
-- **The four-frame photos bounce too** (00010–00040, owner's yes on
-  2026-12-24). Each was one scan of four frames in a row; now it's four
-  stills with `bounce: 4`, stepping 1 2 3 4 3 2 on the same clock.
+- **The multi-frame photos bounce too** (owner's requests, 2026-12-24):
+  00010–00040 (four in a row), 00400–00420 (2×2 grids), 00430 (two side by
+  side) and 00440 (a golf swing in eight). Each was one scan; now it's that
+  many stills (`bounce: 4`, 2 or 8), stepping forward and back on the same
+  clock. That's every multi-frame photo in the gallery, checked by eye.
   `tools/strip_frames.py` cuts them from the 3000px Drive scans, lines them
   up on the main subject (the shop's roof, the bank, the boat, the rider),
   crops to the shared area and evens out the brightness; the exact settings
