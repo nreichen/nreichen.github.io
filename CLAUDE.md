@@ -290,9 +290,11 @@ else (no hash, `#`,
 
 ## About page picture
 
-`<main id="about">` has a small bouncing RETO 3D portrait of the owner
-above the "coming soon" line (added 2026-12-24, his request; **keep it
-small**, "I don't want to be egocentric": 120px wide). It isn't a GIF: a GIF
+`<main id="about">` ends with a tiny bouncing RETO 3D portrait of the owner,
+a 64px square **after** the words, like a signature (added 2026-12-24; he
+chose this "sign-off" layout from six options; **keep it small**, "I don't
+want to be egocentric"). When he writes the page, his words replace the
+"coming soon" line and the picture stays last. It isn't a GIF: a GIF
 runs on its own timer and would drift from the drawings. It's a `.logo`
 holding the shot's three frames (`images/about/portrait-1..3.jpg`, 360×556,
 ~20 KB each), so it steps on the same 500 ms clock as the title. The frames

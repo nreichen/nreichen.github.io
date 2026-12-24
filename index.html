@@ -334,17 +334,19 @@
             text-align: center;
         }
 
-        /* About page picture, kept small on purpose */
+        /* About page picture: a tiny square after the words, like a
+           signature. Kept small on purpose. */
         .portrait {
-            width: 120px;
-            margin: 0 auto 24px;
+            width: 64px;
+            margin: 28px auto 0;
         }
 
         .portrait img {
             display: block;
-            width: 120px;
-            height: auto;
-            aspect-ratio: 360 / 556;  /* the files are 3x this size */
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            object-position: 50% 28%;  /* the face; the files are the whole shot */
         }
 
         /* Super 8 page: one YouTube project per row, centered, each with a
@@ -471,14 +473,15 @@
 
     <!-- About page, shown when the URL ends in #about (to be written) -->
     <main id="about" class="video-page" hidden>
-        <!-- Nathan's RETO 3D shot: its three frames bounce 1 2 3 2 1 … on the
-             same clock as the drawings, so it moves in time with the title -->
+        <p class="gallery-empty">About page coming soon.</p>
+        <!-- Sign-off, always last: Nathan's RETO 3D shot. Its three frames
+             bounce 1 2 3 2 1 … on the same clock as the drawings, so it moves
+             in time with the title -->
         <div class="portrait logo">
             <img class="logo-frame current" src="images/about/portrait-1.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
             <img class="logo-frame" src="images/about/portrait-2.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
             <img class="logo-frame" src="images/about/portrait-3.jpg" alt="nathan·reichen" loading="lazy" draggable="false">
         </div>
-        <p class="gallery-empty">About page coming soon.</p>
     </main>
 
     <!-- List of film photos; edit photos.js to add more -->
