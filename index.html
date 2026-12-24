@@ -325,7 +325,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 24px 12px 10px;
+            /* Tucked into the lower left corner. Less below than beside: the
+               text's own room for tails (g, y) makes the gaps look even */
+            padding: 24px 7px 3px;
             /* Captions sit on a dark band in both modes, so always cream */
             color: var(--logo-cream);
             font-size: 14px;
@@ -349,7 +351,7 @@
 
         @media (max-width: 700px) {
             .photo figcaption {
-                padding: 16px 7px 6px;
+                padding: 14px 4px 1px;
             }
         }
 

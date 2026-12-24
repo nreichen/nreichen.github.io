@@ -245,7 +245,9 @@ day) and **photo captions** (at most 14px, down from 32px, "way too big", and
 always on **one line** (his request): on a photo too narrow for that the
 text shrinks to fit, about 8px on a vertical photo on a phone. `drawText()`
 sets `--line-width`, the text's length in ems, and the CSS divides the
-caption's width by it, so it stays right when a phone is turned. Each is drawn
+caption's width by it, so it stays right when a phone is turned. They sit
+tucked into the photo's lower left corner, about 7px in, 4px on phones (his
+request). Each is drawn
 the first time it's hovered, tapped or focused, since there are 200+). The
 Writings list was handwritten for a few hours the same day; he changed his
 mind, so its titles and dates are typed again.
