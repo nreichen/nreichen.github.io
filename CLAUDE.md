@@ -241,10 +241,10 @@ Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
 `letters.json`), made by `tools/alphabet_sheets.py` from
 `tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
 owner's requests, 2026-12-24): **Super 8 titles** (24px; 36px until he asked for "smaller too" the same
-day) and **photo captions** (10px, 8px on phones; he asked for smaller four
-times, from 32px by way of 16 and 14, and
+day) and **photo captions** (14px, `--caption-size`, the size the typed captions
+were; he found 32 and 16 too big and 10 too small, so leave it at 14) and
 always on **one line** (his request): on a photo too narrow for that the
-text shrinks to fit. Small text is drawn with extra pixels, because he
+text shrinks to fit, about 8px on a vertical photo on a phone. Small text is drawn with extra pixels, because he
 zooms in on his phone. `drawText()`
 sets `--line-width`, the text's length in ems, and the CSS divides the
 caption's width by it, so it stays right when a phone is turned. They sit

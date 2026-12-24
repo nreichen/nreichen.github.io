@@ -335,7 +335,7 @@
             padding: 24px 7px 3px;
             /* Captions sit on a dark band in both modes, so always cream */
             color: var(--logo-cream);
-            font-size: 11px;
+            font-size: 14px;
             background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
             opacity: 0;
             transition: opacity 0.2s ease;
@@ -346,21 +346,18 @@
            always on one line: smaller when the photo is too narrow. (100cqi
            is the room for the caption, --line-width its length in ems.) */
         .photo figcaption {
+            --caption-size: 14px;
             container-type: inline-size;
         }
 
         .photo figcaption .drawn {
             flex-wrap: nowrap;
-            font-size: min(10px, calc(99cqi / var(--line-width)));
+            font-size: min(var(--caption-size), calc(99cqi / var(--line-width)));
         }
 
         @media (max-width: 700px) {
             .photo figcaption {
-                padding: 14px 4px 2px;
-            }
-
-            .photo figcaption .drawn {
-                font-size: min(8px, calc(99cqi / var(--line-width)));
+                padding: 14px 4px 1px;
             }
         }
 
