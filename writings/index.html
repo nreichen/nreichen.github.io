@@ -136,25 +136,17 @@
             margin: 0 0 26px;
         }
 
-        /* Titles and dates are written in Nathan's hand alphabet
-           (drawings.js); font-size is the height of a line of letters */
         .writing-list a {
-            display: block;
-            width: fit-content;
             color: inherit;
             font-size: 21px;
             line-height: 1.35;
-            text-decoration: none;
-            transition: opacity 0.2s;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
         }
 
         .writing-list a:hover {
             opacity: 0.6;
-        }
-
-        .writing-list a .drawn {
-            font-size: 36px;
-            row-gap: 2px;
         }
 
         /* The piece's date */
@@ -162,10 +154,7 @@
             display: block;
             margin-top: 6px;
             font-size: 15px;
-        }
-
-        .writing-meta .drawn {
-            font-size: 28px;
+            opacity: 0.8;
         }
     </style>
 </head>
@@ -193,7 +182,7 @@
         <ul id="writingList" class="writing-list"></ul>
     </main>
 
-    <!-- Makes the drawings wiggle together, and writes in the hand alphabet -->
+    <!-- Makes the drawings wiggle together -->
     <script src="../drawings.js"></script>
     <script src="writings.js"></script>
     <script>

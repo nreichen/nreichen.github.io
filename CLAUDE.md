@@ -232,10 +232,12 @@ and the Writings pages (/ai still has its own copy of the clock):
 Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
 `letters.json`), made by `tools/alphabet_sheets.py` from
 `tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
-owner's requests, 2026-12-24): **Super 8 titles** (36px, 32px on phones),
-**titles and dates on the Writings list** (36px / 28px; not the paper page
-itself) and **photo captions** (32px, 20px up to 700px wide; each is drawn
-the first time it's hovered, tapped or focused, since there are 200+).
+owner's requests, 2026-12-24): **Super 8 titles** (36px, 32px on phones)
+and **photo captions** (16px everywhere, which looks the same size as the
+14px typed captions before it; he found 32px "way too big". Each is drawn
+the first time it's hovered, tapped or focused, since there are 200+). The
+Writings list was handwritten for a few hours the same day; he changed his
+mind, so its titles and dates are typed again.
 
 ## Fonts
 
@@ -300,7 +302,7 @@ the links sit on the mountains instead of on the first photo (dark-gray
 link text over a dark photo was unreadable). `toggleSidebar()` sets
 `--menu-space` to 24px below the last link (measured each time, so new
 links are accounted for) and adds `body.menu-push`, which raises the Film
-and Super 8 pages' top padding from 100px to that, animated with the
+and About pages' top padding from 100px to that, animated with the
 fade (0.5s). Only when opened within 100px of the top; further down, sliding
 would just make the photos on screen jump, so the links sit over photos
 there. The owner explicitly does **not** want a backdrop or a strip of
@@ -314,12 +316,15 @@ else (no hash, `#`,
 
 ## About page picture
 
+The page's words are "About page coming soon." again (owner's request,
+2026-12-24, later the same day), above the picture.
+
 `<main id="about">` ends with a tiny bouncing RETO 3D portrait of the owner,
 a 64px square **after** the words, like a signature (added 2026-12-24; he
 chose this "sign-off" layout from six options; **keep it small**, "I don't
-want to be egocentric"). The words, his, "for now" (2026-12-24): "Cognitive
-Scientist, Peer Supporter, Software engineer" (lowercase e as he typed it;
-`&nbsp;` keeps each title on one line). The picture always stays last. It isn't a GIF: a GIF
+want to be egocentric"). His words for a few hours
+that day were "Cognitive Scientist, Peer Supporter, Software engineer"
+(lowercase e as he typed it), in case he wants them back. The picture always stays last. It isn't a GIF: a GIF
 runs on its own timer and would drift from the drawings. It's a `.logo`
 holding the shot's three frames (`images/about/portrait-1..3.jpg`, 360×556,
 ~20 KB each), so it steps on the same 500 ms clock as the title. The frames
@@ -460,8 +465,16 @@ In the owner's Drive, under **Film**:
 
 ## Super 8 page (YouTube projects)
 
-`<main id="super8">`, shown at `#super8`. One project per row in a centered
-column (max 960px): the embedded YouTube video, then title, when/where (same
+`<main id="super8">`, shown at `#super8`. **One film per screen** (owner's
+request, 2026-12-24: seeing two at once "is bad"): each `.video-project`
+fills the window with its film centered, scrolling snaps from one to the
+next (`html.paged`, only set on this page), and `fadeFilms()` ties each
+film's opacity to how much of the screen it fills, so one is gone before
+the other appears. A dot per film at the right edge shows where you are and
+jumps when clicked. Films shrink on short windows so the title always fits.
+Opening the menu slides the film on screen below the links
+(`--film-shift`), at any scroll position. Each has the embedded YouTube
+video (column max 960px), then title, when/where (same
 format as the photo captions), and a paragraph. No separate "Watch on
 YouTube" link (owner's call) — the player's title and logo click through.
 

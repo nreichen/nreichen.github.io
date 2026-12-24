@@ -246,8 +246,18 @@
             transition: padding-top 0.5s ease-in-out;  /* with the fade */
         }
 
+        /* The Super 8 page is always a whole film at a time, so there the
+           film on screen moves down instead, wherever the page is scrolled */
+        .video-project > * {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        body.menu-open .video-project > * {
+            transform: translateY(var(--film-shift, 0));
+        }
+
         body.menu-push .gallery-page,
-        body.menu-push .video-page {
+        body.menu-push .video-page:not(#super8) {
             padding-top: max(100px, var(--menu-space));
         }
 
@@ -321,19 +331,10 @@
             pointer-events: none;
         }
 
-        /* Captions are written in Nathan's hand alphabet (drawings.js) */
+        /* Captions are written in Nathan's hand alphabet (drawings.js), at
+           the size of the 14px text it replaced */
         .photo figcaption .drawn {
-            font-size: 32px;
-        }
-
-        @media (max-width: 700px) {
-            .photo figcaption {
-                padding: 20px 8px 6px;
-            }
-
-            .photo figcaption .drawn {
-                font-size: 20px;
-            }
+            font-size: 16px;
         }
 
         /* Hover is on the photo itself (.photo-frame), not its square cell,
@@ -364,8 +365,7 @@
             object-position: 50% 28%;  /* the face; the files are the whole shot */
         }
 
-        /* Super 8 page: one YouTube project per row, centered, each with a
-           title, a paragraph and a link to watch it on YouTube */
+        /* Super 8 and About pages: a centered column */
         .video-page {
             width: 100%;
             max-width: 960px;
@@ -373,8 +373,28 @@
             padding: 100px 20px 40px;
         }
 
+        /* Super 8 page: one film per screen. Scrolling pages from one to the
+           next (the snapping), and the script fades each film out as it
+           leaves the middle and the next one in as it arrives. */
+        html.paged {
+            scroll-snap-type: y mandatory;
+        }
+
+        #super8 {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
         .video-project {
-            margin: 0 0 96px;
+            min-height: 100vh;
+            min-height: 100svh;  /* phones: the screen with the address bar showing */
+            box-sizing: border-box;
+            padding: 80px 0;  /* clear of the title, and the same below so the film is centered */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;  /* one flick, one film */
             text-align: center;
             color: var(--text-color);
             /* Keeps the text readable over the background picture */
@@ -384,6 +404,10 @@
         .video-frame {
             position: relative;
             aspect-ratio: 16 / 9;
+            /* As wide as the column, unless the film and its title would then
+               be taller than the screen */
+            width: min(100%, max(260px, (100vh - 240px) * 16 / 9));
+            margin: 0 auto;
             background-color: #000;
         }
 
@@ -412,6 +436,44 @@
             .video-project h2 .drawn {
                 font-size: 32px;
             }
+        }
+
+        /* A dot per film at the right edge, the one on screen filled in */
+        .film-dots {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 800;
+        }
+
+        .film-dots button {
+            display: block;
+            box-sizing: border-box;
+            width: 20px;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        .film-dots button::before {
+            content: '';
+            display: block;
+            box-sizing: border-box;
+            width: 10px;
+            height: 10px;
+            margin: auto;
+            border: 1.5px solid var(--logo-ink);
+            border-radius: 50%;
+            background: var(--logo-cream);
+            opacity: 0.35;
+            transition: opacity 0.3s;
+        }
+
+        .film-dots button[aria-current="true"]::before {
+            opacity: 1;
         }
 
         .video-when {
@@ -497,11 +559,12 @@
     <!-- Super 8 page (YouTube projects), shown when the URL ends in #super8 -->
     <main id="super8" class="video-page" hidden>
         <div id="videoList"></div>
+        <nav id="filmDots" class="film-dots" aria-label="Super 8" hidden></nav>
     </main>
 
     <!-- About page, shown when the URL ends in #about. Nathan's words. -->
     <main id="about" class="video-page" hidden>
-        <p class="gallery-empty">Cognitive&nbsp;Scientist, Peer&nbsp;Supporter, Software&nbsp;engineer</p>
+        <p class="gallery-empty">About page coming soon.</p>
         <!-- Sign-off, always last: Nathan's RETO 3D shot. Its three frames
              bounce 1 2 3 2 1 … on the same clock as the drawings, so it moves
              in time with the title -->
@@ -537,10 +600,12 @@
                 // Only near the top of the page: further down, sliding the
                 // page would just make the photos on screen jump
                 document.body.classList.toggle('menu-push', window.scrollY < 100);
+                moveFilmBelow(lastLinkBottom + 24);
+                document.body.classList.add('menu-open');
                 sidebarElement.classList.add('open');
                 menuIconElement.classList.add('open');
             } else {
-                document.body.classList.remove('menu-push');
+                document.body.classList.remove('menu-push', 'menu-open');
                 sidebarElement.classList.remove('open');
                 menuIconElement.classList.remove('open');
             }
@@ -908,6 +973,65 @@
             return article;
         }
 
+        // One film per screen: each is fully there while it fills the screen
+        // and gone by the time it's halfway off, so two never show together
+        const filmDotsElement = document.getElementById('filmDots');
+        let fadeWaiting = false;
+
+        function fadeFilms() {
+            fadeWaiting = false;
+            if (super8Element.hidden) return;
+            const height = window.innerHeight;
+            let nearest = 0;
+            let nearestGap = Infinity;
+            Array.from(videoListElement.children).forEach(function(film, number) {
+                const box = film.getBoundingClientRect();
+                // How much of the screen this film leaves uncovered, 0 to 1
+                const gap = Math.max(0, box.top, height - box.bottom) / height;
+                film.style.opacity = Math.max(0, Math.min(1, 1 - (gap - 0.04) / 0.42)).toFixed(3);
+                if (gap < nearestGap) {
+                    nearest = number;
+                    nearestGap = gap;
+                }
+            });
+            Array.from(filmDotsElement.children).forEach(function(dot, number) {
+                dot.setAttribute('aria-current', number === nearest);
+            });
+        }
+
+        function queueFade() {
+            if (fadeWaiting) return;
+            fadeWaiting = true;
+            requestAnimationFrame(fadeFilms);
+        }
+
+        window.addEventListener('scroll', queueFade, { passive: true });
+        window.addEventListener('resize', queueFade);
+
+        // Opening the menu: how far down the film on screen has to move to
+        // sit below the links
+        function moveFilmBelow(bottomOfLinks) {
+            const films = Array.from(videoListElement.children);
+            const current = films.find(function(film) { return film.style.opacity > 0.5; });
+            const frame = current && current.querySelector('.video-frame');
+            const shift = frame ? Math.max(0, bottomOfLinks - frame.getBoundingClientRect().top) : 0;
+            document.documentElement.style.setProperty('--film-shift', Math.ceil(shift) + 'px');
+        }
+
+        function addFilmDots() {
+            if (super8Projects.length < 2) return;
+            Array.from(videoListElement.children).forEach(function(film, number) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', super8Projects[number].title || String(number + 1));
+                dot.addEventListener('click', function() {
+                    film.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+                filmDotsElement.appendChild(dot);
+            });
+            filmDotsElement.hidden = false;
+        }
+
         function startSuper8() {
             if (super8Started) return;
             super8Started = true;
@@ -918,6 +1042,7 @@
             super8Projects.forEach(function(project) {
                 videoListElement.appendChild(createProjectElement(project));
             });
+            addFilmDots();
         }
 
         const aboutElement = document.getElementById('about');
@@ -931,10 +1056,13 @@
             filmElement.hidden = onSuper8 || onAbout;
             super8Element.hidden = !onSuper8;
             aboutElement.hidden = !onAbout;
+            document.documentElement.classList.toggle('paged', onSuper8);
             if (onAbout) {
                 // nothing to load yet
             } else if (onSuper8) {
                 startSuper8();
+                window.scrollTo(0, 0);  // start from the first film
+                fadeFilms();
             } else {
                 startGallery();
             }
