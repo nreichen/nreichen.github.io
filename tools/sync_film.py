@@ -25,7 +25,8 @@ It keeps tools/film-drive-files.json (site file name -> Drive file ID and
 the file's original camera name), so a photo is recognised even after Nathan
 renumbers or renames it. New Drive files aren't on the site yet: they're
 listed so Claude can download and add them (long edge 1600px, JPEG q80,
-keep any colour profile; clips as silent H.264 with a poster), then add
+keep any colour profile; RETO clips as three stills with
+tools/reto_frames.py and `bounce: 3` in photos.js), then add
 them to film-drive-files.json and run this again.
 """
 import json, os, re, subprocess, sys
@@ -46,10 +47,13 @@ def parse_photos():
     head, body = src.split('window.PHOTOS = [', 1)
     entries = {}
     for line in body.split('\n'):
-        m = re.search(r"src: '" + IMG + r"/([^.']+)\.(jpg|mp4)'", line)
+        m = re.search(r"src: '" + IMG + r"/([^.']+)\.jpg'", line)
         if not m:
             continue
-        e = {'name': m.group(1), 'ext': m.group(2)}
+        e = {'name': m.group(1)}
+        b = re.search(r'bounce: (\d+)', line)
+        if b:
+            e['bounce'] = int(b.group(1))
         for key in ('season', 'location', 'camera'):
             k = re.search(key + r": '((?:[^'\\]|\\.)*)'", line)
             if k:
@@ -61,10 +65,15 @@ def parse_photos():
     return head, entries
 
 
+def endings(e):
+    """A photo's file(s): 00050.jpg, or 00060.jpg, 00060-2.jpg, 00060-3.jpg"""
+    return ['.jpg'] + [f'-{n}.jpg' for n in range(2, e.get('bounce', 1) + 1)]
+
+
 def entry_line(e):
-    parts = [f"src: '{IMG}/{e['name']}.{e['ext']}'"]
-    if e['ext'] == 'mp4':
-        parts.append(f"poster: '{IMG}/{e['name']}.jpg'")
+    parts = [f"src: '{IMG}/{e['name']}.jpg'"]
+    if e.get('bounce'):
+        parts.append(f"bounce: {e['bounce']}")
     if 'season' in e:
         parts.append(f"season: {js(e['season'])}")
     if 'year' in e:
@@ -139,19 +148,17 @@ def main():
     git = lambda *a: subprocess.run(['git', '-C', REPO, *a], check=True)
     for l in removed:
         e = entries.pop(l['site'])
-        for ext in {e['ext'], 'jpg'}:
-            p = f"{IMG}/{l['site']}.{ext}"
+        for end in endings(e):
+            p = f"{IMG}/{l['site']}{end}"
             if os.path.exists(os.path.join(REPO, p)):
                 git('rm', '-q', p)
     # Rename in two steps (via a temporary name) so swapped numbers don't collide
     for a, _ in renames:
-        for ext in ('jpg', 'mp4'):
-            if os.path.exists(os.path.join(REPO, IMG, f'{a}.{ext}')):
-                git('mv', f'{IMG}/{a}.{ext}', f'{IMG}/{a}.sync-tmp.{ext}')
+        for end in endings(entries[a]):
+            git('mv', f'{IMG}/{a}{end}', f'{IMG}/{a}.sync-tmp{end}')
     for a, b in renames:
-        for ext in ('jpg', 'mp4'):
-            if os.path.exists(os.path.join(REPO, IMG, f'{a}.sync-tmp.{ext}')):
-                git('mv', f'{IMG}/{a}.sync-tmp.{ext}', f'{IMG}/{b}.{ext}')
+        for end in endings(entries[a]):
+            git('mv', f'{IMG}/{a}.sync-tmp{end}', f'{IMG}/{b}{end}')
     lines, new_links = [], []
     for link, prefix, (place, camera) in order:
         e = dict(entries[link['site']], name=prefix)

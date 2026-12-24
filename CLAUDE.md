@@ -348,9 +348,9 @@ and at `#film` (see Sidebar). No separate HTML page, so the header and
 sidebar aren't duplicated.
 
 - Photo list: `photos.js` (`window.PHOTOS`), displayed in file order. Each
-  entry is `{ src, season, year, location?, poster? }`. `src` is a repo path
-  under `images/photography/` or a full `https://` URL from an image host.
-  A `src` ending in `.mp4` is a clip (see below) and `poster` is its still.
+  entry is `{ src, season, year, location?, camera?, bounce? }`. `src` is a
+  repo path under `images/photography/` or a full `https://` URL from an
+  image host. `bounce: 3` is a RETO 3D shot (see below).
 - **Drive is the source of truth** (owner's workflow since 2026-11-09). The
   owner arranges the Film Photos folder and Claude mirrors it with
   `tools/sync_film.py` (usage in the file): fetch the folder listing with
@@ -413,12 +413,11 @@ sidebar aren't duplicated.
   (00780–00810 were stored sideways with a rotate flag), long edge 1600px,
   progressive JPEG quality 80, metadata stripped (~330 KB each) **except
   the colour profile**: some 3D-camera stills are Display P3 (29 were; 6
-  remain on the site: 00290, 00450, 00510, 00550, 00630, 00720) and must
+  remain on the site, by today's numbers: 00130, 00210, 00270, 00390) and must
   keep their ICC profile, or browsers read them as sRGB and they look ~13%
   less saturated (fixed 2026-11-09; they had been stripped). Files
-  without a profile, or with plain sRGB, need nothing. Clips are
-  silent H.264 MP4 (CRF 23, `+faststart`, ~400 KB) with a first-frame poster
-  JPEG of the same number.
+  without a profile, or with plain sRGB, need nothing. RETO
+  shots are three 1080px JPEGs each (~100 KB, see below).
 - Captions: season + year from each photo's Google Takeout date (read in
   Ann Arbor time; for some scans that may be the upload date, so the owner
   may ask for corrections), plus the place from the Drive file name.
@@ -438,9 +437,19 @@ sidebar aren't duplicated.
   (`.photo-frame`), not the blank part of its square cell — hovering beside a
   photo used to bring up its caption. A photo whose `src` fails to load is dropped
   from the grid and logged to the console.
-- Clips play like GIFs (muted, looping, inline) but only while at least a
-  quarter of one is on screen, so off-screen clips don't burn battery. With
-  reduced motion on they show the poster and a tap plays/pauses them.
+- **RETO 3D shots bounce on the drawings' clock** (owner's request,
+  2026-12-24: "the same cadence as my text"). Each was a video looping three
+  stills 1 2 3 2 at 0.1s; now it's the three stills themselves (`00060.jpg`,
+  `00060-2.jpg`, `00060-3.jpg`) stacked as a `.logo`, so `drawings.js` steps
+  all 29 with the title every 500 ms. `tools/reto_frames.py` makes the
+  stills from the RETO app's clip. Reduced motion holds the first still. The
+  videos were removed from the site (originals are in Drive; the graded
+  videos are in git at `feb064f`).
+- **Every photo was graded** (owner's request, 2026-12-24): scanner haze,
+  color casts and underexposure fixed one photo at a time, 128 of 195
+  stills and 20 of 29 RETO shots changed (commit `2ed73b1`; the ungraded
+  files are in git just before it). The Drive originals are untouched, so a
+  photo re-made from Drive needs its grade redone.
 - Casual saving is off over photos and clips (owner's request): no
   right-click or Android long-press menu (a `contextmenu` handler on the
   grid), no dragging a photo out, and no iPhone long-press "Save to Photos"
