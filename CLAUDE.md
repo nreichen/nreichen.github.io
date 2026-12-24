@@ -135,14 +135,13 @@ frames (`.logo-frame` children, in order) stacked in one spot. Only the frame
 with class `current` shows; the first frame carries it in the HTML so it shows
 before any script runs. The script moves `current` back and forth through the
 frames, one step every `LOGO_FRAME_MS` (500 ms): 1 2 3 2 1 2 3 … (two frames
-just alternate). A device set to reduce motion (Windows "Animation effects"
-off, Mac "Reduce motion") holds everything on frame 1 until the visitor
-clicks **Motion** above the photos (`playDrawings()`, 2026-12-24, after the
-owner's dad saw no motion on his computer). **All the drawings step together on one clock** (one
+just alternate). **They move for everyone**, even on a device set to reduce motion (Windows
+"Animation effects" off, Mac "Reduce motion"): owner's choice, 2026-12-24,
+after his dad saw no motion on his computer. That setting still stops Super 8
+autoplay, smooth scrolling and the photo grid's fade. **All the drawings step together on one clock** (one
 `setInterval` steps every `.logo`), so the title, menu, moon and sidebar
 links wiggle in time (owner's request, 2026-12-19; until then each was
-offset by a fraction of a step). Visitors with reduced motion turned on
-see frame 1 held.
+offset by a fraction of a step).
 
 The title used to hold still until someone clicked the middle dot; since
 2026-11-09 it plays on its own like the others (owner's request).
@@ -469,7 +468,7 @@ sidebar aren't duplicated.
   stills 1 2 3 2 at 0.1s; now it's the three stills themselves (`00060.jpg`,
   `00060-2.jpg`, `00060-3.jpg`) stacked as a `.logo`, so `drawings.js` steps
   all 29 with the title every 500 ms. `tools/reto_frames.py` makes the
-  stills from the RETO app's clip. Reduced motion holds the first still. A
+  stills from the RETO app's clip. A
   still that fails to load is tried once more, then skipped, and the photo
   bounces between the rest (before, one missing still froze it). The
   videos were removed from the site (originals are in Drive; the graded

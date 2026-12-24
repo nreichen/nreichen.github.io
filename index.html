@@ -832,8 +832,9 @@
             updateThemeToggle();
         });
 
-        // Visitors who ask their device to reduce motion get still drawings
-        // and RETO shots, and videos that only play when clicked
+        // Visitors who ask their device to reduce motion get videos that only
+        // play when clicked, and no smooth scrolling or photo fade. The
+        // drawings and bouncing photos still move for them (Nathan's choice)
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // ---- Film page (photo gallery) ----
@@ -1061,10 +1062,6 @@
                 openLabels(true);
             }
             labelInUse = label;
-            // Clicking Motion is asking to see things move, even on a device
-            // set to reduce motion. (Checked first: just after an update, a
-            // browser can still have the older drawings.js saved.)
-            if (window.playDrawings) playDrawings(label === photoLabels[0]);
             photosInView = label ? label.photos : photos;
             photosShown = 0;
             photoGridElement.replaceChildren();

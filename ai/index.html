@@ -158,7 +158,7 @@
 
     <script>
         // The drawings play 1 2 3 2 1 …, one step every half second, all on
-        // one clock, like the main site. Reduced motion holds frame 1.
+        // one clock, like the main site.
         const LOGO_FRAME_MS = 500;
 
         function stepLogo(logo) {
@@ -177,12 +177,10 @@
             logo.dataset.direction = direction;
         }
 
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const logos = document.querySelectorAll('.logo');
-            setInterval(function() {
-                logos.forEach(stepLogo);
-            }, LOGO_FRAME_MS);
-        }
+        const logos = document.querySelectorAll('.logo');
+        setInterval(function() {
+            logos.forEach(stepLogo);
+        }, LOGO_FRAME_MS);
     </script>
 </body>
 </html>
