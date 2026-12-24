@@ -348,6 +348,12 @@ came from the RETO app's MP4 he uploaded (three stills looped 1 2 3 2 at
 black film edge there. They load only when About is opened, and right-click
 saving is off like the gallery. The `alt` is his title, "nathan·reichen".
 
+Its **edge is wobbly, not a sharp square** (owner's request, 2026-12-24; he
+chose this from three, over a drawn cream frame): each frame is cut to a
+slightly different take of one rounded shape (`clip-path` on
+`.portrait img:nth-child(n)`), so the edge moves with the drawings and the
+picture stays put.
+
 ## Film page (photo gallery)
 
 Lives inside `index.html` as `<main id="film">`, shown at the bare address
@@ -433,6 +439,17 @@ sidebar aren't duplicated.
   00460 Spring 2024 → Summer 2021 (Hawaii, re-uploaded later). The
   "Film captions" Google Sheet from 2026-11-06 is superseded by the Drive
   names.
+- **Labels above the photos** (owner's request, 2026-12-24; he chose the
+  fold-out from four ideas, with "a small caret that moves" instead of the
+  word "Sort", and "a line separates motion and the locations"). A small
+  caret under the title opens to **Motion**, a line, then the places. Each
+  shows only its photos, at its own address (`#motion`, `#grand-tetons`);
+  clicking it again, or the title, shows them all. The list builds itself
+  from `photos.js`: Motion is every `bounce` shot; a place needs at least 3
+  photos (`PLACE_MINIMUM`), and "USA" (unknown) is left out. The caret is
+  his alphabet's "v" flattened and the line is his menu bars stretched
+  (`tools/gallery_marks.py` → `images/logos/gallery/`), on the shared clock.
+  Cameras can become a third group here once he says which took what.
 - 2-column grid of square cells spanning the full window width.
   `--photo-spacing` (20px) sets the gap between cells and the
   left/right/bottom margins alike. Each photo is fitted uncropped and

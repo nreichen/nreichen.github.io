@@ -270,6 +270,102 @@
             padding: 100px var(--photo-spacing) var(--photo-spacing);
         }
 
+        /* Labels above the photos: a small caret under the title that opens
+           to Motion, a line, and the places. Each shows only its photos. */
+        .photo-labels {
+            margin: -38px 0 8px;
+        }
+
+        .labels-caret {
+            width: 56px;
+            height: 44px;
+            margin: 0 auto;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            filter: drop-shadow(0 1px 2px var(--icon-shadow));
+            transition: transform 0.6s ease-in-out;  /* like the menu button */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .labels-caret[aria-expanded="true"] {
+            transform: rotate(180deg);
+        }
+
+        .labels-caret img {
+            display: block;
+            width: 22px;
+            height: auto;
+        }
+
+        /* Opens by growing to its contents' height, so the photos slide down
+           gently; hidden while closed, so Tab skips the labels */
+        .labels-fold {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            visibility: hidden;
+            transition: grid-template-rows 0.5s ease-in-out, opacity 0.5s ease-in-out, visibility 0s linear 0.5s;
+        }
+
+        .labels-fold > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .labels-caret[aria-expanded="true"] + .labels-fold {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            visibility: visible;
+            transition: grid-template-rows 0.5s ease-in-out, opacity 0.5s ease-in-out, visibility 0s;
+        }
+
+        .labels-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .labels-row button {
+            padding: 9px 12px;
+            border: 0;
+            background: none;
+            color: var(--text-color);
+            font: inherit;
+            cursor: pointer;
+            opacity: 0.65;
+            transition: opacity 0.3s ease-in-out;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .labels-row button[aria-pressed="true"] {
+            opacity: 1;
+        }
+
+        @media (hover: hover) {
+            .labels-row button:hover {
+                opacity: 1;
+            }
+        }
+
+        .labels-row .drawn {
+            font-size: 18px;
+            filter: drop-shadow(0 1px 2px var(--icon-shadow));
+        }
+
+        .labels-line {
+            padding: 6px 0;
+        }
+
+        .labels-line img {
+            display: block;
+            width: 150px;
+            height: auto;
+        }
+
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -387,6 +483,45 @@
             height: 64px;
             object-fit: cover;
             object-position: 50% 28%;  /* the face; the files are the whole shot */
+        }
+
+        /* A wobbly edge instead of a sharp square: the same rounded shape cut
+           three slightly different ways, one per frame, so the edge moves
+           with the drawings while the picture stays where it is */
+        .portrait img:nth-child(1) {
+            clip-path: polygon(
+                97.6% 50%, 97.6% 56.9%, 97.7% 64%, 97.4% 71.6%, 96.2% 79.7%, 92.9% 87.2%,
+                87% 92.7%, 79.2% 95.4%, 71.2% 96.5%, 63.8% 97%, 56.8% 97.5%, 50% 98%,
+                43% 98.4%, 35.8% 98.2%, 28.4% 97.3%, 20.9% 95.3%, 14.1% 91.4%, 9% 85.5%,
+                6.2% 78.2%, 4.7% 70.7%, 3.8% 63.6%, 3.4% 56.7%, 3.2% 50%, 3.2% 43.3%,
+                3.3% 36.3%, 3.5% 28.8%, 4.3% 20.6%, 6.8% 12.5%, 12% 6.1%, 19.5% 2.5%,
+                27.7% 1.1%, 35.6% 1%, 43% 1.5%, 50% 2.4%, 56.7% 3.3%, 63.5% 4.1%,
+                70.5% 5%, 78% 6.4%, 85.3% 9.2%, 91.1% 14.4%, 94.6% 21.3%, 96.4% 28.8%,
+                97.1% 36.2%, 97.4% 43.2%);
+        }
+
+        .portrait img:nth-child(2) {
+            clip-path: polygon(
+                99% 50%, 98.8% 57%, 98.1% 64.1%, 97.1% 71.5%, 95.4% 79.2%, 92.1% 86.5%,
+                86.5% 92.2%, 79.2% 95.4%, 71.4% 96.9%, 63.9% 97.4%, 56.8% 97.4%, 50% 97.3%,
+                43.2% 97.2%, 36.2% 97.1%, 28.7% 96.7%, 20.8% 95.4%, 13.5% 92.1%, 8.2% 86.2%,
+                5.5% 78.6%, 4.3% 70.8%, 3.7% 63.6%, 3.1% 56.7%, 2.5% 50%, 2.1% 43.1%,
+                2% 35.9%, 2.5% 28.3%, 3.9% 20.4%, 7.1% 12.8%, 12.7% 7%, 20.2% 3.7%,
+                28.2% 2.2%, 35.8% 1.8%, 43.1% 1.9%, 50% 2.5%, 56.7% 3.2%, 63.5% 4%,
+                70.6% 5%, 78% 6.4%, 85.3% 9.3%, 91.1% 14.4%, 94.7% 21.3%, 96.8% 28.6%,
+                98% 35.9%, 98.8% 43%);
+        }
+
+        .portrait img:nth-child(3) {
+            clip-path: polygon(
+                98.5% 50%, 99% 57%, 98.9% 64.4%, 98.1% 72%, 96.1% 79.6%, 92.2% 86.6%,
+                86% 91.6%, 78.4% 94.2%, 70.7% 95.4%, 63.5% 96%, 56.7% 96.6%, 50% 97.2%,
+                43.1% 97.8%, 35.9% 98%, 28.3% 97.6%, 20.4% 96%, 13.2% 92.5%, 7.9% 86.5%,
+                5.1% 78.9%, 3.7% 71.1%, 3% 63.8%, 2.6% 56.8%, 2.5% 50%, 2.8% 43.2%,
+                3.3% 36.3%, 4.1% 29.1%, 5.4% 21.4%, 8.1% 13.7%, 13.2% 7.5%, 20.3% 3.7%,
+                28.1% 2%, 35.7% 1.5%, 43.1% 1.7%, 50% 2.2%, 56.8% 2.7%, 63.7% 3.3%,
+                71% 4%, 78.6% 5.4%, 85.8% 8.7%, 91.2% 14.3%, 94.2% 21.6%, 95.7% 29.1%,
+                96.7% 36.3%, 97.7% 43.1%);
         }
 
         /* Super 8 and About pages: a centered column */
@@ -570,6 +705,27 @@
 
     <!-- Film photos page: the home page for now, and #film -->
     <main id="film" class="gallery-page" hidden>
+        <!-- The caret opens labels that show only some of the photos; the
+             script fills them in. The caret and the line are Nathan's
+             drawings (tools/gallery_marks.py) -->
+        <nav class="photo-labels" aria-label="Sort photos">
+            <button id="labelsCaret" class="labels-caret logo" type="button" aria-label="Sort photos" aria-expanded="false" aria-controls="labelsFold">
+                <img class="logo-frame current" src="images/logos/gallery/caret-1.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/gallery/caret-2.png" alt="" draggable="false">
+                <img class="logo-frame" src="images/logos/gallery/caret-3.png" alt="" draggable="false">
+            </button>
+            <div id="labelsFold" class="labels-fold">
+                <div>
+                    <div id="motionLabel" class="labels-row"></div>
+                    <div class="labels-line logo">
+                        <img class="logo-frame current" src="images/logos/gallery/line-1.png" alt="" draggable="false">
+                        <img class="logo-frame" src="images/logos/gallery/line-2.png" alt="" draggable="false">
+                        <img class="logo-frame" src="images/logos/gallery/line-3.png" alt="" draggable="false">
+                    </div>
+                    <div id="placeLabels" class="labels-row"></div>
+                </div>
+            </div>
+        </nav>
         <div id="photoGrid" class="photo-grid"></div>
         <div id="gallerySentinel"></div>
     </main>
@@ -686,9 +842,33 @@
         const filmElement = document.getElementById('film');
         const photoGridElement = document.getElementById('photoGrid');
         const sentinelElement = document.getElementById('gallerySentinel');
+        const labelsCaretElement = document.getElementById('labelsCaret');
+        let photosInView = photos;  // all of them, or the ones a label picks
+        let labelInUse = null;
         let photosShown = 0;
         let galleryStarted = false;
         let galleryObserver = null;
+
+        // The labels above the photos: Motion, then every place with at least
+        // PLACE_MINIMUM photos, in the order the gallery reaches them ("USA"
+        // means the place isn't known). Clicking one shows only its photos,
+        // at its own address (nathanreichen.com/#motion, /#grand-tetons);
+        // clicking it again shows them all.
+        const PLACE_MINIMUM = 3;
+        const photoLabels = [{
+            text: 'Motion',
+            hash: '#motion',
+            photos: photos.filter(function(photo) { return photo.bounce > 1; }),
+        }];
+        photos.forEach(function(photo) {
+            const place = photo.location;
+            if (!place || place === 'USA' || photoLabels.some(function(label) { return label.text === place; })) return;
+            photoLabels.push({
+                text: place,
+                hash: '#' + place.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                photos: photos.filter(function(other) { return other.location === place; }),
+            });
+        });
 
         // e.g. "Fall 2024 · Ann Arbor, MI · Pentax K1000"; parts that aren't
         // known are left out ("Fall 2024", "Fall 2024 · Ann Arbor, MI")
@@ -805,13 +985,15 @@
         });
 
         function showNextBatch() {
-            const batch = photos.slice(photosShown, photosShown + PHOTOS_PER_BATCH);
+            const batch = photosInView.slice(photosShown, photosShown + PHOTOS_PER_BATCH);
             batch.forEach(function(photo) {
-                photoGridElement.appendChild(createPhotoElement(photo));
+                // Kept, so a photo isn't loaded again when a label is clicked
+                photo.element = photo.element || createPhotoElement(photo);
+                photoGridElement.appendChild(photo.element);
             });
             photosShown += batch.length;
 
-            if (photosShown >= photos.length) {
+            if (photosShown >= photosInView.length) {
                 galleryObserver.disconnect();
             } else {
                 // Re-observe so a still-visible sentinel triggers the next batch
@@ -820,13 +1002,64 @@
             }
         }
 
+        function openLabels(open) {
+            labelsCaretElement.setAttribute('aria-expanded', open);
+        }
+
+        labelsCaretElement.addEventListener('click', function() {
+            openLabels(labelsCaretElement.getAttribute('aria-expanded') !== 'true');
+        });
+
+        function addLabels() {
+            photoLabels.forEach(function(label, number) {
+                if (number > 0 && label.photos.length < PLACE_MINIMUM) return;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('aria-pressed', 'false');
+                button.addEventListener('click', function() {
+                    window.location.hash = label === labelInUse ? '#film' : label.hash;
+                });
+                document.getElementById(number === 0 ? 'motionLabel' : 'placeLabels').appendChild(button);
+                drawText(button, label.text);
+                label.button = button;
+            });
+        }
+
+        // Show the photos the address asks for: one label's, or all of them
+        function showLabel() {
+            const label = photoLabels.find(function(one) {
+                return one.button && one.hash === window.location.hash;
+            }) || null;
+            if (label === labelInUse) return;
+            if (labelInUse) labelInUse.button.setAttribute('aria-pressed', 'false');
+            if (label) {
+                label.button.setAttribute('aria-pressed', 'true');
+                openLabels(true);
+            }
+            labelInUse = label;
+            photosInView = label ? label.photos : photos;
+            photosShown = 0;
+            photoGridElement.replaceChildren();
+            window.scrollTo(0, 0);
+            if (!reduceMotion) {
+                photoGridElement.animate([{ opacity: 0 }, { opacity: 1 }],
+                    { duration: 500, easing: 'ease-in-out' });
+            }
+            galleryObserver.disconnect();
+            galleryObserver.observe(sentinelElement);
+        }
+
         function startGallery() {
-            if (galleryStarted) return;
+            if (galleryStarted) {
+                if (galleryObserver) showLabel();
+                return;
+            }
             galleryStarted = true;
 
             if (photos.length === 0) {
                 photoGridElement.insertAdjacentHTML('afterend',
                     '<p class="gallery-empty">Film photos coming soon.</p>');
+                document.querySelector('.photo-labels').hidden = true;
                 return;
             }
 
@@ -840,6 +1073,8 @@
                 if (entries[0].isIntersecting) showNextBatch();
             }, { rootMargin: '800px 0px' });
             galleryObserver.observe(sentinelElement);
+            addLabels();
+            showLabel();
         }
 
         // ---- Super 8 page (YouTube projects) ----
