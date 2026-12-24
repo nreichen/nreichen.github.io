@@ -7,6 +7,7 @@
 //   youtube   any YouTube link (youtu.be/…, youtube.com/watch?v=…) — required
 //   title     optional; without one, the page shows the video's own
 //             title from YouTube
+//             (either way it's written in Nathan's hand alphabet)
 //   season, year, location   optional, shown under the title like the
 //             photo captions ("Summer 2023 · Ann Arbor, MI")
 //   blurb     optional paragraph; a blank line starts a new paragraph
@@ -15,7 +16,8 @@
 window.SUPER8 = [
     {
         youtube: 'https://youtu.be/oFkHPYYVwRY',
-        // Title comes from YouTube; season/year/location and blurb to come
+        title: 'Crete, Greece on Super 8',
+        // season/year/location and blurb to come
     },
     // {
     //     youtube: 'https://youtu.be/VIDEO_ID',

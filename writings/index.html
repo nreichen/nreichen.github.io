@@ -136,17 +136,25 @@
             margin: 0 0 26px;
         }
 
+        /* Titles and dates are written in Nathan's hand alphabet
+           (drawings.js); font-size is the height of a line of letters */
         .writing-list a {
+            display: block;
+            width: fit-content;
             color: inherit;
             font-size: 21px;
             line-height: 1.35;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
+            text-decoration: none;
+            transition: opacity 0.2s;
         }
 
         .writing-list a:hover {
             opacity: 0.6;
+        }
+
+        .writing-list a .drawn {
+            font-size: 36px;
+            row-gap: 2px;
         }
 
         /* The piece's date */
@@ -154,7 +162,10 @@
             display: block;
             margin-top: 6px;
             font-size: 15px;
-            opacity: 0.8;
+        }
+
+        .writing-meta .drawn {
+            font-size: 28px;
         }
     </style>
 </head>
@@ -182,37 +193,11 @@
         <ul id="writingList" class="writing-list"></ul>
     </main>
 
+    <!-- Makes the drawings wiggle together, and writes in the hand alphabet -->
+    <script src="../drawings.js"></script>
     <script src="writings.js"></script>
     <script>
         showWritingList();
-    </script>
-    <script>
-        // The drawings play 1 2 3 2 1 …, one step every half second, all on
-        // one clock, like the main site. Reduced motion holds frame 1.
-        const LOGO_FRAME_MS = 500;
-
-        function stepLogo(logo) {
-            const frames = logo.querySelectorAll(':scope > .logo-frame');
-            if (frames.length < 2) return;
-            let index = Array.prototype.findIndex.call(frames, function(frame) {
-                return frame.classList.contains('current');
-            });
-            let direction = Number(logo.dataset.direction) || 1;
-            if (index + direction < 0 || index + direction >= frames.length) {
-                direction = -direction;
-            }
-            frames[Math.max(index, 0)].classList.remove('current');
-            index = Math.max(index, 0) + direction;
-            frames[index].classList.add('current');
-            logo.dataset.direction = direction;
-        }
-
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const logos = document.querySelectorAll('.logo');
-            setInterval(function() {
-                logos.forEach(stepLogo);
-            }, LOGO_FRAME_MS);
-        }
     </script>
 </body>
 </html>

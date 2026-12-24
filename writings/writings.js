@@ -86,20 +86,30 @@ window.WRITINGS = [
         });
     };
 
-    // The Writings page: one entry per piece, title and date from its paper.md
+    // The Writings page: one entry per piece, title and date from its
+    // paper.md, written in the hand alphabet (drawings.js)
     window.showWritingList = function() {
         const list = document.getElementById('writingList');
         Promise.all(window.WRITINGS.map(function(slug) {
             return load(slug + '/paper.md').then(function(paper) {
-                return '<li><a href="' + encodeURI(slug) + '/">' + inline(paper.meta.title || slug) + '</a>' +
-                    (paper.meta.date ? '<span class="writing-meta">' + escapeHtml(paper.meta.date) + '</span>' : '') +
-                    '</li>';
+                const item = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = encodeURI(slug) + '/';
+                item.appendChild(link);
+                drawText(link, (paper.meta.title || slug).replace(/\*/g, ''));
+                if (paper.meta.date) {
+                    const date = document.createElement('span');
+                    date.className = 'writing-meta';
+                    item.appendChild(date);
+                    drawText(date, paper.meta.date);
+                }
+                return item;
             }).catch(function(error) {
                 console.error('Could not load', slug, error);
                 return '';
             });
         })).then(function(items) {
-            list.innerHTML = items.join('');
+            list.replaceChildren.apply(list, items);
         });
     };
 })();

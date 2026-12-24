@@ -321,6 +321,21 @@
             pointer-events: none;
         }
 
+        /* Captions are written in Nathan's hand alphabet (drawings.js) */
+        .photo figcaption .drawn {
+            font-size: 32px;
+        }
+
+        @media (max-width: 700px) {
+            .photo figcaption {
+                padding: 20px 8px 6px;
+            }
+
+            .photo figcaption .drawn {
+                font-size: 20px;
+            }
+        }
+
         /* Hover is on the photo itself (.photo-frame), not its square cell,
            so the blank space beside a photo doesn't bring up the caption */
         .photo-frame:hover figcaption,
@@ -381,9 +396,22 @@
         }
 
         .video-project h2 {
-            margin: 28px 0 4px;
+            margin: 24px 0 4px;
             font-size: 22px;
             font-weight: normal;
+        }
+
+        /* The title is written in Nathan's hand alphabet (drawings.js) */
+        .video-project h2 .drawn {
+            justify-content: center;
+            font-size: 36px;
+            filter: drop-shadow(0 1px 2px var(--icon-shadow));
+        }
+
+        @media (max-width: 480px) {
+            .video-project h2 .drawn {
+                font-size: 32px;
+            }
         }
 
         .video-when {
@@ -471,9 +499,9 @@
         <div id="videoList"></div>
     </main>
 
-    <!-- About page, shown when the URL ends in #about (to be written) -->
+    <!-- About page, shown when the URL ends in #about. Nathan's words. -->
     <main id="about" class="video-page" hidden>
-        <p class="gallery-empty">About page coming soon.</p>
+        <p class="gallery-empty">Cognitive&nbsp;Scientist, Peer&nbsp;Supporter, Software&nbsp;engineer</p>
         <!-- Sign-off, always last: Nathan's RETO 3D shot. Its three frames
              bounce 1 2 3 2 1 … on the same clock as the drawings, so it moves
              in time with the title -->
@@ -484,6 +512,9 @@
         </div>
     </main>
 
+    <!-- Makes all the drawings wiggle together, and writes text in Nathan's
+         hand alphabet -->
+    <script src="drawings.js"></script>
     <!-- List of film photos; edit photos.js to add more -->
     <script src="photos.js"></script>
     <!-- List of Super 8 projects; edit super8.js to add more -->
@@ -655,6 +686,17 @@
                 const figcaption = document.createElement('figcaption');
                 figcaption.textContent = caption;
                 frame.appendChild(figcaption);
+                // Written in the hand alphabet the first time it's about to
+                // show, rather than drawing hundreds of captions up front
+                let drawn = false;
+                const drawCaption = function() {
+                    if (drawn) return;
+                    drawn = true;
+                    drawText(figcaption, caption);
+                };
+                frame.addEventListener('pointerenter', drawCaption);
+                frame.addEventListener('click', drawCaption);
+                figure.addEventListener('focus', drawCaption);
             }
             figure.appendChild(frame);
 
@@ -712,6 +754,11 @@
                     '<p class="gallery-empty">Film photos coming soon.</p>');
                 return;
             }
+
+            // Have the captions' letters ready before the first hover or tap
+            window.addEventListener('load', function() {
+                loadAlphabet().catch(function() {});
+            });
 
             // Load the next batch once the bottom of the grid is near the screen
             galleryObserver = new IntersectionObserver(function(entries) {
@@ -795,8 +842,8 @@
                                 if (heading && !heading.textContent && event.target.getVideoData) {
                                     const title = (event.target.getVideoData() || {}).title;
                                     if (title) {
-                                        heading.textContent = title;
                                         heading.hidden = false;
+                                        drawText(heading, title);
                                     }
                                 }
                                 if (frame.inView && !reduceMotion) frame.player.playVideo();
@@ -826,10 +873,10 @@
             }
 
             // Title from super8.js, or else the YouTube title once the
-            // player has loaded (hidden until then)
+            // player has loaded (hidden until then), in the hand alphabet
             const heading = document.createElement('h2');
             if (project.title) {
-                heading.textContent = project.title;
+                drawText(heading, project.title);
             } else {
                 heading.hidden = true;
                 if (id) article.querySelector('.video-frame').titleElement = heading;
@@ -910,38 +957,6 @@
             if (isSidebarOpen) toggleSidebar();
             window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
-
-        // ---- Logos ----
-        // Each logo plays its frames back and forth, one step every
-        // LOGO_FRAME_MS: 1 2 3 2 1 2 3 … (two frames just alternate). All
-        // the drawings (title, menu, moon, sidebar links) step together on
-        // one clock, so everything wiggles in time. Visitors who ask their
-        // device to reduce motion see frame 1 held.
-        const LOGO_FRAME_MS = 500;
-
-        // Move one step along the back-and-forth sequence
-        function stepLogo(logo) {
-            const frames = logo.querySelectorAll(':scope > .logo-frame');
-            if (frames.length < 2) return;
-            let index = Array.prototype.findIndex.call(frames, function(frame) {
-                return frame.classList.contains('current');
-            });
-            let direction = Number(logo.dataset.direction) || 1;
-            if (index + direction < 0 || index + direction >= frames.length) {
-                direction = -direction;  // turn around at either end
-            }
-            frames[Math.max(index, 0)].classList.remove('current');
-            index = Math.max(index, 0) + direction;
-            frames[index].classList.add('current');
-            logo.dataset.direction = direction;
-        }
-
-        if (!reduceMotion) {
-            const logos = document.querySelectorAll('.logo');
-            setInterval(function() {
-                logos.forEach(stepLogo);
-            }, LOGO_FRAME_MS);
-        }
     </script>
 </body>
 </html>

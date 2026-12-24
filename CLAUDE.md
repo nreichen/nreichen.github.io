@@ -213,9 +213,34 @@ it's in git history if ever wanted.
 `images/header-name1.jpg` / `header-name2.jpg` are the old header images and
 are no longer used.
 
+## Handwritten text on the page (`drawings.js`)
+
+`drawings.js` (repo root, since 2026-12-24) does two jobs for the main site
+and the Writings pages (/ai still has its own copy of the clock):
+
+- **The clock.** One step count drives every `.logo`, so drawings added
+  later (a Super 8 title, a photo caption) join in time with the rest.
+- **`drawText(element, text)`** writes any text in the owner's hand alphabet
+  right on the page, three frames per word, with the same bounce and lean
+  as the alphabet's `compose.py`. No image to make when words change. Size
+  it in CSS with `font-size` on `.drawn` (the height from capitals' tops to
+  tails' bottoms); it wraps between words, keeps a "·" with the word before
+  it, and shrinks if one word is wider than its space. The real text stays
+  in the page, hidden, for screen readers. If a character isn't in the
+  alphabet (an accent, "|"), the whole text falls back to Instrument Sans.
+
+Letters come from `images/alphabet/` (three sheets, ~56 KB each, plus
+`letters.json`), made by `tools/alphabet_sheets.py` from
+`tools/hand-alphabet/`; rerun it if the alphabet changes. Used for (all the
+owner's requests, 2026-12-24): **Super 8 titles** (36px, 32px on phones),
+**titles and dates on the Writings list** (36px / 28px; not the paper page
+itself) and **photo captions** (32px, 20px up to 700px wide; each is drawn
+the first time it's hovered, tapped or focused, since there are 200+).
+
 ## Fonts
 
-One font for all text (owner's choice, 2026-11-09, "simple text
+One font for all typed text (some text is handwritten instead, see above;
+owner's choice, 2026-11-09, "simple text
 throughout"): **Instrument Sans**, regular weight only, Latin subset, bundled
 as `fonts/instrument-sans-latin-400-normal.woff2` (17 KB, from the
 `@fontsource/instrument-sans` npm package; SIL Open Font License in
@@ -251,8 +276,7 @@ SVG icon now. If the drawing is redone, upload a new `n` and rerun the script.
 ## Sidebar
 
 Links, in order: About (`#about`, added 2026-12-20, moved to the top the
-same day at the owner's request; for now `<main id="about">` only says "About page coming soon."
-until the page is written; see the About page notes on the sprint board),
+same day at the owner's request; see About page picture),
 35mm Film (`#film`) and Super 8 (`#super8`).
 The first link said
 just "Film" until 2026-11-11, renamed because Super 8 is film too (briefly
@@ -293,8 +317,9 @@ else (no hash, `#`,
 `<main id="about">` ends with a tiny bouncing RETO 3D portrait of the owner,
 a 64px square **after** the words, like a signature (added 2026-12-24; he
 chose this "sign-off" layout from six options; **keep it small**, "I don't
-want to be egocentric"). When he writes the page, his words replace the
-"coming soon" line and the picture stays last. It isn't a GIF: a GIF
+want to be egocentric"). The words, his, "for now" (2026-12-24): "Cognitive
+Scientist, Peer Supporter, Software engineer" (lowercase e as he typed it;
+`&nbsp;` keeps each title on one line). The picture always stays last. It isn't a GIF: a GIF
 runs on its own timer and would drift from the drawings. It's a `.logo`
 holding the shot's three frames (`images/about/portrait-1..3.jpg`, 360×556,
 ~20 KB each), so it steps on the same 500 ms clock as the title. The frames
@@ -443,7 +468,8 @@ YouTube" link (owner's call) — the player's title and logo click through.
 - Project list: `super8.js` (`window.SUPER8`), shown in file order. Each entry
   is `{ youtube, title?, season?, year?, location?, blurb?, ratio? }`.
   `youtube` takes any YouTube link or a bare 11-character ID. With no
-  `title`, the page shows the video's own YouTube title (owner's choice,
+  `title` (the Crete film has one: "Crete, Greece on Super 8", with the
+  comma, 2026-12-24), the page shows the video's own YouTube title (owner's choice,
   2026-11-21), read from the player (`getVideoData().title`) once it loads;
   the heading stays hidden until then. This sandbox can't reach YouTube,
   so the real title can't be checked from here. In `blurb`, a
