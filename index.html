@@ -877,6 +877,25 @@
             return [when, photo.location, photo.camera].filter(Boolean).join(' · ');
         }
 
+        // Resolves to true once a still is ready to draw. One that fails is
+        // asked for once more, a moment later.
+        function loadStill(still) {
+            function ready() {
+                return still.decode().then(function() { return true; }, function() {
+                    // decode() can also refuse a picture that did load
+                    return still.complete && still.naturalWidth > 0;
+                });
+            }
+            return ready().then(function(loaded) {
+                if (loaded) return true;
+                return new Promise(function(resolve) { setTimeout(resolve, 1500); }).then(function() {
+                    const address = still.src;
+                    still.src = address + (address.includes('?') ? '&' : '?') + 'again';
+                    return ready();
+                });
+            });
+        }
+
         function createPhotoElement(photo) {
             const caption = captionFor(photo);
             const label = caption ? 'Film photograph, ' + caption : 'Film photograph';
@@ -930,16 +949,21 @@
                 stack.className = 'reto';
                 stack.appendChild(image);
                 frame.appendChild(stack);
-                Promise.all(stills.map(function(still) { return still.decode(); })).then(function() {
-                    stills.forEach(function(still, number) {
+                Promise.all(stills.map(loadStill)).then(function(loaded) {
+                    // A still that never arrives is skipped, and the photo
+                    // bounces between the others
+                    const ready = stills.filter(function(still, number) { return loaded[number]; });
+                    if (ready.length < stills.length) {
+                        console.warn('Showing', ready.length, 'of', stills.length, 'stills of', photo.src);
+                    }
+                    if (ready.length < 2 || ready[0] !== image) return;
+                    ready.forEach(function(still, number) {
                         // Never swap to a still before it's ready to draw
                         still.decoding = 'sync';
                         still.className = 'logo-frame' + (number === 0 ? ' current' : '');
                         stack.appendChild(still);
                     });
                     stack.classList.add('logo');
-                }).catch(function() {
-                    console.warn('Showing one still of', photo.src);
                 });
             } else {
                 frame.appendChild(image);
@@ -1037,6 +1061,10 @@
                 openLabels(true);
             }
             labelInUse = label;
+            // Clicking Motion is asking to see things move, even on a device
+            // set to reduce motion. (Checked first: just after an update, a
+            // browser can still have the older drawings.js saved.)
+            if (window.playDrawings) playDrawings(label === photoLabels[0]);
             photosInView = label ? label.photos : photos;
             photosShown = 0;
             photoGridElement.replaceChildren();

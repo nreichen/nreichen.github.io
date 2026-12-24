@@ -8,7 +8,8 @@
     // the .current one shows. All of them take their frame from the same step
     // count: 1 2 3 2 1 2 3 … (two frames just alternate), one step every
     // LOGO_FRAME_MS. Drawings added later join in time with the rest.
-    // Visitors who ask their device to reduce motion see frame 1 held.
+    // Visitors who ask their device to reduce motion see frame 1 held, until
+    // they ask for motion here (playDrawings).
     const LOGO_FRAME_MS = 500;
     let step = 0;
 
@@ -23,12 +24,38 @@
         });
     }
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(function() {
-            step += 1;
-            document.querySelectorAll('.logo').forEach(showFrame);
-        }, LOGO_FRAME_MS);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let askedToPlay = false;
+    let clock = null;
+
+    function showAllFrames() {
+        document.querySelectorAll('.logo').forEach(showFrame);
     }
+
+    function startOrStop() {
+        const play = askedToPlay || !reducedMotion.matches;
+        if (play && !clock) {
+            clock = setInterval(function() {
+                step += 1;
+                showAllFrames();
+            }, LOGO_FRAME_MS);
+        } else if (!play && clock) {
+            clearInterval(clock);
+            clock = null;
+            step = 0;
+            showAllFrames();
+        }
+    }
+
+    // Older Safari has no addEventListener here
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', startOrStop);
+    startOrStop();
+
+    // Play even with reduced motion on, for a visitor who clicks "Motion"
+    window.playDrawings = function(on) {
+        askedToPlay = on;
+        startOrStop();
+    };
 
     // ---- Text in the hand alphabet ----
     // Letters come from the sheets in images/alphabet/ (made by
