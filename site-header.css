@@ -1,0 +1,104 @@
+/* Menu (top left) and night mode button (top right) for the pages outside
+   index.html, such as writings/. Goes with site-header.js, which adds the
+   buttons and links. Looks and moves the same as the menu in index.html; the
+   page itself supplies the colors and the .logo / .logo-frame styles. */
+
+.icon-button {
+    position: fixed;
+    top: 20px;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 0;
+    background: none;
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.icon-button.logo {
+    grid-template: 100% / 100%;
+}
+
+.icon-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* A slow, gentle quarter turn when the menu opens or closes */
+.menu-icon {
+    left: 20px;
+    transition: transform 0.6s ease-in-out;
+}
+
+.menu-icon.open {
+    transform: rotate(90deg);
+}
+
+.theme-toggle {
+    right: 20px;
+}
+
+/* No panel, just links over the background, fading in and out in place.
+   Hidden while closed so Tab and screen readers skip the links; the hide
+   waits until the fade-out has finished. */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, visibility 0s linear 0.5s;
+    z-index: 900;
+}
+
+.sidebar.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease-in-out, visibility 0s;
+}
+
+.sidebar-content {
+    padding: 80px 20px 20px;
+}
+
+.sidebar-link.logo {
+    justify-items: start;
+    width: max-content;
+    margin-bottom: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.sidebar-link img {
+    display: block;
+    height: 36px;  /* the drawings are 3x this */
+    width: auto;
+}
+
+.sidebar-link:hover {
+    opacity: 0.6;
+}
+
+/* Opening the menu at the top of the page slides the page down below the
+   links. The script sets --menu-space to just below the last link; the 60px
+   is the title above <main> (20px margin, 40px tall). */
+main {
+    transition: padding-top 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+body.menu-push main {
+    padding-top: max(64px, calc(var(--menu-space, 160px) - 60px));
+}
+
+/* Where the links would land on the page's text (partway down a piece, on a
+   narrow screen), the text fades back while the menu is open. No panel or
+   backdrop: the mountains stay clear. */
+body.menu-over-text main {
+    opacity: 0.12;
+}

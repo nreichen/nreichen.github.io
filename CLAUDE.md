@@ -519,6 +519,18 @@ alphabet (`images/logos/headings/writings/`); the sidebar link is the same
 word (`images/logos/sidebar/writings/`), last in the sidebar, and goes to
 the separate page rather than a `#hash` section.
 
+**Menu and moon on these pages** (fixed 2026-12-24; the owner reported the
+menu vanishing on Writings). They come from `site-header.js` and
+`site-header.css` at the repo root, which add the same two buttons and
+sidebar as the main site: the script goes first in `<body>`, the stylesheet
+in `<head>`. `index.html` still has its own copy of the menu, so **a
+sidebar link added or changed there must also be changed in `LINKS` in
+`site-header.js`**. Opening the menu at the top slides the page down below
+the links, like the main site; partway down a piece on a phone or tablet,
+where the links would land on the text, the text fades to 12% while the
+menu is open (no backdrop, per the owner's "I want it to be clear"). /ai
+doesn't use this yet.
+
 **Markdown so the owner can edit on GitHub** (owner's choice, 2026-12-21).
 He edits `paper.md` in github.com's editor and commits; no build step.
 `writings/writings.js` holds the list (`window.WRITINGS`, folder names,

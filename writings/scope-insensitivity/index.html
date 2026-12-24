@@ -19,6 +19,7 @@
             }
         } catch (e) {}
     </script>
+    <link rel="stylesheet" href="../../site-header.css">
     <style>
         @font-face {
             font-family: 'Instrument Sans';
@@ -111,7 +112,8 @@
             display: block;
             height: 40px;
             width: auto;
-            max-width: calc(100vw - 40px);
+            /* Fits between the menu and moon buttons, like the main site */
+            max-width: calc(100vw - 140px);
             object-fit: contain;
         }
 
@@ -190,6 +192,9 @@
     </style>
 </head>
 <body>
+    <!-- Menu and night mode buttons, shared by the pages outside index.html -->
+    <script src="../../site-header.js"></script>
+
     <h1 class="site-title">
         <a href="../../" class="logo" aria-label="nathan·reichen">
             <img class="logo-frame current" src="../../images/logos/title/site/1.png" alt="nathan·reichen" draggable="false">
